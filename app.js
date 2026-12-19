@@ -13,7 +13,6 @@ const pad = (n) => String(n).padStart(2, "0");
 const dayId = (n) => "art-day-" + pad(n);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const chapterOf = (n) => D.chapters.find((c) => n >= c.from && n <= c.to)?.name || "";
-const styleByName = (name) => D.styles.find((s) => s.name === name);
 
 // ---------- storage ----------
 const STORE_KEY = "art-series-v1";
@@ -35,16 +34,26 @@ function saveLocal() {
 function getDay(n) {
   const saved = items[dayId(n)] || {};
   const seed = (window.ART_DAYS || [])[n - 1] || {};
+  const look = (window.ART_DAY_STYLES || [])[n - 1] || {};
+  const pics = ((window.ART_DAY_IMAGES || [])[n - 1] || []).map((im, i) => ({ id: "ex" + n + "-" + i, ...im }));
   const d = {
     id: dayId(n), kind: "art_day", n,
     title: "", when: "", story: "", feeling: "", themes: [], thought: "", scene: "", takeaway: "",
-    style: "", how: "", talk: "", materials: [], images: [], status: "Not started",
+    talk: "", status: "Not started",
     ...seed, themes: [...(seed.themes || [])],
+    style: look.style || "", how: look.how || "", materials: [...(look.materials || [])], images: pics,
     ...saved,
   };
   // the first version of the planner was style-first; those style picks are dropped, the rest is kept
   if (saved.style && !saved.v2) { d.style = ""; d.how = ""; d.materials = []; }
-  d.v2 = true;
+  // a day saved before the drafted styles and example images existed picks them up where its own are still empty
+  if (!saved.v3) {
+    if (!d.style) d.style = look.style || "";
+    if (!d.how) d.how = look.how || "";
+    if (!d.materials.length) d.materials = [...(look.materials || [])];
+    if (!d.images.length) d.images = pics;
+  }
+  d.v2 = true; d.v3 = true;
   return d;
 }
 const getIdeas = () => ({ id: "art-ideas", kind: "art_ideas", list: D.ideas.map((text, i) => ({ id: "seed" + i, text, day: 0 })), ...(items["art-ideas"] || {}) });
@@ -163,11 +172,6 @@ function allMaterials() {
   }
   return map;
 }
-function styleUse() {
-  const map = {};
-  for (let n = 1; n <= TOTAL; n++) { const s = getDay(n).style; if (s) (map[s] ||= []).push(n); }
-  return map;
-}
 function bindTextareas(obj, save) {
   $$("textarea[data-key], input[data-key]").forEach((el) => {
     if (el.tagName === "TEXTAREA") autoGrow(el);
@@ -186,7 +190,7 @@ function viewHome() {
       <div class="tile-body">
         <div class="tile-top"><span class="mono">Day ${pad(d.n)}</span>${statusPill(d.status)}</div>
         <h3 class="${d.title ? "" : "muted"}">${esc(d.title || "Topic not chosen")}</h3>
-        <p class="small muted">${d.style ? "In the style of " + esc(d.style) : "Style not chosen"}</p>
+        <p class="small muted">${esc(d.style || "Style not chosen")}</p>
       </div>
     </a>`;
   };
@@ -209,16 +213,8 @@ function viewHome() {
 }
 
 // ---------- a day ----------
-function styleOptions(current) {
-  const groups = [...new Set(D.styles.map((s) => s.group))];
-  const isCustom = current && !styleByName(current);
-  return `<option value="">Choose a style…</option>
-    ${groups.map((g) => `<optgroup label="${esc(g)}">${D.styles.filter((s) => s.group === g).map((s) => `<option ${s.name === current ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</optgroup>`).join("")}
-    <option value="__custom" ${isCustom ? "selected" : ""}>Something else…</option>`;
-}
 function viewDay(n) {
   const d = getDay(n);
-  const isCustom = d.style && !styleByName(d.style);
   const prev = n > 1 ? `<a class="btn ghost" href="#/day/${n - 1}">← Day ${pad(n - 1)}</a>` : `<span></span>`;
   const next = n < TOTAL ? `<a class="btn ghost" href="#/day/${n + 1}">Day ${pad(n + 1)} →</a>` : `<span></span>`;
   return `
@@ -245,10 +241,9 @@ function viewDay(n) {
     </div>
     <div class="col">
       <section class="glass card">
-        <div class="card-head"><span class="mono kicker">Style · picked to fit the feeling</span><a class="small" href="#/styles">All styles →</a></div>
-        <select id="style-pick" aria-label="Style">${styleOptions(d.style)}</select>
-        <input id="style-custom" class="${isCustom ? "" : "hidden"}" value="${esc(isCustom ? d.style : "")}" placeholder="Name the style or artist, then press Enter" aria-label="Custom style">
-        ${d.style ? `<div class="pad-top">${field("how", "How it's done", d.how, "How this technique works.", 3)}</div>` : `<p class="small muted pad-top">Pick the style once you know the painting and the feeling.</p>`}
+        <div class="card-head"><span class="mono kicker">Style · technique</span><a class="small" href="#/styles">All 30 →</a></div>
+        <input class="style-input" data-key="style" value="${esc(d.style)}" placeholder="Type the style or technique" aria-label="Style">
+        <div class="pad-top">${field("how", "How it's done", d.how, "How this technique works, step by step.", 3)}</div>
       </section>
       <section class="glass card">
         <div class="card-head"><span class="mono kicker">Mood board</span><span class="small muted">${d.images.length} image${d.images.length === 1 ? "" : "s"}</span></div>
@@ -260,11 +255,11 @@ function viewDay(n) {
             <button class="btn ghost small-btn" id="add-url">Paste link</button>
           </div>
         </div>
-        <div class="board">${d.images.map((im) => `<figure data-img="${esc(im.id)}">${im.src ? `<img src="${esc(im.src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="missing small muted">Sign in to see this photo</div>`}<button class="x" data-del="${esc(im.id)}" aria-label="Remove image">×</button></figure>`).join("")}</div>
+        <div class="board">${d.images.map((im) => `<figure data-img="${esc(im.id)}">${im.src ? `<img src="${esc(im.src)}" data-credit="${esc(im.credit || "")}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<div class="missing small muted">Sign in to see this photo</div>`}<button class="x" data-del="${esc(im.id)}" aria-label="Remove image">×</button></figure>`).join("")}</div>
       </section>
       <section class="glass card">
         <div class="card-head"><span class="mono kicker">Materials for this one</span><a class="small" href="#/materials">Full list →</a></div>
-        <p class="small muted">On top of the everyday kit. Picking a style adds what it needs.</p>
+        <p class="small muted">On top of the everyday kit (paints, brushes, knife, gesso, boards).</p>
         <ul class="mats">${d.materials.map((m, i) => `<li><span>${esc(m)}</span><button class="x inline" data-mat="${i}" aria-label="Remove">×</button></li>`).join("") || `<li class="muted small">Nothing extra yet.</li>`}</ul>
         <form class="add-row" id="add-mat"><input placeholder="Add a material" aria-label="Add a material"><button class="btn small-btn">Add</button></form>
       </section>
@@ -283,26 +278,16 @@ function bindDay(n) {
     b.classList.toggle("on"); save(true);
   }));
 
-  const applyStyle = (name) => {
-    const prev = styleByName(d.style);
-    const next = styleByName(name);
-    if (prev) d.materials = d.materials.filter((m) => !prev.materials.includes(m));
-    if (!d.how || (prev && d.how === prev.how)) d.how = next ? next.how : "";
-    if (next) for (const m of next.materials) if (!d.materials.includes(m)) d.materials.push(m);
-    d.style = name;
-    save(true); rerender();
-  };
-  $("#style-pick").addEventListener("change", (e) => {
-    const v = e.target.value;
-    if (v === "__custom") { $("#style-custom").classList.remove("hidden"); $("#style-custom").focus(); return; }
-    applyStyle(v);
-  });
-  $("#style-custom").addEventListener("change", (e) => { const v = e.target.value.trim(); if (v) applyStyle(v); });
-
   $("#add-mat").addEventListener("submit", (e) => { e.preventDefault(); const v = $("input", e.target).value.trim(); if (!v) return; d.materials.push(v); save(true); rerender(); });
   $$("[data-mat]").forEach((b) => b.addEventListener("click", () => { d.materials.splice(+b.dataset.mat, 1); save(true); rerender(); }));
   $$("[data-del]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); d.images = d.images.filter((im) => im.id !== b.dataset.del); save(true); rerender(); }));
-  $$(".board img").forEach((im) => im.addEventListener("click", () => { const lb = $("#lightbox"); $("img", lb).src = im.src; lb.showModal(); }));
+  $$(".board img").forEach((im) => im.addEventListener("click", () => {
+    const lb = $("#lightbox");
+    $("img", lb).src = im.src;
+    const c = $("#lb-credit", lb);
+    c.hidden = !im.dataset.credit; c.href = im.dataset.credit || "#";
+    lb.showModal();
+  }));
 
   const addImages = async (srcs) => {
     $("#drop").classList.add("busy");
@@ -387,20 +372,23 @@ function bindIdeas() {
 
 // ---------- styles ----------
 function viewStyles() {
-  const use = styleUse();
-  const groups = [...new Set(D.styles.map((s) => s.group))];
+  const days = Array.from({ length: TOTAL }, (_, i) => getDay(i + 1));
+  const counts = {};
+  for (const d of days) if (d.style.trim()) counts[d.style.trim().toLowerCase()] = (counts[d.style.trim().toLowerCase()] || 0) + 1;
+  const repeats = Object.values(counts).filter((c) => c > 1).length;
   return `
   <header class="hero">
     <p class="mono kicker">Styles</p>
-    <h1>Borrow a <em>technique</em>, paint your own memory.</h1>
-    <p class="lede">Artists and movements to learn from. Pick the one whose feel matches the painting. Learn how they painted, then paint your own subject, not a copy of their work.</p>
+    <h1>30 paintings, <em>30 techniques</em>.</h1>
+    <p class="lede">Every technique in the series at a glance, so nothing repeats and the finished wall shows the full range. Change any of them on its day page.</p>
+    <div class="stats"><div class="glass stat"><b>${Object.keys(counts).length}<small>/${TOTAL}</small></b><span>Different techniques</span></div>${repeats ? `<div class="glass stat"><b>${repeats}</b><span>Used more than once</span></div>` : ""}</div>
   </header>
-  ${groups.map((g) => `<section class="chapter">
-    <div class="chapter-head"><h2>${esc(g)}</h2></div>
-    <div class="style-grid">${D.styles.filter((s) => s.group === g).map((s) => `<div class="glass card style-card">
-      <h3>${esc(s.name)}</h3><p class="small">${esc(s.how)}</p>
-      ${use[s.name] ? `<div class="used">${use[s.name].map((n) => `<a class="pill s-2" href="#/day/${n}">Day ${pad(n)}</a>`).join("")}</div>` : ""}
-    </div>`).join("")}</div>
+  ${D.chapters.map((c) => `<section class="chapter">
+    <div class="chapter-head"><h2>${esc(c.name)}</h2><span class="mono muted">Day ${pad(c.from)}${c.to > c.from ? "–" + pad(c.to) : ""}</span></div>
+    <div class="style-grid">${days.filter((d) => d.n >= c.from && d.n <= c.to).map((d) => `<a class="glass card style-card" href="#/day/${d.n}">
+      <span class="mono kicker">Day ${pad(d.n)} · ${esc(d.title)}</span>
+      <h3>${esc(d.style || "Not chosen")}${counts[d.style.trim().toLowerCase()] > 1 ? ` <span class="pill s-2">Repeated</span>` : ""}</h3><p class="small">${esc(d.how)}</p>
+    </a>`).join("")}</div>
   </section>`).join("")}`;
 }
 
