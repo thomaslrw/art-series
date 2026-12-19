@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>30 Days of Art</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#ecebe8">
+  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div class="noise"></div></div>
+
+  <nav class="dock glass" aria-label="Sections">
+    <a class="brandmark" href="#/"><span class="dot"></span><b>30 Days of Art</b></a>
+    <div class="tabs">
+      <a href="#/" data-nav="home">Overview</a>
+      <a href="#/materials" data-nav="materials">Materials</a>
+      <a href="#/series" data-nav="series">Series</a>
+    </div>
+    <div class="sync">
+      <span id="sync-status" class="mono">Saved on this device</span>
+      <button id="sync-btn" class="btn ghost" hidden>Sign in</button>
+    </div>
+  </nav>
+
+  <main id="app" class="wrap"></main>
+
+  <dialog id="login" class="glass">
+    <form id="login-form">
+      <h3>Sign in to sync</h3>
+      <p class="muted small">Same email as your 2027 dashboard. You'll get a sign-in link.</p>
+      <input id="login-email" type="email" required placeholder="you@email.com" autocomplete="email">
+      <p id="login-msg" class="small muted"></p>
+      <div class="row"><button type="button" id="login-cancel" class="btn ghost">Cancel</button><button class="btn">Send link</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="lightbox"><img alt=""><button class="btn ghost" id="lb-close">Close</button></dialog>
+
+  <script src="vendor/supabase.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
