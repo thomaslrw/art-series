@@ -1,4 +1,4 @@
-// 30 Days of Art planner. One happy memory per day, from early childhood to now.
+// 30 Days of Art planner. One video per day: a deeper thought, a painting that evokes it, a personal connection.
 // The starting plan lives in data.js. Everything you edit saves in this browser straight away,
 // and in Supabase (table brand_items, kinds art_day / art_ideas / art_shop / art_series) once you're signed in.
 
@@ -34,10 +34,12 @@ function saveLocal() {
 
 function getDay(n) {
   const saved = items[dayId(n)] || {};
+  const seed = (window.ART_DAYS || [])[n - 1] || {};
   const d = {
     id: dayId(n), kind: "art_day", n,
-    title: "", when: "", story: "", feeling: "", themes: [], thought: "", scene: "",
+    title: "", when: "", story: "", feeling: "", themes: [], thought: "", scene: "", takeaway: "",
     style: "", how: "", talk: "", materials: [], images: [], status: "Not started",
+    ...seed, themes: [...(seed.themes || [])],
     ...saved,
   };
   // the first version of the planner was style-first; those style picks are dropped, the rest is kept
@@ -182,19 +184,19 @@ function viewHome() {
     return `<a class="glass tile" href="#/day/${d.n}">
       <div class="thumb">${cover ? `<img src="${esc(cover.src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="num">${pad(d.n)}</span>`}</div>
       <div class="tile-body">
-        <div class="tile-top"><span class="mono">Day ${pad(d.n)}${d.when ? " · " + esc(d.when) : ""}</span>${statusPill(d.status)}</div>
-        <h3 class="${d.title ? "" : "muted"}">${esc(d.title || "Memory not chosen")}</h3>
+        <div class="tile-top"><span class="mono">Day ${pad(d.n)}</span>${statusPill(d.status)}</div>
+        <h3 class="${d.title ? "" : "muted"}">${esc(d.title || "Topic not chosen")}</h3>
         <p class="small muted">${d.style ? "In the style of " + esc(d.style) : "Style not chosen"}</p>
       </div>
     </a>`;
   };
   return `
   <header class="hero">
-    <p class="mono kicker">Planning · 30 days, 30 memories</p>
-    <h1>I painted my <em>happiest</em> memories.</h1>
-    <p class="lede">One good memory a day, from early childhood to now. Each one painted in a style that fits how it felt, with a bigger thought about connection behind it.</p>
+    <p class="mono kicker">Planning · 30 days, 30 paintings, 30 thoughts</p>
+    <h1>Getting my <em>spark</em> back.</h1>
+    <p class="lede">One painting a day. Each one carries a deeper thought about life, sparked by a feeling or a time I was truly present, painted in a style that fits.</p>
     <div class="stats">
-      ${stat(days.filter((d) => d.title.trim()).length, "Memories chosen")}
+      ${stat(days.filter((d) => d.scene.trim()).length, "Paintings planned")}
       ${stat(days.filter((d) => d.style).length, "Styles picked")}
       ${stat(days.filter((d) => STATUSES.indexOf(d.status) >= 2).length, "Painted")}
     </div>
@@ -223,24 +225,22 @@ function viewDay(n) {
   <div class="daynav">${prev}<a class="btn ghost" href="#/">All 30</a>${next}</div>
   <header class="hero day-hero">
     <p class="mono kicker">Day ${pad(n)} of ${TOTAL} · ${esc(chapterOf(n))}</p>
-    <textarea class="title-input" data-key="title" rows="1" placeholder="Name the memory" aria-label="The memory">${esc(d.title)}</textarea>
-    <div class="when-row"><span class="mono kicker">When</span><input class="when" data-key="when" value="${esc(d.when)}" placeholder="Age 7, summer 2011…" aria-label="When"></div>
+    <textarea class="title-input" data-key="title" rows="1" placeholder="Name the topic" aria-label="Topic">${esc(d.title)}</textarea>
     <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   </header>
   <div class="cols">
     <div class="col">
       <section class="glass card">
-        ${field("story", "The memory", d.story, "What happened? Where were you, who was there, what can you still see, hear and smell?", 5)}
-        ${field("feeling", "How it felt", d.feeling, "Free, safe, excited, proud, completely present…", 2)}
+        ${field("scene", "The painting", d.scene, "What's on the board? Foreground, background, colours, light. It doesn't have to show the memory literally, just the feeling.", 3)}
+        ${field("story", "Personal connection", d.story, "The memory, place or time this comes from. How it felt then, and how it compares to now.", 3)}
+        ${field("feeling", "The feeling", d.feeling, "Free, safe, excited, proud, completely present…", 1)}
       </section>
       <section class="glass card">
         <span class="mono kicker">The deeper thought</span>
         <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-        ${field("thought", "", d.thought, "What does this memory say about connection, or what matters in life? What did it teach you that you've only understood since?", 4)}
-      </section>
-      <section class="glass card">
-        ${field("scene", "Composition · what's on the board", d.scene, "The moment you'll paint. What's in the foreground and background? Which colours? What's the light like?", 4)}
-        ${field("talk", "Narration · what you'll say while painting", d.talk, "The memory, then the bigger thought. How it connects to where you are now.", 6)}
+        ${field("thought", "Talking points", d.thought, "The main points you'll talk through while painting. Bullet points are fine.", 5)}
+        ${field("takeaway", "The takeaway", d.takeaway, "The one line people should leave with.", 1)}
+        ${field("talk", "My own notes", d.talk, "Anything else: stories to tell, lines that came to you, links to other days.", 3)}
       </section>
     </div>
     <div class="col">
@@ -248,7 +248,7 @@ function viewDay(n) {
         <div class="card-head"><span class="mono kicker">Style · picked to fit the feeling</span><a class="small" href="#/styles">All styles →</a></div>
         <select id="style-pick" aria-label="Style">${styleOptions(d.style)}</select>
         <input id="style-custom" class="${isCustom ? "" : "hidden"}" value="${esc(isCustom ? d.style : "")}" placeholder="Name the style or artist, then press Enter" aria-label="Custom style">
-        ${d.style ? `<div class="pad-top">${field("how", "How it's done", d.how, "How this technique works.", 3)}</div>` : `<p class="small muted pad-top">Pick the style once you know the memory and how it felt.</p>`}
+        ${d.style ? `<div class="pad-top">${field("how", "How it's done", d.how, "How this technique works.", 3)}</div>` : `<p class="small muted pad-top">Pick the style once you know the painting and the feeling.</p>`}
       </section>
       <section class="glass card">
         <div class="card-head"><span class="mono kicker">Mood board</span><span class="small muted">${d.images.length} image${d.images.length === 1 ? "" : "s"}</span></div>
@@ -348,13 +348,13 @@ function viewIdeas() {
   </li>`;
   return `
   <header class="hero">
-    <p class="mono kicker">Memory ideas</p>
-    <h1>Every good memory, <em>written down</em> first.</h1>
-    <p class="lede">Write down anything that comes to mind, in any order. Aim for 40 or 50, then pick the strongest 30 and give each one a day.</p>
+    <p class="mono kicker">Brain dump</p>
+    <h1>Every idea, <em>written down</em> first.</h1>
+    <p class="lede">Thoughts, memories, feelings, places. Anything that could become a painting. Swap them into a day whenever one feels stronger than what's there.</p>
   </header>
   <section class="glass card">
-    <form class="add-row" id="add-idea"><input placeholder="A happy memory… (press Enter to add)" aria-label="Add a memory"><button class="btn small-btn">Add</button></form>
-    <p class="small muted pad-top">Prompts: a place you loved, a person who made you feel safe, a summer, a first time, a sound or smell that takes you back, something you were obsessed with, a moment you felt completely free.</p>
+    <form class="add-row" id="add-idea"><input placeholder="A thought, memory or feeling… (press Enter to add)" aria-label="Add an idea"><button class="btn small-btn">Add</button></form>
+    <p class="small muted pad-top">Prompts: when did you last feel completely alive? What did you love as a kid before anyone told you what it was for? What small thing still makes you happy? What do you believe now that you didn't a year ago? What would you tell someone your age who's lost their spark?</p>
   </section>
   <section class="glass card">
     <div class="card-head"><span class="mono kicker">Not placed yet</span><span class="small muted">${open.length}</span></div>
@@ -393,7 +393,7 @@ function viewStyles() {
   <header class="hero">
     <p class="mono kicker">Styles</p>
     <h1>Borrow a <em>technique</em>, paint your own memory.</h1>
-    <p class="lede">Artists and movements to learn from. Pick the one whose feel matches the memory. Learn how they painted, then paint your own subject, not a copy of their work.</p>
+    <p class="lede">Artists and movements to learn from. Pick the one whose feel matches the painting. Learn how they painted, then paint your own subject, not a copy of their work.</p>
   </header>
   ${groups.map((g) => `<section class="chapter">
     <div class="chapter-head"><h2>${esc(g)}</h2></div>

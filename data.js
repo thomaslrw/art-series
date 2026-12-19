@@ -1,20 +1,23 @@
 // Starting plan. Everything here is a first draft: every field can be edited on the site,
 // and your edits are what get saved.
-// The series is memory-first: each day is one happy memory, in order from early childhood to now.
-// The style is picked afterwards, to fit how the memory felt.
+// Each day is one video: a deeper thought, a painting that evokes it and a personal connection.
+// The 30 drafted videos live in days.js. The style is picked afterwards, to fit the feeling.
 
 window.ART_DEFAULTS = {
   chapters: [
-    { name: "Early childhood", from: 1, to: 8 },
-    { name: "Growing up", from: 9, to: 16 },
-    { name: "Teenage years", from: 17, to: 24 },
-    { name: "Recent years", from: 25, to: 29 },
-    { name: "Now", from: 30, to: 30 },
+    { name: "Waking up", from: 1, to: 6 },
+    { name: "Curiosity", from: 7, to: 12 },
+    { name: "Connection", from: 13, to: 18 },
+    { name: "Letting go", from: 19, to: 24 },
+    { name: "Becoming", from: 25, to: 30 },
   ],
 
   ideas: [
-    "Mountain biking in Canada: one of the happiest, freest times of my life",
-    "Holidays in Portugal",
+    "Simple joys: golf, cars, singing, coffee",
+    "Growing up going to Portugal",
+    "Disney trips as a kid",
+    "Building bad habits, and building good ones back",
+    "Making something of myself vs overthinking and doing nothing",
   ],
 
   themes: ["Connection", "Freedom", "Presence", "Gratitude", "Curiosity", "Belonging", "Play", "Courage", "Simplicity", "Wonder"],
