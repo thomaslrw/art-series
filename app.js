@@ -1,17 +1,19 @@
-// 30 Days of Art planner.
+// 30 Days of Art planner. One happy memory per day, from early childhood to now.
 // The starting plan lives in data.js. Everything you edit saves in this browser straight away,
-// and in Supabase (table brand_items, kinds art_day / art_shop / art_series) once you're signed in.
+// and in Supabase (table brand_items, kinds art_day / art_ideas / art_shop / art_series) once you're signed in.
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const D = window.ART_DEFAULTS;
-const TOTAL = D.days.length;
+const TOTAL = 30;
 const STATUSES = ["Not started", "Planned", "Painted", "Framed", "Filmed"];
-const KINDS = ["art_day", "art_shop", "art_series"];
+const KINDS = ["art_day", "art_ideas", "art_shop", "art_series"];
 const pad = (n) => String(n).padStart(2, "0");
 const dayId = (n) => "art-day-" + pad(n);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const chapterOf = (n) => D.chapters.find((c) => n >= c.from && n <= c.to)?.name || "";
+const styleByName = (name) => D.styles.find((s) => s.name === name);
 
 // ---------- storage ----------
 const STORE_KEY = "art-series-v1";
@@ -31,15 +33,19 @@ function saveLocal() {
 }
 
 function getDay(n) {
-  const base = D.days[n - 1] || { style: "", how: "", materials: [] };
-  const saved = items[dayId(n)];
-  return {
+  const saved = items[dayId(n)] || {};
+  const d = {
     id: dayId(n), kind: "art_day", n,
-    style: base.style, how: base.how, story: base.story || "", scene: "", talk: "",
-    materials: [...base.materials], images: [], status: "Not started",
-    ...(saved || {}),
+    title: "", when: "", story: "", feeling: "", themes: [], thought: "", scene: "",
+    style: "", how: "", talk: "", materials: [], images: [], status: "Not started",
+    ...saved,
   };
+  // the first version of the planner was style-first; those style picks are dropped, the rest is kept
+  if (saved.style && !saved.v2) { d.style = ""; d.how = ""; d.materials = []; }
+  d.v2 = true;
+  return d;
 }
+const getIdeas = () => ({ id: "art-ideas", kind: "art_ideas", list: D.ideas.map((text, i) => ({ id: "seed" + i, text, day: 0 })), ...(items["art-ideas"] || {}) });
 const getShop = () => ({ id: "art-shop", kind: "art_shop", got: {}, notes: {}, extraKit: [], ...(items["art-shop"] || {}) });
 const getSeries = () => ({ id: "art-series", kind: "art_series", concept: "", arc: "", filming: "", buying: "", ...(items["art-series"] || {}) });
 
@@ -144,7 +150,7 @@ function urlsFromDrop(dt) {
 const statusPill = (s) => `<span class="pill s-${STATUSES.indexOf(s)}">${esc(s)}</span>`;
 function autoGrow(el) { el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; }
 function field(key, label, value, placeholder, rows = 3) {
-  return `<label class="field"><span class="mono kicker">${esc(label)}</span><textarea data-key="${key}" rows="${rows}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></label>`;
+  return `<label class="field">${label ? `<span class="mono kicker">${esc(label)}</span>` : ""}<textarea data-key="${key}" rows="${rows}" placeholder="${esc(placeholder)}">${esc(value)}</textarea></label>`;
 }
 function allMaterials() {
   const map = new Map();
@@ -155,66 +161,100 @@ function allMaterials() {
   }
   return map;
 }
-
-// ---------- views ----------
-function viewHome() {
-  const days = Array.from({ length: TOTAL }, (_, i) => getDay(i + 1));
-  const withStory = days.filter((d) => d.story.trim()).length;
-  const painted = days.filter((d) => STATUSES.indexOf(d.status) >= 2).length;
-  return `
-  <header class="hero">
-    <p class="mono kicker">Planning · 30 styles, 30 stories</p>
-    <h1>Every piece <em>means</em> something.</h1>
-    <p class="lede">One page per day. Pick the memory, fill the mood board, write what you'll talk about while you paint.</p>
-    <div class="stats">
-      <div class="glass stat"><b>${withStory}<small>/${TOTAL}</small></b><span>Stories written</span></div>
-      <div class="glass stat"><b>${days.filter((d) => d.images.length).length}<small>/${TOTAL}</small></b><span>Mood boards started</span></div>
-      <div class="glass stat"><b>${painted}<small>/${TOTAL}</small></b><span>Painted</span></div>
-    </div>
-  </header>
-  <section class="grid">
-    ${days.map((d) => {
-      const cover = d.images.find((im) => im.src);
-      return `<a class="glass tile" href="#/day/${d.n}">
-        <div class="thumb">${cover ? `<img src="${esc(cover.src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="num">${pad(d.n)}</span>`}</div>
-        <div class="tile-body">
-          <div class="tile-top"><span class="mono">Day ${pad(d.n)}</span>${statusPill(d.status)}</div>
-          <h3>${esc(d.style || "Untitled style")}</h3>
-          <p class="small ${d.story.trim() ? "" : "muted"}">${esc(d.story.trim() ? d.story.trim().slice(0, 110) + (d.story.trim().length > 110 ? "…" : "") : "No story yet")}</p>
-        </div>
-      </a>`;
-    }).join("")}
-  </section>`;
+function styleUse() {
+  const map = {};
+  for (let n = 1; n <= TOTAL; n++) { const s = getDay(n).style; if (s) (map[s] ||= []).push(n); }
+  return map;
+}
+function bindTextareas(obj, save) {
+  $$("textarea[data-key], input[data-key]").forEach((el) => {
+    if (el.tagName === "TEXTAREA") autoGrow(el);
+    el.addEventListener("input", () => { obj[el.dataset.key] = el.value; if (el.tagName === "TEXTAREA") autoGrow(el); save(); });
+  });
 }
 
+// ---------- overview ----------
+function viewHome() {
+  const days = Array.from({ length: TOTAL }, (_, i) => getDay(i + 1));
+  const stat = (n, label) => `<div class="glass stat"><b>${n}<small>/${TOTAL}</small></b><span>${label}</span></div>`;
+  const tile = (d) => {
+    const cover = d.images.find((im) => im.src);
+    return `<a class="glass tile" href="#/day/${d.n}">
+      <div class="thumb">${cover ? `<img src="${esc(cover.src)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="num">${pad(d.n)}</span>`}</div>
+      <div class="tile-body">
+        <div class="tile-top"><span class="mono">Day ${pad(d.n)}${d.when ? " · " + esc(d.when) : ""}</span>${statusPill(d.status)}</div>
+        <h3 class="${d.title ? "" : "muted"}">${esc(d.title || "Memory not chosen")}</h3>
+        <p class="small muted">${d.style ? "In the style of " + esc(d.style) : "Style not chosen"}</p>
+      </div>
+    </a>`;
+  };
+  return `
+  <header class="hero">
+    <p class="mono kicker">Planning · 30 days, 30 memories</p>
+    <h1>I painted my <em>happiest</em> memories.</h1>
+    <p class="lede">One good memory a day, from early childhood to now. Each one painted in a style that fits how it felt, with a bigger thought about connection behind it.</p>
+    <div class="stats">
+      ${stat(days.filter((d) => d.title.trim()).length, "Memories chosen")}
+      ${stat(days.filter((d) => d.style).length, "Styles picked")}
+      ${stat(days.filter((d) => STATUSES.indexOf(d.status) >= 2).length, "Painted")}
+    </div>
+  </header>
+  ${D.chapters.map((c) => `
+    <section class="chapter">
+      <div class="chapter-head"><h2>${esc(c.name)}</h2><span class="mono muted">Day ${pad(c.from)}${c.to > c.from ? "–" + pad(c.to) : ""}</span></div>
+      <div class="grid">${days.filter((d) => d.n >= c.from && d.n <= c.to).map(tile).join("")}</div>
+    </section>`).join("")}`;
+}
+
+// ---------- a day ----------
+function styleOptions(current) {
+  const groups = [...new Set(D.styles.map((s) => s.group))];
+  const isCustom = current && !styleByName(current);
+  return `<option value="">Choose a style…</option>
+    ${groups.map((g) => `<optgroup label="${esc(g)}">${D.styles.filter((s) => s.group === g).map((s) => `<option ${s.name === current ? "selected" : ""}>${esc(s.name)}</option>`).join("")}</optgroup>`).join("")}
+    <option value="__custom" ${isCustom ? "selected" : ""}>Something else…</option>`;
+}
 function viewDay(n) {
   const d = getDay(n);
+  const isCustom = d.style && !styleByName(d.style);
   const prev = n > 1 ? `<a class="btn ghost" href="#/day/${n - 1}">← Day ${pad(n - 1)}</a>` : `<span></span>`;
   const next = n < TOTAL ? `<a class="btn ghost" href="#/day/${n + 1}">Day ${pad(n + 1)} →</a>` : `<span></span>`;
   return `
   <div class="daynav">${prev}<a class="btn ghost" href="#/">All 30</a>${next}</div>
   <header class="hero day-hero">
-    <p class="mono kicker">Day ${pad(n)} of ${TOTAL}</p>
-    <input class="title-input" data-key="style" value="${esc(d.style)}" placeholder="Style name" aria-label="Style name">
+    <p class="mono kicker">Day ${pad(n)} of ${TOTAL} · ${esc(chapterOf(n))}</p>
+    <textarea class="title-input" data-key="title" rows="1" placeholder="Name the memory" aria-label="The memory">${esc(d.title)}</textarea>
+    <div class="when-row"><span class="mono kicker">When</span><input class="when" data-key="when" value="${esc(d.when)}" placeholder="Age 7, summer 2011…" aria-label="When"></div>
     <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
   </header>
   <div class="cols">
     <div class="col">
       <section class="glass card">
-        ${field("how", "The style · how it's done", d.how, "How this technique works.", 3)}
+        ${field("story", "The memory", d.story, "What happened? Where were you, who was there, what can you still see, hear and smell?", 5)}
+        ${field("feeling", "How it felt", d.feeling, "Free, safe, excited, proud, completely present…", 2)}
       </section>
       <section class="glass card">
-        ${field("story", "The story · why this piece", d.story, "Which memory, place, person or passion is this about? Why does this style fit it?", 4)}
-        ${field("scene", "What's in the painting", d.scene, "What will actually be on the board? Colours, subject, composition.", 3)}
-        ${field("talk", "Narration · what you'll talk about", d.talk, "The deeper thought you'll talk through while painting. Where you were then, where you are now, what you've learned.", 5)}
+        <span class="mono kicker">The deeper thought</span>
+        <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        ${field("thought", "", d.thought, "What does this memory say about connection, or what matters in life? What did it teach you that you've only understood since?", 4)}
+      </section>
+      <section class="glass card">
+        ${field("scene", "Composition · what's on the board", d.scene, "The moment you'll paint. What's in the foreground and background? Which colours? What's the light like?", 4)}
+        ${field("talk", "Narration · what you'll say while painting", d.talk, "The memory, then the bigger thought. How it connects to where you are now.", 6)}
       </section>
     </div>
     <div class="col">
       <section class="glass card">
+        <div class="card-head"><span class="mono kicker">Style · picked to fit the feeling</span><a class="small" href="#/styles">All styles →</a></div>
+        <select id="style-pick" aria-label="Style">${styleOptions(d.style)}</select>
+        <input id="style-custom" class="${isCustom ? "" : "hidden"}" value="${esc(isCustom ? d.style : "")}" placeholder="Name the style or artist, then press Enter" aria-label="Custom style">
+        ${d.style ? `<div class="pad-top">${field("how", "How it's done", d.how, "How this technique works.", 3)}</div>` : `<p class="small muted pad-top">Pick the style once you know the memory and how it felt.</p>`}
+      </section>
+      <section class="glass card">
         <div class="card-head"><span class="mono kicker">Mood board</span><span class="small muted">${d.images.length} image${d.images.length === 1 ? "" : "s"}</span></div>
         <div class="drop" id="drop" tabindex="0">
           <p><b>Drag images here</b> from Pinterest, Google or your desktop.</p>
-          <p class="small muted">Or copy an image and press Ctrl/Cmd+V on this page.</p>
+          <p class="small muted">Old family photos work well too. Or copy an image and press Ctrl/Cmd+V.</p>
           <div class="row center">
             <label class="btn ghost small-btn">Upload<input type="file" id="file" accept="image/*" multiple hidden></label>
             <button class="btn ghost small-btn" id="add-url">Paste link</button>
@@ -224,8 +264,8 @@ function viewDay(n) {
       </section>
       <section class="glass card">
         <div class="card-head"><span class="mono kicker">Materials for this one</span><a class="small" href="#/materials">Full list →</a></div>
-        <p class="small muted">On top of the everyday kit (paints, brushes, knife, gesso, boards).</p>
-        <ul class="mats">${d.materials.map((m, i) => `<li><span>${esc(m)}</span><button class="x inline" data-mat="${i}" aria-label="Remove">×</button></li>`).join("") || `<li class="muted small">Nothing extra.</li>`}</ul>
+        <p class="small muted">On top of the everyday kit. Picking a style adds what it needs.</p>
+        <ul class="mats">${d.materials.map((m, i) => `<li><span>${esc(m)}</span><button class="x inline" data-mat="${i}" aria-label="Remove">×</button></li>`).join("") || `<li class="muted small">Nothing extra yet.</li>`}</ul>
         <form class="add-row" id="add-mat"><input placeholder="Add a material" aria-label="Add a material"><button class="btn small-btn">Add</button></form>
       </section>
     </div>
@@ -235,19 +275,37 @@ function viewDay(n) {
 function bindDay(n) {
   const d = getDay(n);
   const save = (now) => put(d, now);
-  $$("textarea[data-key], input[data-key]").forEach((el) => {
-    if (el.tagName === "TEXTAREA") autoGrow(el);
-    el.addEventListener("input", () => { d[el.dataset.key] = el.value; if (el.tagName === "TEXTAREA") autoGrow(el); save(); });
-  });
+  bindTextareas(d, save);
   $$("[data-status]").forEach((b) => b.addEventListener("click", () => { d.status = b.dataset.status; save(true); $$("[data-status]").forEach((x) => x.classList.toggle("on", x === b)); }));
+  $$("[data-theme]").forEach((b) => b.addEventListener("click", () => {
+    const t = b.dataset.theme;
+    d.themes = d.themes.includes(t) ? d.themes.filter((x) => x !== t) : [...d.themes, t];
+    b.classList.toggle("on"); save(true);
+  }));
+
+  const applyStyle = (name) => {
+    const prev = styleByName(d.style);
+    const next = styleByName(name);
+    if (prev) d.materials = d.materials.filter((m) => !prev.materials.includes(m));
+    if (!d.how || (prev && d.how === prev.how)) d.how = next ? next.how : "";
+    if (next) for (const m of next.materials) if (!d.materials.includes(m)) d.materials.push(m);
+    d.style = name;
+    save(true); rerender();
+  };
+  $("#style-pick").addEventListener("change", (e) => {
+    const v = e.target.value;
+    if (v === "__custom") { $("#style-custom").classList.remove("hidden"); $("#style-custom").focus(); return; }
+    applyStyle(v);
+  });
+  $("#style-custom").addEventListener("change", (e) => { const v = e.target.value.trim(); if (v) applyStyle(v); });
+
   $("#add-mat").addEventListener("submit", (e) => { e.preventDefault(); const v = $("input", e.target).value.trim(); if (!v) return; d.materials.push(v); save(true); rerender(); });
   $$("[data-mat]").forEach((b) => b.addEventListener("click", () => { d.materials.splice(+b.dataset.mat, 1); save(true); rerender(); }));
   $$("[data-del]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); d.images = d.images.filter((im) => im.id !== b.dataset.del); save(true); rerender(); }));
   $$(".board img").forEach((im) => im.addEventListener("click", () => { const lb = $("#lightbox"); $("img", lb).src = im.src; lb.showModal(); }));
 
   const addImages = async (srcs) => {
-    const drop = $("#drop");
-    drop.classList.add("busy");
+    $("#drop").classList.add("busy");
     for (const s of srcs) { const src = await s; if (src) d.images.push({ id: uid(), src }); }
     save(true); rerender();
   };
@@ -275,6 +333,78 @@ function bindDay(n) {
   };
 }
 
+// ---------- memory ideas ----------
+function viewIdeas() {
+  const ideas = getIdeas();
+  const open = ideas.list.filter((i) => !i.day);
+  const used = ideas.list.filter((i) => i.day).sort((a, b) => a.day - b.day);
+  const dayOpts = (cur) => `<option value="0">Use for day…</option>` + Array.from({ length: TOTAL }, (_, k) => k + 1)
+    .map((n) => { const t = getDay(n).title; return `<option value="${n}" ${n === cur ? "selected" : ""}>Day ${pad(n)} · ${esc(chapterOf(n))}${t ? " · " + esc(t.slice(0, 30)) : ""}</option>`; }).join("");
+  const row = (i) => `<li>
+    <textarea data-idea="${esc(i.id)}" rows="1" aria-label="Memory idea">${esc(i.text)}</textarea>
+    <select data-assign="${esc(i.id)}" aria-label="Use for day">${dayOpts(i.day)}</select>
+    ${i.day ? `<a class="btn ghost small-btn" href="#/day/${i.day}">Open</a>` : ""}
+    <button class="x inline" data-drop-idea="${esc(i.id)}" aria-label="Remove">×</button>
+  </li>`;
+  return `
+  <header class="hero">
+    <p class="mono kicker">Memory ideas</p>
+    <h1>Every good memory, <em>written down</em> first.</h1>
+    <p class="lede">Write down anything that comes to mind, in any order. Aim for 40 or 50, then pick the strongest 30 and give each one a day.</p>
+  </header>
+  <section class="glass card">
+    <form class="add-row" id="add-idea"><input placeholder="A happy memory… (press Enter to add)" aria-label="Add a memory"><button class="btn small-btn">Add</button></form>
+    <p class="small muted pad-top">Prompts: a place you loved, a person who made you feel safe, a summer, a first time, a sound or smell that takes you back, something you were obsessed with, a moment you felt completely free.</p>
+  </section>
+  <section class="glass card">
+    <div class="card-head"><span class="mono kicker">Not placed yet</span><span class="small muted">${open.length}</span></div>
+    <ul class="ideas">${open.map(row).join("") || `<li class="muted small">Nothing waiting. Add more above.</li>`}</ul>
+  </section>
+  <section class="glass card">
+    <div class="card-head"><span class="mono kicker">Placed on a day</span><span class="small muted">${used.length}/${TOTAL}</span></div>
+    <ul class="ideas">${used.map(row).join("") || `<li class="muted small">None yet.</li>`}</ul>
+  </section>`;
+}
+function bindIdeas() {
+  const ideas = getIdeas();
+  const find = (id) => ideas.list.find((i) => i.id === id);
+  $("#add-idea").addEventListener("submit", (e) => { e.preventDefault(); const v = $("input", e.target).value.trim(); if (!v) return; ideas.list.push({ id: uid(), text: v, day: 0 }); put(ideas, true); rerender(); $("#add-idea input").focus(); });
+  $$("[data-idea]").forEach((t) => { autoGrow(t); t.addEventListener("input", () => { find(t.dataset.idea).text = t.value; autoGrow(t); put(ideas); }); });
+  $$("[data-drop-idea]").forEach((b) => b.addEventListener("click", () => { ideas.list = ideas.list.filter((i) => i.id !== b.dataset.dropIdea); put(ideas, true); rerender(); }));
+  $$("[data-assign]").forEach((s) => s.addEventListener("change", () => {
+    const idea = find(s.dataset.assign);
+    const n = +s.value;
+    idea.day = n;
+    if (n) {
+      // one memory per day: free up any other idea on that day, and name the day after the memory if it has no name yet
+      for (const o of ideas.list) if (o !== idea && o.day === n) o.day = 0;
+      const d = getDay(n);
+      if (!d.title.trim()) { d.title = idea.text; put(d, true); }
+    }
+    put(ideas, true); rerender();
+  }));
+}
+
+// ---------- styles ----------
+function viewStyles() {
+  const use = styleUse();
+  const groups = [...new Set(D.styles.map((s) => s.group))];
+  return `
+  <header class="hero">
+    <p class="mono kicker">Styles</p>
+    <h1>Borrow a <em>technique</em>, paint your own memory.</h1>
+    <p class="lede">Artists and movements to learn from. Pick the one whose feel matches the memory. Learn how they painted, then paint your own subject, not a copy of their work.</p>
+  </header>
+  ${groups.map((g) => `<section class="chapter">
+    <div class="chapter-head"><h2>${esc(g)}</h2></div>
+    <div class="style-grid">${D.styles.filter((s) => s.group === g).map((s) => `<div class="glass card style-card">
+      <h3>${esc(s.name)}</h3><p class="small">${esc(s.how)}</p>
+      ${use[s.name] ? `<div class="used">${use[s.name].map((n) => `<a class="pill s-2" href="#/day/${n}">Day ${pad(n)}</a>`).join("")}</div>` : ""}
+    </div>`).join("")}</div>
+  </section>`).join("")}`;
+}
+
+// ---------- materials ----------
 function viewMaterials() {
   const shop = getShop();
   const map = allMaterials();
@@ -284,16 +414,15 @@ function viewMaterials() {
     <input class="note" data-note="${esc(name)}" value="${esc(shop.notes[name] || "")}" placeholder="Price, shop or link">
     ${removable ? `<button class="x inline" data-unkit="${esc(name)}" aria-label="Remove">×</button>` : ""}
   </li>`;
-  const kit = [...D.kit, ...shop.extraKit];
   const sorted = [...map.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
-  const total = kit.length + sorted.length + D.frames.length;
-  const got = [...kit, ...sorted.map((x) => x[0]), ...D.frames].filter((n) => shop.got[n]).length;
+  const names = [...D.kit, ...shop.extraKit, ...sorted.map((x) => x[0]), ...D.frames];
+  const got = names.filter((nm) => shop.got[nm]).length;
   return `
   <header class="hero">
     <p class="mono kicker">Materials</p>
     <h1>Everything you <em>need</em>, in one list.</h1>
-    <p class="lede">Built from every day's page, so it updates when you change a style. Tick things off as you buy them.</p>
-    <div class="stats"><div class="glass stat"><b>${got}<small>/${total}</small></b><span>Got</span></div></div>
+    <p class="lede">Built from every day's page, so it grows as you pick styles. Tick things off as you buy them.</p>
+    <div class="stats"><div class="glass stat"><b>${got}<small>/${names.length}</small></b><span>Got</span></div></div>
   </header>
   <section class="glass card">
     <div class="card-head"><span class="mono kicker">Everyday kit</span></div>
@@ -301,8 +430,8 @@ function viewMaterials() {
     <form class="add-row" id="add-kit"><input placeholder="Add to the everyday kit" aria-label="Add to the everyday kit"><button class="btn small-btn">Add</button></form>
   </section>
   <section class="glass card">
-    <div class="card-head"><span class="mono kicker">Style extras</span><span class="small muted">Most-used first</span></div>
-    <ul class="shop">${sorted.map(([k, days]) => row(k, days)).join("") || `<li class="muted">No extras yet.</li>`}</ul>
+    <div class="card-head"><span class="mono kicker">For the styles you've picked</span><span class="small muted">Most-used first</span></div>
+    <ul class="shop">${sorted.map(([k, days]) => row(k, days)).join("") || `<li class="muted small">Nothing yet. Pick a style on a day and what it needs shows up here.</li>`}</ul>
   </section>
   <section class="glass card">
     <div class="card-head"><span class="mono kicker">Frames (30, slot design)</span></div>
@@ -311,12 +440,13 @@ function viewMaterials() {
 }
 function bindMaterials() {
   const shop = getShop();
-  $$("[data-got]").forEach((c) => c.addEventListener("change", () => { shop.got[c.dataset.got] = c.checked; if (!c.checked) delete shop.got[c.dataset.got]; put(shop, true); rerender(); }));
+  $$("[data-got]").forEach((c) => c.addEventListener("change", () => { if (c.checked) shop.got[c.dataset.got] = true; else delete shop.got[c.dataset.got]; put(shop, true); rerender(); }));
   $$("[data-note]").forEach((i) => i.addEventListener("input", () => { shop.notes[i.dataset.note] = i.value; put(shop); }));
   $("#add-kit").addEventListener("submit", (e) => { e.preventDefault(); const v = $("input", e.target).value.trim(); if (!v) return; shop.extraKit.push(v); put(shop, true); rerender(); });
   $$("[data-unkit]").forEach((b) => b.addEventListener("click", () => { shop.extraKit = shop.extraKit.filter((k) => k !== b.dataset.unkit); put(shop, true); rerender(); }));
 }
 
+// ---------- series ----------
 function viewSeries() {
   const s = getSeries();
   return `
@@ -327,20 +457,18 @@ function viewSeries() {
   </header>
   <section class="glass card">
     ${field("concept", "The concept", s.concept, "What this series is really about, in a few lines.", 4)}
-    ${field("arc", "The arc", s.arc, "Where it starts (day 1) and where it ends (day 30). How you change along the way.", 4)}
+    ${field("arc", "The arc", s.arc, "From the earliest memory to now. What runs through all of them? What do you realise by day 30?", 4)}
     ${field("filming", "Filming notes", s.filming, "Shots, setup, how the long-form and the reels fit together.", 4)}
     ${field("buying", "Selling the pieces", s.buying, "Prices, the drop date, prints, which pieces to auction.", 3)}
   </section>`;
 }
-function bindSeries() {
-  const s = getSeries();
-  $$("textarea[data-key]").forEach((el) => { autoGrow(el); el.addEventListener("input", () => { s[el.dataset.key] = el.value; autoGrow(el); put(s); }); });
-}
+function bindSeries() { const s = getSeries(); bindTextareas(s, () => put(s)); }
 
 // ---------- routing ----------
 let pasteHandler = null;
 document.addEventListener("paste", (e) => pasteHandler && pasteHandler(e));
 let current = "";
+const PAGES = { ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const m = h.match(/^day\/(\d+)$/);
@@ -348,9 +476,8 @@ function route() {
   pasteHandler = null;
   let nav = "home";
   if (m && +m[1] >= 1 && +m[1] <= TOTAL) { app.innerHTML = viewDay(+m[1]); bindDay(+m[1]); nav = ""; }
-  else if (h === "materials") { app.innerHTML = viewMaterials(); bindMaterials(); nav = "materials"; }
-  else if (h === "series") { app.innerHTML = viewSeries(); bindSeries(); nav = "series"; }
-  else { app.innerHTML = viewHome(); }
+  else if (PAGES[h]) { app.innerHTML = PAGES[h][0](); PAGES[h][1]?.(); nav = h; }
+  else app.innerHTML = viewHome();
   $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));
   if (current !== h) window.scrollTo(0, 0);
   current = h;

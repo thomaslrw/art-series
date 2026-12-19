@@ -1,8 +1,60 @@
-// Starting plan for the 30 days. Everything here is only the first draft:
-// every field can be edited on the site, and your edits are what get saved.
-// Ordered from controlled and simple to loose, textured and expressive.
+// Starting plan. Everything here is a first draft: every field can be edited on the site,
+// and your edits are what get saved.
+// The series is memory-first: each day is one happy memory, in order from early childhood to now.
+// The style is picked afterwards, to fit how the memory felt.
 
 window.ART_DEFAULTS = {
+  chapters: [
+    { name: "Early childhood", from: 1, to: 8 },
+    { name: "Growing up", from: 9, to: 16 },
+    { name: "Teenage years", from: 17, to: 24 },
+    { name: "Recent years", from: 25, to: 29 },
+    { name: "Now", from: 30, to: 30 },
+  ],
+
+  ideas: [
+    "Mountain biking in Canada: one of the happiest, freest times of my life",
+    "Holidays in Portugal",
+  ],
+
+  themes: ["Connection", "Freedom", "Presence", "Gratitude", "Curiosity", "Belonging", "Play", "Courage", "Simplicity", "Wonder"],
+
+  // Artists and movements to borrow a technique from. Pick one per memory, or type your own.
+  styles: [
+    { name: "Van Gogh", group: "Thick paint and texture", how: "Heavy swirling impasto: every stroke follows the movement of the scene, laid on thick with a stiff brush or knife.", materials: ["Heavy body white", "Stiff hog brushes"] },
+    { name: "Wayne Thiebaud", group: "Thick paint and texture", how: "Thick, buttery paint with bright coloured outlines glowing round every shape, and strong shadows.", materials: ["Heavy body white", "Gel medium"] },
+    { name: "Frank Auerbach", group: "Thick paint and texture", how: "Paint applied, scraped off and rebuilt again and again until it's centimetres thick.", materials: ["Heavy body white", "Gel medium"] },
+    { name: "Anselm Kiefer", group: "Thick paint and texture", how: "Sand, cracked paste and rough surfaces worked into the paint for a heavy, raw landscape.", materials: ["Modelling paste", "Fine sand", "Crackle medium"] },
+    { name: "Antoni Tàpies", group: "Thick paint and texture", how: "A surface built up like an old wall, with marks and symbols scratched into it.", materials: ["Modelling paste", "Wooden skewer or clay tool"] },
+    { name: "Gerhard Richter", group: "Thick paint and texture", how: "Layers of wet colour pulled across the board with a squeegee. Every pull is a gamble.", materials: ["Squeegee or old card", "Slow-drying medium"] },
+    { name: "Edward Hopper", group: "Painting masters", how: "Quiet scenes held together by strong light and long shadows. Simple shapes, careful light.", materials: ["Fine detail brush"] },
+    { name: "Caravaggio", group: "Painting masters", how: "Figures lit dramatically out of near-total darkness (chiaroscuro).", materials: ["Fine detail brush", "Glazing medium"] },
+    { name: "Vermeer", group: "Painting masters", how: "Soft window light built up in thin glazes over a careful underpainting.", materials: ["Glazing medium", "Fine detail brush"] },
+    { name: "Monet", group: "Painting masters", how: "Painted in one sitting with broken, flickering colour to catch the light before it changes.", materials: [] },
+    { name: "Seurat", group: "Painting masters", how: "A full scene built entirely from small dots of pure colour that mix in the eye.", materials: ["Cotton buds", "Fine detail brush"] },
+    { name: "Cézanne", group: "Painting masters", how: "The scene broken into blocky planes of colour, built with parallel strokes.", materials: [] },
+    { name: "Trompe-l'œil", group: "Painting masters", how: "An object, such as an old photo, painted so realistically it looks taped onto the board.", materials: ["Fine detail brush", "Reference photo printout"] },
+    { name: "Lawren Harris (Group of Seven)", group: "Landscape and place", how: "Smooth, simplified, monumental mountains and skies in cool clean colour.", materials: ["Soft blending brush", "Masking tape (low tack)"] },
+    { name: "Tom Thomson", group: "Landscape and place", how: "Wild lakes and wind-bent pines in bold, chunky strokes on a coloured ground.", materials: ["Stiff hog brushes"] },
+    { name: "Peter Doig", group: "Landscape and place", how: "Dreamy, hazy scenes with drips, soft washes and odd colour, like a half-remembered memory.", materials: ["Slow-drying medium", "Glazing medium"] },
+    { name: "David Hockney", group: "Landscape and place", how: "Saturated, sunny colour with flat shapes and squiggly water patterns.", materials: ["Masking tape (low tack)"] },
+    { name: "Hiroshi Nagai (city pop)", group: "Landscape and place", how: "Crisp 80s look: smooth gradient skies, hard-edged palms, pools and buildings.", materials: ["Masking tape (low tack)", "Soft blending brush"] },
+    { name: "Japanese woodblock (Hokusai)", group: "Landscape and place", how: "Flat areas of colour, fine dark outlines and stylised waves and clouds.", materials: ["Fine detail brush"] },
+    { name: "Magritte", group: "Mind and meaning", how: "A realistic scene with one impossible, dreamlike twist.", materials: ["Fine detail brush", "Soft blending brush"] },
+    { name: "Hilma af Klint", group: "Mind and meaning", how: "Symbols, spirals and soft geometric diagrams in pastel and gold.", materials: ["Metallic gold acrylic", "Ruler and pencil"] },
+    { name: "Kandinsky", group: "Mind and meaning", how: "Painting a piece of music: shapes, lines and colours that follow the sound.", materials: [] },
+    { name: "Rothko", group: "Mind and meaning", how: "Soft glowing blocks of colour built from dozens of thin layers.", materials: ["Glazing medium", "Large flat brush"] },
+    { name: "Frida Kahlo", group: "Mind and meaning", how: "A self-portrait surrounded by the symbols, places and things of a story.", materials: ["Fine detail brush", "Mirror or reference photo"] },
+    { name: "Basquiat", group: "Mind and meaning", how: "Raw and layered: words, crowns and crossings-out painted straight in.", materials: ["Paint pens"] },
+    { name: "Klimt", group: "Pattern, graphic and bold", how: "A figure or scene wrapped in dense gold pattern.", materials: ["Metallic gold acrylic", "Fine detail brush"] },
+    { name: "Bridget Riley", group: "Pattern, graphic and bold", how: "Precise lines and curves that seem to move: an optical illusion painted by hand.", materials: ["Masking tape (low tack)", "Ruler and pencil"] },
+    { name: "Yayoi Kusama", group: "Pattern, graphic and bold", how: "Obsessive dots and nets covering everything.", materials: ["Cotton buds"] },
+    { name: "Roy Lichtenstein", group: "Pattern, graphic and bold", how: "A comic-book panel with bold outlines and hand-painted halftone dots.", materials: ["Fine detail brush", "Card for stencils"] },
+    { name: "Jackson Pollock", group: "Pattern, graphic and bold", how: "Drips and pours from above, moving round the board with the whole body.", materials: ["Pouring medium", "Drop cloth or old sheet"] },
+    { name: "Shepard Fairey", group: "Pattern, graphic and bold", how: "A layered stencil poster with a limited palette and collage texture.", materials: ["Card for stencils", "Craft knife", "Cutting mat"] },
+    { name: "Raised azulejo tiles", group: "Pattern, graphic and bold", how: "Portuguese blue and white tiles built up in modelling paste and finished with a glossy varnish.", materials: ["Modelling paste", "Gloss varnish", "Ruler and pencil"] },
+  ],
+
   // Used every day, so listed once on the Materials page.
   kit: [
     "9x12 inch canvas boards (30)",
@@ -25,37 +77,5 @@ window.ART_DEFAULTS = {
     "Mitre box and saw",
     "Corner clamps",
     "3mm slot cut in the strips (table saw or timber merchant)",
-  ],
-  days: [
-    { style: "Monochrome", how: "One colour plus white only. Every bit of depth comes from light and dark, so it trains your eye for value before colour gets involved.", materials: [] },
-    { style: "Continuous line", how: "A loose colour wash first, then one unbroken line drawn over it with a fine brush. The brush never leaves the board.", materials: ["Fine detail brush"] },
-    { style: "Pointillism", how: "The whole image built from dots of pure colour. Up close it's dots, from across the room it becomes a picture.", materials: ["Cotton buds"] },
-    { style: "Colour field", how: "Large, quiet blocks of colour with soft edges. Almost nothing happens, which is the point.", materials: ["Large flat brush"] },
-    { style: "Silhouette at sunset", how: "A smooth sky gradient, then a solid dark silhouette over it. Blend the sky wet, add the silhouette once it's dry.", materials: ["Soft blending brush"] },
-    { style: "Hard-edge geometric", how: "Tape off sharp shapes, paint, peel. Clean edges, flat colour, total control.", materials: ["Masking tape (low tack)", "Ruler and pencil"] },
-    { style: "Azulejo tile pattern", how: "Portuguese tile style: a grid of blue and white patterned squares. Pencil the grid, then paint each tile.", materials: ["Fine detail brush", "Ruler and pencil"] },
-    { style: "Pop art", how: "Flat bold colour, thick black outlines and halftone dots. Loud and graphic.", materials: ["Fine detail brush", "Cotton buds"] },
-    { style: "Pixel mosaic", how: "Pencil a grid and fill every square with one flat colour, so the image looks like low-res pixels.", materials: ["Ruler and pencil", "Masking tape (low tack)"] },
-    { style: "Stencil", how: "Cut a shape from card, then dab paint through it. Layer several stencils for depth.", materials: ["Card for stencils", "Craft knife", "Cutting mat", "Natural sea sponge"] },
-    { style: "Negative painting", how: "Paint the space around the shapes rather than the shapes themselves. The subject appears from what you leave behind.", materials: [] },
-    { style: "Glazing", how: "Thin see-through layers built up one at a time, each dry before the next, so the colour glows from underneath.", materials: ["Glazing medium"] },
-    { style: "Photorealism", how: "One memory painted as accurately as you can, from a reference photo. Slow and detailed.", materials: ["Fine detail brush", "Reference photo printout"] },
-    { style: "Dry brush", how: "Almost no paint on a stiff, dry brush, dragged lightly so it catches the texture. Good for wood, grass and weathered things.", materials: ["Old stiff brush"] },
-    { style: "Impressionist", how: "Loose, visible brushstrokes and broken colour. Catch the feeling of a moment rather than the detail.", materials: [] },
-    { style: "Sponge texture", how: "Dab colour on with a sea sponge, building foliage, clouds or rock in soft textured layers.", materials: ["Natural sea sponge"] },
-    { style: "Stamping", how: "Press real objects from the story into paint and stamp them on: shells, leaves, bubble wrap, anything.", materials: ["Found objects to stamp"] },
-    { style: "Card scrape", how: "Drop lines of paint, then drag them across the board with an old card in one pull. Fast and unrepeatable.", materials: ["Old card or squeegee"] },
-    { style: "String pull", how: "Soak string in paint, lay it on the board in a shape, then pull it out. Organic, symmetrical marks.", materials: ["Cotton string"] },
-    { style: "Splatter and drip", how: "Flick, drip and spray paint with a loaded brush and a toothbrush. Controlled chaos.", materials: ["Old toothbrush", "Drop cloth or old sheet"] },
-    { style: "Acrylic pour", how: "Mix paint with pouring medium, layer it in a cup and pour. You set it up, then you let go of control.", materials: ["Pouring medium", "Plastic cups", "Silicone oil (optional, for cells)", "Drop cloth or old sheet"] },
-    { style: "Sgraffito", how: "Paint a bright layer, let it dry, cover it with a dark layer, then scratch through the wet top layer to reveal what's underneath.", materials: ["Wooden skewer or clay tool"] },
-    { style: "Palette knife impasto", how: "Thick paint applied with a palette knife so it stands off the board. Strong ridges, no brushes.", materials: [], story: "Idea: the Canadian mountains. Mountain biking there was one of the happiest, freest times of my life." },
-    { style: "Abstract expressionism", how: "Big gestural marks straight from how you feel. No subject, just energy and movement.", materials: ["Large flat brush"] },
-    { style: "Sand texture", how: "Mix real fine sand into the paint for a gritty, physical surface. A beach you can actually touch.", materials: ["Fine sand", "Gel medium"] },
-    { style: "Crackle", how: "Crackle medium between two contrasting layers splits the top coat into cracks as it dries. Instantly looks old and weathered.", materials: ["Crackle medium"] },
-    { style: "Modelling paste relief", how: "Build raised shapes with modelling paste, let it set hard, then paint over it so the image stands out from the board.", materials: ["Modelling paste"] },
-    { style: "Fabric impression", how: "Press lace or textured fabric into gel medium on the board, seal it, then paint over so the pattern shows through.", materials: ["Lace or textured fabric", "Gel medium"] },
-    { style: "Collage and paint", how: "Real keepsakes such as tickets, maps and photos sealed onto the board with gel medium, then painted into.", materials: ["Paper keepsakes (tickets, maps, photos)", "Gel medium"] },
-    { style: "Carved texture", how: "Build a thick layer of modelling paste, then carve lines and shapes back into it before it sets. Paint and dry brush over the top so the carving pops.", materials: ["Modelling paste", "Wooden skewer or clay tool", "Old stiff brush"] },
   ],
 };
