@@ -256,13 +256,14 @@ window.ART_DAYS = [
     takeaway: "Call it excitement.",
   },
   {
-    title: "One day at a time",
-    story: "I want to stop stressing about the future and focus on the current day. One day, hour, minute at a time.",
-    feeling: "Calm, focused",
-    themes: ["Presence", "Simplicity"],
-    scene: "Stepping stones across a river, each one clear, the far bank hazy.",
-    thought: "• The future is a story the mind keeps rewriting\n• You only ever have to cross one stone\n• Small days add up to a big life\n• How these 30 days taught me that",
-    takeaway: "Just today. Then just today again.",
+    rev: 3,
+    title: "One step at a time",
+    story: "Striding Edge on Helvellyn, in the Lake District. During a work project up north, a friend and colleague and I used a day off to drive over from Middlesbrough and climb it. My favourite photo I've ever taken is from that day: a line of climbers picking their way along the ridge in the snow. Up there you can't think about the summit, only the next handhold.",
+    feeling: "Calm, focused, quietly proud",
+    themes: ["Presence", "Courage", "Connection"],
+    scene: "From my own photo: a steep, snow-dusted rocky ridge climbing diagonally up the board, with a line of small dark climbers silhouetted against a pale sky, each one a step behind the last. A soft warm break of light in the sky keeps it hopeful rather than bleak.",
+    thought: "• We could have spent our day off resting. We drove across the country to climb a mountain instead\n• On Striding Edge the summit is out of your head. All that exists is the next rock and where your feet go\n• That's the most present I've felt in years, and the least I've worried about the future\n• Stress mostly lives in the bits of life that haven't happened yet\n• Big things get done the same way: one step, then the next one\n• How these 30 days taught me that",
+    takeaway: "Just the next step. Then the next one.",
   },
   {
     title: "The world has everything to offer",
@@ -526,12 +527,15 @@ window.ART_DAY_STYLES = [
     ]
   },
   {
-    "style": "Monochrome tonal study",
-    "how": "One colour only (for example ultramarine) plus white and black. Every stone and ripple is described purely through light and dark values.",
+    "style": "Tonal study with a warm accent",
+    "how": "Almost monochrome, like the photo: the ridge built from cool blue-greys and dark umber, snow laid on and scraped back with the palette knife so the rock texture shows through. The climbers are crisp dark silhouettes in fine brushwork. The only warm colour is a soft golden break of light in the pale sky, so the eye goes from the climbers up to the light.",
     "materials": [
-      "Ultramarine blue"
+      "Ultramarine blue",
+      "Burnt umber",
+      "Small palette knife",
+      "Fine detail brush"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Naïve folk art",

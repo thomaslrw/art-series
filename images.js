@@ -220,7 +220,11 @@ window.ART_DAY_IMAGES = [
    "credit": "https://commons.wikimedia.org/wiki/File:Hyperrealism_painting_by_Payam_Morshedi.jpeg"
   }
  ],
- [],
+ [
+  {
+   "src": "img/day28-striding-edge.jpg"
+  }
+ ],
  [
   {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Henri_Rousseau_-_Il_sogno.jpg/500px-Henri_Rousseau_-_Il_sogno.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
