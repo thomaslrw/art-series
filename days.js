@@ -307,10 +307,10 @@ window.ART_DAY_STYLES = [
     "style": "Swirling impasto",
     "how": "Thick paint laid on with a stiff brush in curving, directional strokes that follow the movement of the scene. The paint stands off the board.",
     "materials": [
-      "Heavy body acrylics",
-      "Stiff hog brushes",
-      "Gel medium"
-    ]
+      "Gel medium (optional, bulks out thick paint)",
+      "Stiff hog brushes"
+    ],
+    "rev": 3
   },
   {
     "style": "Fauvism",
@@ -324,19 +324,19 @@ window.ART_DAY_STYLES = [
     "style": "Colour field glazing",
     "how": "Wide soft bands of colour built from many thin, see-through glazes, each dry before the next, so the colour glows. Minimal detail: just the tiny bench silhouette.",
     "materials": [
-      "Matte or gloss medium (for glazing)",
+      "Gel medium (thinned for glazing)",
       "Large flat brush"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Romantic dramatic sky",
     "how": "Big dramatic clouds blended with soft brushes, then thin glazes of warm light breaking through the storm. Contrast is everything: dark heavy cloud against one bright opening.",
     "materials": [
       "Soft blending brush",
-      "Matte or gloss medium (for glazing)"
+      "Gel medium (thinned for glazing)"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Sacred geometry linework",
@@ -361,11 +361,11 @@ window.ART_DAY_STYLES = [
     "style": "Realism with glazing",
     "how": "A brown monochrome underpainting first, then thin warm glazes on top to build soft lamplight. Slow and careful, like the old masters.",
     "materials": [
-      "Matte or gloss medium (for glazing)",
+      "Gel medium (thinned for glazing)",
       "Burnt umber",
       "Fine detail brush"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Hard-edge geometric abstraction",
@@ -398,9 +398,9 @@ window.ART_DAY_STYLES = [
     "style": "Chiaroscuro nocturne",
     "how": "Paint the board solid black first (Mars Black over the gesso), then paint only the light: the glowing window and the light it throws. Everything else stays in shadow.",
     "materials": [
-      "Matte or gloss medium (for glazing)"
+      "Gel medium (thinned for glazing)"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Pointillism",
@@ -414,8 +414,10 @@ window.ART_DAY_STYLES = [
     "style": "Palette knife painting",
     "how": "No brushes at all: every mark made with a painting knife, so the café is built from crisp, chunky slabs of colour.",
     "materials": [
-      "Painting knife set (varied shapes)"
-    ]
+      "Palette knife set",
+      "Gel medium (optional, bulks out thick paint)"
+    ],
+    "rev": 3
   },
   {
     "style": "Sgraffito",
@@ -482,8 +484,9 @@ window.ART_DAY_STYLES = [
     "how": "Paint the whole board a bold orange or red first, then attack it with chunky, confident strokes, letting the ground glow through the gaps.",
     "materials": [
       "Stiff hog brushes",
-      "Heavy body acrylics"
-    ]
+      "Gel medium (optional, bulks out thick paint)"
+    ],
+    "rev": 3
   },
   {
     "style": "Raised azulejo tiles",
@@ -499,10 +502,10 @@ window.ART_DAY_STYLES = [
     "style": "Jewel-tone crystal painting",
     "how": "A rough dark rock painted matte, broken open to crystals built from sharp faceted shapes. Each facet gets a light side, a dark side and a bright highlight, glazed in deep jewel colours so it looks lit from inside.",
     "materials": [
-      "Matte or gloss medium (for glazing)",
+      "Gel medium (thinned for glazing)",
       "Fine detail brush"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Minimalism",
