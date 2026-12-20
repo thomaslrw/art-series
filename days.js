@@ -287,34 +287,264 @@ window.ART_DAYS = [
 // One technique per day, chosen so all 30 use a different way of painting (acrylic only).
 // Each entry fills that day's Style, "How it's done" and materials until you edit them.
 window.ART_DAY_STYLES = [
-  { style: "Atmospheric landscape", how: "Soft blended gradients and aerial perspective: everything fades paler and bluer into the distance, so the one sharp tiny detail jumps out. Blend wet, work fast, add the detail last with a fine brush.", materials: ["Soft blending brush", "Slow-drying medium", "Fine detail brush"] },
-  { style: "Impressionism", how: "Short broken strokes of pure colour placed side by side rather than blended. Paint fast in one sitting and chase the light, not the detail.", materials: ["Filbert brushes"] },
-  { style: "Swirling impasto", how: "Thick paint laid on with a stiff brush in curving, directional strokes that follow the movement of the scene. The paint stands off the board.", materials: ["Heavy body acrylics", "Stiff hog brushes", "Gel medium"] },
-  { style: "Mixed-media collage", how: "Torn printed paper (magazines, adverts, screenshots) sealed down with gel medium, then painted into. Dense and noisy on one side, fading into clean, calm paint on the other.", materials: ["Gel medium", "Magazines and printed paper", "Old brush for glue"] },
-  { style: "Colour field glazing", how: "Wide soft bands of colour built from many thin, see-through glazes, each dry before the next, so the colour glows. Minimal detail: just the tiny bench silhouette.", materials: ["Glazing medium", "Large flat brush", "Hairdryer (to speed drying)"] },
-  { style: "Squeegee abstraction", how: "Lay wet bands of colour, then drag a squeegee across in one pull so the colours smear and break. Repeat in layers until storm and sun emerge.", materials: ["Squeegee or old card", "Slow-drying medium"] },
-  { style: "Sacred geometry linework", how: "Precise spirals and circles drawn with compass and ruler over a soft painted ground, picked out in fine lines and metallic gold.", materials: ["Compass", "Ruler and pencil", "Metallic gold acrylic", "Liner brush"] },
-  { style: "Textured relief", how: "Build the stone blocks up with modelling paste and sand using a palette knife, let them cure hard, then paint and dry-brush so every chip and edge catches the light.", materials: ["Modelling paste", "Fine sand", "Old stiff brush"] },
-  { style: "Realism with glazing", how: "A brown monochrome underpainting first, then thin warm glazes on top to build soft lamplight. Slow and careful, like the old masters.", materials: ["Glazing medium", "Burnt umber", "Fine detail brush"] },
-  { style: "Hard-edge geometric abstraction", how: "Tape off crisp shapes and rays, paint flat colour, peel. The prism and the sound waves become clean geometry.", materials: ["Masking tape (low tack)", "Ruler and pencil", "Flat brushes"] },
-  { style: "Acrylic pour", how: "Mix colours with pouring medium, layer them in a cup, flip it onto the board and tilt. A few drops of silicone oil make cells that look like galaxies. Flick white stars on with a toothbrush once it's dry.", materials: ["Pouring medium", "Plastic cups", "Silicone oil", "Old toothbrush", "Drop cloth or old sheet"] },
-  { style: "Japanese woodblock style", how: "Flat areas of colour inside fine dark outlines, stylised curling waves and foam claws, a limited palette of blues and creams.", materials: ["Liner brush", "Fine detail brush"] },
-  { style: "Chiaroscuro nocturne", how: "Start on a black ground and paint only the light: the glowing window and the light it throws. Everything else stays in shadow.", materials: ["Black gesso", "Glazing medium"] },
-  { style: "Pointillism", how: "The whole scene built from small dots of pure colour that mix in the eye from a distance. Hours of patience, which makes a great time-lapse.", materials: ["Cotton buds", "Small round brushes"] },
-  { style: "Palette knife painting", how: "No brushes at all: every mark made with a painting knife, so the café is built from crisp, chunky slabs of colour.", materials: ["Painting knife set (varied shapes)"] },
-  { style: "Sgraffito", how: "A bright layer first, let it dry, then a dark layer on top. While the top is wet, scratch through it to reveal the colour underneath, like peeling off a mask.", materials: ["Wooden skewer or clay tools", "Rubber colour shaper"] },
-  { style: "Cubism", how: "The workbench broken into faceted planes, seen from several angles at once, in warm earthy colour.", materials: ["Ruler and pencil", "Flat brushes"] },
-  { style: "Retro gradient (80s city pop)", how: "Silky smooth gradient sky blended with a sponge, then crisp hard edges for the window frame and wing. Clean, nostalgic and graphic.", materials: ["Makeup sponges", "Masking tape (low tack)", "Soft blending brush"] },
-  { style: "Loose wet washes", how: "Acrylic thinned right down so it behaves like watercolour: loose, fast, drippy washes, with a few sharp details on top. Lets the coffee literally drip.", materials: ["Flow improver", "Mop brush", "Spray bottle"] },
-  { style: "Pop art", how: "Bold flat colour, thick black outlines and halftone dots stencilled on, like a comic panel.", materials: ["Card for stencils", "Black paint pen", "Liner brush"] },
-  { style: "Wet-in-wet dreamscape", how: "Mist the board and blend colours while everything is wet so edges dissolve, then let a few drips run. Soft, hazy, half-remembered.", materials: ["Slow-drying medium", "Spray bottle", "Soft blending brush"] },
-  { style: "Surrealism", how: "A carefully realistic street with one impossible twist: the bright door opens onto open sky.", materials: ["Fine detail brush", "Soft blending brush"] },
-  { style: "Expressionism on a coloured ground", how: "Paint the whole board a bold orange or red first, then attack it with chunky, confident strokes, letting the ground glow through the gaps.", materials: ["Stiff hog brushes", "Heavy body acrylics"] },
-  { style: "Raised azulejo tiles", how: "Pencil a tile grid, build the tile edges and patterns up slightly with modelling paste, then paint the ship scene in cobalt blue and white. A gloss varnish makes it shine like ceramic.", materials: ["Modelling paste", "Gloss varnish", "Ruler and pencil", "Cobalt blue"] },
-  { style: "Metallic and gold leaf", how: "Imitation gold leaf laid onto size for the glittering crystals, with metallic and interference acrylics around it. The rough rock outside stays matte and dark.", materials: ["Imitation gold leaf", "Gold leaf size (adhesive)", "Metallic and interference acrylics"] },
-  { style: "Stencil and splatter (street art)", how: "Cut card stencils for the skyline and hill, sponge through them in layers, then flick and splatter the city lights with a toothbrush.", materials: ["Card for stencils", "Craft knife", "Cutting mat", "Old toothbrush"] },
-  { style: "Photorealism", how: "Grid up a reference photo and paint it as accurately as you can: the frozen second before the jump.", materials: ["Reference photo printout", "Ruler and pencil", "Fine detail brush"] },
-  { style: "Sponge and stamping", how: "Stones printed with sponges and real pebbles dipped in paint, the water dabbed in with a sea sponge. Texture made by pressing, not brushing.", materials: ["Natural sea sponge", "Pebbles for stamping"] },
-  { style: "Naïve folk art", how: "Flat, cheerful, decorative: balloons covered in patterns, simple shapes, no worry about perspective. Pure joy over accuracy.", materials: ["Fine detail brush", "Paint pens"] },
-  { style: "Symbolic self-portrait", how: "A self-portrait painted from a mirror or photo, surrounded by small symbols from the other 29 paintings: the shell, the coffee, the door, the boat, the wave.", materials: ["Mirror or reference photo", "Fine detail brush", "Ruler and pencil"] },
+  {
+    "style": "Atmospheric landscape",
+    "how": "Soft blended gradients and aerial perspective: everything fades paler and bluer into the distance, so the one sharp tiny detail jumps out. Blend wet, work fast, add the detail last with a fine brush.",
+    "materials": [
+      "Soft blending brush",
+      "Slow-drying medium",
+      "Fine detail brush"
+    ]
+  },
+  {
+    "style": "Impressionism",
+    "how": "Short broken strokes of pure colour placed side by side rather than blended. Paint fast in one sitting and chase the light, not the detail.",
+    "materials": [
+      "Filbert brushes"
+    ]
+  },
+  {
+    "style": "Swirling impasto",
+    "how": "Thick paint laid on with a stiff brush in curving, directional strokes that follow the movement of the scene. The paint stands off the board.",
+    "materials": [
+      "Heavy body acrylics",
+      "Stiff hog brushes",
+      "Gel medium"
+    ]
+  },
+  {
+    "style": "Fauvism",
+    "how": "Wild, unnatural colour straight from the tube: pinks, greens and oranges where you wouldn't expect them, laid in bold confident strokes. Let the loud colour on one side fade into soft calm neutrals on the other.",
+    "materials": [
+      "Flat brushes"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Colour field glazing",
+    "how": "Wide soft bands of colour built from many thin, see-through glazes, each dry before the next, so the colour glows. Minimal detail: just the tiny bench silhouette.",
+    "materials": [
+      "Matte or gloss medium (for glazing)",
+      "Large flat brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Romantic dramatic sky",
+    "how": "Big dramatic clouds blended with soft brushes, then thin glazes of warm light breaking through the storm. Contrast is everything: dark heavy cloud against one bright opening.",
+    "materials": [
+      "Soft blending brush",
+      "Matte or gloss medium (for glazing)"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Sacred geometry linework",
+    "how": "Precise spirals and circles drawn with compass and ruler over a soft painted ground, then picked out in fine painted lines in one light colour.",
+    "materials": [
+      "Compass",
+      "Ruler and pencil",
+      "Liner brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Textured relief",
+    "how": "Build the stone blocks up with modelling paste using a palette knife, let them cure hard overnight, then paint and dry-brush so every chip and edge catches the light.",
+    "materials": [
+      "Modelling paste",
+      "Old stiff brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Realism with glazing",
+    "how": "A brown monochrome underpainting first, then thin warm glazes on top to build soft lamplight. Slow and careful, like the old masters.",
+    "materials": [
+      "Matte or gloss medium (for glazing)",
+      "Burnt umber",
+      "Fine detail brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Hard-edge geometric abstraction",
+    "how": "Tape off crisp shapes and rays, paint flat colour, peel. The prism and the sound waves become clean geometry.",
+    "materials": [
+      "Masking tape (low tack)",
+      "Ruler and pencil",
+      "Flat brushes"
+    ]
+  },
+  {
+    "style": "Hand-painted space",
+    "how": "Soft blended nebula clouds built up in layers on a dark ground, then stars added by hand: dry-brushed haze, tiny dots with the tip of a liner brush, a few bigger glowing stars with a soft halo.",
+    "materials": [
+      "Soft blending brush",
+      "Liner brush",
+      "Old stiff brush (for dry brush)"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Japanese woodblock style",
+    "how": "Flat areas of colour inside fine dark outlines, stylised curling waves and foam claws, a limited palette of blues and creams.",
+    "materials": [
+      "Liner brush",
+      "Fine detail brush"
+    ]
+  },
+  {
+    "style": "Chiaroscuro nocturne",
+    "how": "Paint the board solid black first (Mars Black over the gesso), then paint only the light: the glowing window and the light it throws. Everything else stays in shadow.",
+    "materials": [
+      "Matte or gloss medium (for glazing)"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Pointillism",
+    "how": "The whole scene built from small dots of pure colour that mix in the eye from a distance. Hours of patience, which makes a great time-lapse.",
+    "materials": [
+      "Cotton buds",
+      "Small round brushes"
+    ]
+  },
+  {
+    "style": "Palette knife painting",
+    "how": "No brushes at all: every mark made with a painting knife, so the café is built from crisp, chunky slabs of colour.",
+    "materials": [
+      "Painting knife set (varied shapes)"
+    ]
+  },
+  {
+    "style": "Sgraffito",
+    "how": "A bright layer first, let it dry, then a dark layer on top. While the top is wet, scratch through it to reveal the colour underneath, like peeling off a mask.",
+    "materials": [
+      "Wooden skewer or clay tools",
+      "Rubber colour shaper"
+    ]
+  },
+  {
+    "style": "Cubism",
+    "how": "The workbench broken into faceted planes, seen from several angles at once, in warm earthy colour.",
+    "materials": [
+      "Ruler and pencil",
+      "Flat brushes"
+    ]
+  },
+  {
+    "style": "Retro gradient (80s city pop)",
+    "how": "A silky smooth gradient sky blended wet with a soft brush, then crisp taped edges for the window frame and wing. Clean, nostalgic and graphic.",
+    "materials": [
+      "Soft blending brush",
+      "Masking tape (low tack)"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Loose wet washes",
+    "how": "Acrylic thinned right down so it behaves like watercolour: loose, fast, drippy washes, with a few sharp details on top. Lets the coffee literally drip.",
+    "materials": [
+      "Flow improver",
+      "Mop brush",
+      "Spray bottle"
+    ]
+  },
+  {
+    "style": "Pop art",
+    "how": "Bold flat colour, thick black outlines and halftone dots painted by hand with the tip of a round brush, like a comic panel.",
+    "materials": [
+      "Liner brush",
+      "Small round brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Wet-in-wet dreamscape",
+    "how": "Mist the board and blend colours while everything is wet so edges dissolve, then let a few drips run. Soft, hazy, half-remembered.",
+    "materials": [
+      "Slow-drying medium",
+      "Spray bottle",
+      "Soft blending brush"
+    ]
+  },
+  {
+    "style": "Surrealism",
+    "how": "A carefully realistic street with one impossible twist: the bright door opens onto open sky.",
+    "materials": [
+      "Fine detail brush",
+      "Soft blending brush"
+    ]
+  },
+  {
+    "style": "Expressionism on a coloured ground",
+    "how": "Paint the whole board a bold orange or red first, then attack it with chunky, confident strokes, letting the ground glow through the gaps.",
+    "materials": [
+      "Stiff hog brushes",
+      "Heavy body acrylics"
+    ]
+  },
+  {
+    "style": "Raised azulejo tiles",
+    "how": "Pencil a tile grid, build the tile edges and patterns up slightly with modelling paste, then paint the ship scene in cobalt blue and white. A gloss varnish makes it shine like ceramic.",
+    "materials": [
+      "Modelling paste",
+      "Gloss varnish",
+      "Ruler and pencil",
+      "Cobalt blue"
+    ]
+  },
+  {
+    "style": "Jewel-tone crystal painting",
+    "how": "A rough dark rock painted matte, broken open to crystals built from sharp faceted shapes. Each facet gets a light side, a dark side and a bright highlight, glazed in deep jewel colours so it looks lit from inside.",
+    "materials": [
+      "Matte or gloss medium (for glazing)",
+      "Fine detail brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Minimalism",
+    "how": "Huge calm empty sky taking up most of the board, with the city skyline tiny and precise along the bottom edge. Restraint is the technique: as little as possible, placed perfectly.",
+    "materials": [
+      "Masking tape (low tack)",
+      "Fine detail brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Photorealism",
+    "how": "Grid up a reference photo and paint it as accurately as you can: the frozen second before the jump.",
+    "materials": [
+      "Reference photo printout",
+      "Ruler and pencil",
+      "Fine detail brush"
+    ]
+  },
+  {
+    "style": "Monochrome tonal study",
+    "how": "One colour only (for example ultramarine) plus white and black. Every stone and ripple is described purely through light and dark values.",
+    "materials": [
+      "Ultramarine blue"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Naïve folk art",
+    "how": "Flat, cheerful, decorative: balloons covered in hand-painted patterns, simple shapes, no worry about perspective. Pure joy over accuracy.",
+    "materials": [
+      "Fine detail brush"
+    ],
+    "rev": 2
+  },
+  {
+    "style": "Symbolic self-portrait",
+    "how": "A self-portrait painted from a mirror or photo, surrounded by small symbols from the other 29 paintings: the shell, the coffee, the door, the boat, the wave.",
+    "materials": [
+      "Mirror or reference photo",
+      "Fine detail brush",
+      "Ruler and pencil"
+    ]
+  }
 ];

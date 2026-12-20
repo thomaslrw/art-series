@@ -60,6 +60,11 @@ function getDay(n) {
     d.images = [...pics, ...d.images.filter((im) => !String(im.id).startsWith("ex"))];
     d.rev = seed.rev;
   }
+  if (look.rev && (saved.styleRev || 0) < look.rev) {
+    d.style = look.style; d.how = look.how; d.materials = [...(look.materials || [])];
+    d.images = [...pics, ...d.images.filter((im) => !String(im.id).startsWith("ex"))];
+    d.styleRev = look.rev;
+  }
   d.v2 = true; d.v3 = true;
   return d;
 }

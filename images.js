@@ -43,20 +43,7 @@ window.ART_DAY_IMAGES = [
    "credit": "https://commons.wikimedia.org/wiki/File:Starry_Night_Over_the_Rhone.jpg"
   }
  ],
- [
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Kurt_Schwitters._Collage.jpg/960px-Kurt_Schwitters._Collage.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters._Collage.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Kurt_Schwitters._Cigar.jpg/960px-Kurt_Schwitters._Cigar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters._Cigar.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Kurt_Schwitters_Uviolett_1926.jpg/960px-Kurt_Schwitters_Uviolett_1926.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Kurt_Schwitters_Uviolett_1926.jpg"
-  }
- ],
+ [],
  [
   {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/500px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -217,30 +204,8 @@ window.ART_DAY_IMAGES = [
   }
  ],
  [],
- [
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg/500px-The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Gustav_Klimt_046.jpg/500px-Gustav_Klimt_046.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_046.jpg"
-  }
- ],
- [
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Kreta_%28GR%29%2C_Rethymno%2C_Radamanthios%2C_Graffiti_--_2023_--_8789.jpg/960px-Kreta_%28GR%29%2C_Rethymno%2C_Radamanthios%2C_Graffiti_--_2023_--_8789.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Kreta_(GR),_Rethymno,_Radamanthios,_Graffiti_--_2023_--_8789.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/M%C3%BCnster%2C_Hafen%2C_Wolfgang-Borchert-Theater%2C_Graffiti_--_2020_--_8119.jpg/960px-M%C3%BCnster%2C_Hafen%2C_Wolfgang-Borchert-Theater%2C_Graffiti_--_2020_--_8119.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster,_Hafen,_Wolfgang-Borchert-Theater,_Graffiti_--_2020_--_8119.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Regensburg%2C_Rote-Hahnen-Stra%C3%9Fe%2C_Graffiti_--_2026_--_4456.jpg/960px-Regensburg%2C_Rote-Hahnen-Stra%C3%9Fe%2C_Graffiti_--_2026_--_4456.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Regensburg,_Rote-Hahnen-Stra%C3%9Fe,_Graffiti_--_2026_--_4456.jpg"
-  }
- ],
+ [],
+ [],
  [
   {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/BLACK_HORSE_OIL_PAINTING_BY_RAJASEKHARAN.jpg/960px-BLACK_HORSE_OIL_PAINTING_BY_RAJASEKHARAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
