@@ -53,6 +53,13 @@ function getDay(n) {
     if (!d.materials.length) d.materials = [...(look.materials || [])];
     if (!d.images.length) d.images = pics;
   }
+  // a rewritten draft (higher rev) replaces that day's drafted text and example images, keeping your style, status and notes
+  if (seed.rev && (saved.rev || 0) < seed.rev) {
+    for (const k of ["title", "story", "feeling", "scene", "thought", "takeaway"]) d[k] = seed[k] ?? d[k];
+    d.themes = [...(seed.themes || d.themes)];
+    d.images = [...pics, ...d.images.filter((im) => !String(im.id).startsWith("ex"))];
+    d.rev = seed.rev;
+  }
   d.v2 = true; d.v3 = true;
   return d;
 }

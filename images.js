@@ -3,16 +3,20 @@
 window.ART_DAY_IMAGES = [
  [
   {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/500px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/GambierIslandSilhouette.jpg/500px-GambierIslandSilhouette.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:GambierIslandSilhouette.jpg"
   },
   {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg/500px-Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Der_M%C3%B6nch_am_Meer_-_Google_Art_Project.jpg"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Looking_to_Gambier_%284220219491%29.jpg/500px-Looking_to_Gambier_%284220219491%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Looking_to_Gambier_(4220219491).jpg"
   },
   {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg/500px-Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Mondaufgang_am_Meer_-_Google_Art_Project.jpg"
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Howe_Sound_from_Horseshoe_Bay.jpg/500px-Howe_Sound_from_Horseshoe_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Howe_Sound_from_Horseshoe_Bay.jpg"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cabin%2C_Gambier_Island_%283876703336%29.jpg/500px-Cabin%2C_Gambier_Island_%283876703336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Cabin,_Gambier_Island_(3876703336).jpg"
   }
  ],
  [

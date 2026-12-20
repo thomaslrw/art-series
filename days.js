@@ -4,12 +4,13 @@
 window.ART_DAYS = [
   // ---------- Waking up ----------
   {
-    title: "Noticing the small things",
-    story: "Every good memory I have, I was fully present for. These days my mind is never here: it's always worrying about the future.",
-    feeling: "Quiet, slowed down, finally here",
-    themes: ["Presence", "Wonder"],
-    scene: "Something vast, like a huge valley, an ocean or an endless sky, with one tiny detail painted carefully: a single lit window, a bird, a small figure. The eye has to slow down to find it.",
-    thought: "• Why I'm doing this series: I lost my spark, and I'm trying to get it back\n• My mind lives in the future. I'm rarely where my body is\n• The memories that stayed with me are vivid because I was there for them\n• Attention is the one thing we really own. Where it goes, life goes\n• Painting forces me to slow down and actually look",
+    rev: 2,
+    title: "Four days with no Wi-Fi",
+    story: "Gambier Island, Canada. Four days in a secluded log cabin with no Wi-Fi and nothing to do but take it slow: long, real conversations with my family and paddleboarding out on the water. I was completely present. I haven't felt that since, and it's the feeling I'm trying to get back.",
+    feeling: "Slow, connected, completely here",
+    themes: ["Presence", "Connection", "Simplicity"],
+    scene: "A huge, still lake with mountains rising behind it, layer after layer fading into the haze. A small log cabin tucked into the trees on the shore, and one tiny paddleboarder out on the water: the small detail you only find when you slow down and look.",
+    thought: "• Open with the honest bit: I've lost my spark, and this series is me trying to get it back\n• Four days on Gambier Island with no signal. The first day I kept reaching for my phone. By day three I'd forgotten it existed\n• What filled the space: proper conversations with my family, slow mornings, paddling out on glassy water\n• That's the last time I remember being fully present, and it's no coincidence it's one of my best memories\n• Now my mind is always somewhere else, mostly worrying about the future\n• The question for this whole series: can I find that feeling again without flying to the other side of the world?",
     takeaway: "You can't remember a moment you were never really in.",
   },
   {
