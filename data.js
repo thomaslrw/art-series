@@ -60,11 +60,13 @@ window.ART_DEFAULTS = {
 
   // Used every day, so listed once on the Materials page.
   kit: [
-    "9x12 inch canvas boards (30)",
+    "8x10 inch canvas boards (30)",
     "Acrylic paint set",
     "Titanium white (large tube)",
     "Brush set (flat, round, fan)",
     "Palette knife set",
+    "Mini palette knives",
+    "Fine black paint pen or size 0 / 00 brush",
     "Palette or old plate",
     "Gesso",
     "Water jar and paper towel",

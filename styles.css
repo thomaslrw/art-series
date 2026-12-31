@@ -198,3 +198,11 @@ a.style-card:hover { transform: translateY(-3px); color: var(--ink); }
   .shop li { grid-template-columns: 1fr auto; }
   .shop li .note { grid-column: 1 / -1; }
 }
+
+/* people in places */
+.place { font: 400 26px/1.15 var(--serif); margin: 0 0 14px; }
+details.card summary { cursor: pointer; }
+.board figure:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+.thumb { aspect-ratio: 4 / 5; }
+.tabs { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.tabs a { white-space: nowrap; }

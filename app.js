@@ -65,6 +65,17 @@ function getDay(n) {
     d.images = [...pics, ...d.images.filter((im) => !String(im.id).startsWith("ex"))];
     d.styleRev = look.rev;
   }
+  // people in places: swaps in the new painting for the day, and keeps the painting plan that was there before
+  const P = window.ART_PLACES, place = P?.days[n - 1];
+  if (place && (saved.placeRev || 0) < P.rev) {
+    if (!d.placeRev && d.scene) d.before = { scene: d.scene, style: d.style, how: d.how, materials: d.materials, images: d.images.filter((im) => String(im.id).startsWith("ex")) };
+    d.place = place.name; d.scene = place.scene; d.question = place.question;
+    d.style = place.style; d.how = place.how + "\n\nThe people: once it's dry, paint them small and dark with your finest brush or a fine paint pen.";
+    d.colours = place.colours; d.materials = [...P.materials];
+    d.images = [{ id: "place" + n, src: place.src }, ...d.images.filter((im) => !/^(ex|place)/.test(String(im.id)))];
+    if (n === 28) d.images.push({ id: "place28b", src: "img/day28-striding-edge.jpg" });
+    d.placeRev = P.rev;
+  }
   d.v2 = true; d.v3 = true;
   return d;
 }
@@ -202,7 +213,7 @@ function viewHome() {
       <div class="tile-body">
         <div class="tile-top"><span class="mono">Day ${pad(d.n)}</span>${statusPill(d.status)}</div>
         <h3 class="${d.title ? "" : "muted"}">${esc(d.title || "Topic not chosen")}</h3>
-        <p class="small muted">${esc(d.style || "Style not chosen")}</p>
+        <p class="small muted">${esc(d.place || d.style || "Style not chosen")}</p>
       </div>
     </a>`;
   };
@@ -210,10 +221,10 @@ function viewHome() {
   <header class="hero">
     <p class="mono kicker">Planning · 30 days, 30 paintings, 30 thoughts</p>
     <h1>Getting my <em>spark</em> back.</h1>
-    <p class="lede">One painting a day. Each one carries a deeper thought about life, sparked by a feeling or a time I was truly present, painted in a style that fits.</p>
+    <p class="lede">One painting a day. Each one carries a deeper thought about life, sparked by a feeling or a time I was truly present, painted as tiny people in big places.</p>
     <div class="stats">
       ${stat(days.filter((d) => d.scene.trim()).length, "Paintings planned")}
-      ${stat(days.filter((d) => d.style).length, "Styles picked")}
+      ${stat(days.filter((d) => (d.question || "").trim()).length, "Questions asked")}
       ${stat(days.filter((d) => STATUSES.indexOf(d.status) >= 2).length, "Painted")}
     </div>
   </header>
@@ -239,7 +250,9 @@ function viewDay(n) {
   <div class="cols">
     <div class="col">
       <section class="glass card">
+        ${d.place ? `<h3 class="place">${esc(d.place)}</h3>` : ""}
         ${field("scene", "The painting", d.scene, "What's on the board? Foreground, background, colours, light. It doesn't have to show the memory literally, just the feeling.", 3)}
+        ${field("question", "The question it asks", d.question || "", "One question people take away. It can be the hook for the reel too.", 1)}
         ${field("story", "Personal connection", d.story, "The memory, place or time this comes from. How it felt then, and how it compares to now.", 3)}
         ${field("feeling", "The feeling", d.feeling, "Free, safe, excited, proud, completely present…", 1)}
       </section>
@@ -256,6 +269,7 @@ function viewDay(n) {
         <div class="card-head"><span class="mono kicker">Style · technique</span><a class="small" href="#/styles">All 30 →</a></div>
         <input class="style-input" data-key="style" value="${esc(d.style)}" placeholder="Type the style or technique" aria-label="Style">
         <div class="pad-top">${field("how", "How it's done", d.how, "How this technique works, step by step.", 3)}</div>
+        ${field("colours", "Colours", d.colours || "", "The tubes you need for this one.", 1)}
       </section>
       <section class="glass card">
         <div class="card-head"><span class="mono kicker">Mood board</span><span class="small muted">${d.images.length} image${d.images.length === 1 ? "" : "s"}</span></div>
@@ -275,6 +289,9 @@ function viewDay(n) {
         <ul class="mats">${d.materials.map((m, i) => `<li><span>${esc(m)}</span><button class="x inline" data-mat="${i}" aria-label="Remove">×</button></li>`).join("") || `<li class="muted small">Nothing extra yet.</li>`}</ul>
         <form class="add-row" id="add-mat"><input placeholder="Add a material" aria-label="Add a material"><button class="btn small-btn">Add</button></form>
       </section>
+      ${d.before ? `<details class="glass card"><summary class="mono kicker">The earlier idea</summary>
+        <p class="pad-top">${esc(d.before.scene)}</p><p class="small muted pad-top"><b>${esc(d.before.style)}</b> ${esc(d.before.how)}</p>
+        ${d.before.images?.length ? `<div class="board">${d.before.images.map((im) => `<figure><img src="${esc(im.src)}" data-credit="${esc(im.credit || "")}" alt="" loading="lazy" referrerpolicy="no-referrer"></figure>`).join("")}</div>` : ""}</details>` : ""}
     </div>
   </div>`;
 }
@@ -391,9 +408,9 @@ function viewStyles() {
   return `
   <header class="hero">
     <p class="mono kicker">Styles</p>
-    <h1>30 paintings, <em>30 techniques</em>.</h1>
-    <p class="lede">Every technique in the series at a glance, so nothing repeats and the finished wall shows the full range. Change any of them on its day page.</p>
-    <div class="stats"><div class="glass stat"><b>${Object.keys(counts).length}<small>/${TOTAL}</small></b><span>Different techniques</span></div>${repeats ? `<div class="glass stat"><b>${repeats}</b><span>Used more than once</span></div>` : ""}</div>
+    <h1>One knife, <em>30 ways</em> to use it.</h1>
+    <p class="lede">How each painting is made. The knife and the tiny people stay the same, so the way you move the knife is what keeps all 30 different. Change any of them on its day page.</p>
+    <div class="stats"><div class="glass stat"><b>${Object.keys(counts).length}<small>/${TOTAL}</small></b><span>Different ways</span></div>${repeats ? `<div class="glass stat"><b>${repeats}</b><span>Used more than once</span></div>` : ""}</div>
   </header>
   ${D.chapters.map((c) => `<section class="chapter">
     <div class="chapter-head"><h2>${esc(c.name)}</h2><span class="mono muted">Day ${pad(c.from)}${c.to > c.from ? "–" + pad(c.to) : ""}</span></div>
