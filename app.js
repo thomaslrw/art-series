@@ -67,11 +67,20 @@ function getDay(n) {
   }
   // people in places: swaps in the new painting for the day, and keeps the painting plan that was there before
   const P = window.ART_PLACES, place = P?.days[n - 1];
-  if (place && (saved.placeRev || 0) < P.rev) {
+  const PEOPLE = "\n\nThe people: once it's dry, paint them small and dark with your finest brush or a fine paint pen.";
+  const people = PEOPLE + " Keep the outline crisp: hair, hands, the fold of a jacket.";
+  if (place && saved.placeRev === 1 && P.rev > 1) {
+    // same painting, new look: only wording you haven't changed yourself is updated
+    const was = place.was || place;
+    if (d.style === was.style) d.style = place.style;
+    if (d.how === was.how + PEOPLE) d.how = place.how + people;
+    if (JSON.stringify(d.materials) === JSON.stringify(P.prevMaterials)) d.materials = [...P.materials, ...(place.extra || [])];
+    d.placeRev = P.rev;
+  } else if (place && (saved.placeRev || 0) < P.rev) {
     if (!d.placeRev && d.scene) d.before = { scene: d.scene, style: d.style, how: d.how, materials: d.materials, images: d.images.filter((im) => String(im.id).startsWith("ex")) };
     d.place = place.name; d.scene = place.scene; d.question = place.question;
-    d.style = place.style; d.how = place.how + "\n\nThe people: once it's dry, paint them small and dark with your finest brush or a fine paint pen.";
-    d.colours = place.colours; d.materials = [...P.materials];
+    d.style = place.style; d.how = place.how + people;
+    d.colours = place.colours; d.materials = [...P.materials, ...(place.extra || [])];
     d.images = [{ id: "place" + n, src: place.src }, ...d.images.filter((im) => !/^(ex|place)/.test(String(im.id)))];
     if (n === 28) d.images.push({ id: "place28b", src: "img/day28-striding-edge.jpg" });
     d.placeRev = P.rev;
@@ -408,8 +417,8 @@ function viewStyles() {
   return `
   <header class="hero">
     <p class="mono kicker">Styles</p>
-    <h1>One knife, <em>30 ways</em> to use it.</h1>
-    <p class="lede">How each painting is made. The knife and the tiny people stay the same, so the way you move the knife is what keeps all 30 different. Change any of them on its day page.</p>
+    <h1>A knife, a brush, <em>30 ways</em> to use them.</h1>
+    <p class="lede">How each painting is made. Knife for anything solid, soft brush for anything that moves, tiny detailed people on top. How you mix the two is what keeps all 30 different. Change any of them on its day page.</p>
     <div class="stats"><div class="glass stat"><b>${Object.keys(counts).length}<small>/${TOTAL}</small></b><span>Different ways</span></div>${repeats ? `<div class="glass stat"><b>${repeats}</b><span>Used more than once</span></div>` : ""}</div>
   </header>
   ${D.chapters.map((c) => `<section class="chapter">
