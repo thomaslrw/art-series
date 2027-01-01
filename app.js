@@ -286,6 +286,7 @@ function viewDay(n) {
       <section class="glass card">
         <div class="card-head"><span class="mono kicker">The voiceover</span><a class="small" href="#/playbook">Playbook →</a></div>
         <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+        ${libraryForDay(n)}
         <div class="hook-field">${field("hook", "Opening line", d.hook, "The first thing they hear. It should make sense to a stranger.", 1)}</div>
         ${field("thought", "Talking points", d.thought, "Them, me, the turn, and what you're still wondering. Curious, never advice.", 8)}
         ${fact ? `<p class="fact small"><b>If you say this bit:</b> ${esc(fact.text)} <a href="${esc(fact.url)}" target="_blank" rel="noopener">Source</a></p>` : ""}
@@ -517,7 +518,7 @@ function bindSeries() { const s = getSeries(); bindTextareas(s, () => put(s)); }
 let pasteHandler = null;
 document.addEventListener("paste", (e) => pasteHandler && pasteHandler(e));
 let current = "";
-const PAGES = { playbook: [viewPlaybook, bindPlaybook], ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
+const PAGES = { library: [viewLibrary, bindLibrary], playbook: [viewPlaybook, bindPlaybook], ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const m = h.match(/^(day|shoot)\/(\d+)$/);
