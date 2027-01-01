@@ -2,7 +2,6 @@
 // The 30-day table at the bottom reads each day's own opening and last line, so it stays in step with the day pages.
 const PB_YT = [469125,637581,507099,466302,6137070,3522405,1025258,518498,5191252,446519,448081,389786,577055,637523,1271323,385314,370913,587132,506381,488406,611772,693869,594370,1513040,924622,337607,1566665,433116,578511,554775];
 const PB_CHECKS = {
-  "While filming": ["A moving first shot: knife, brush or paint, close up", "Overhead of the whole painting, start to finish", "Side angle with your hands and face", "Three or more macro shots, 10 seconds each", "Clean sound of the knife, the brush and the water cup", "The tiny person going in, in one unbroken take", "A slow pull back to the finished piece", "Hanging it on the wall next to the others", "Subject kept in the centre, so it crops to vertical"],
   "Before the voiceover": ["I can say the idea in one sentence", "The first line makes sense to a stranger", "\"You\" appears in the first two sentences", "My story is there, and it's no more than half", "There's one thing they can use or try", "It feels curious or hopeful by the end", "The last line leaves something open", "It's 125 words or fewer"],
   "Before posting": ["Voice and movement both start on the first frame", "Hook shows as text for the first three seconds", "The finished painting isn't given away early", "Captions are on and easy to read", "The day number comes after the hook", "The caption adds a new thought", "I'm free to reply for the first half hour"],
 };
@@ -14,7 +13,7 @@ function pbTicks() { try { return JSON.parse(localStorage.getItem("art-playbook-
 function viewPlaybook() {
   const ticks = pbTicks();
   const sec = (id, title, body) => `<section class="glass card pb-sec" id="pb-${id}"><h2>${title}</h2>${body}</section>`;
-  const nav = [["short", "Short version"], ["balance", "Them and me"], ["structure", "Structure"], ["hooks", "Hooks"], ["voice", "Voiceover"], ["comments", "Comments"], ["series", "30 days"], ["proof", "What worked"], ["checks", "Checklists"], ["days", "All 30 lines"]];
+  const nav = [["short", "Short version"], ["balance", "Them and me"], ["structure", "Structure"], ["filming", "Filming"], ["hooks", "Hooks"], ["voice", "Voiceover"], ["comments", "Comments"], ["series", "30 days"], ["proof", "What worked"], ["checks", "Checklists"], ["days", "All 30 lines"]];
   const top = Math.max(...PB_YT);
   return `
   <header class="hero">
@@ -49,12 +48,14 @@ function viewPlaybook() {
 
   ${sec("structure", "The structure of a 45 second reel", `<p>Two open loops run at once. The voice asks a question, and the painting hides its answer until the end.</p>` + pbTable(["Time", "On screen", "Voice"], [
     ["0 to 3s", "Knife or brush already moving, close up. Hook as text.", "<b>Opening line</b>, first word on frame one"],
-    ["3 to 10s", "Wider shot, still unclear what the painting is", "<b>Them</b>"],
-    ["10 to 22s", "Mountains, water and sky building up. New shot every 2 to 4 seconds.", "<b>Me</b>"],
-    ["22 to 30s", "Slow, satisfying macro shot. Hold it longer.", "<b>The turn</b>"],
-    ["30 to 40s", "The tiny person goes in", "<b>Something to use</b>"],
-    ["40 to 45s", "Pull back to the finished piece, then hang it on the wall", "<b>Last line</b>, then \"That's four. Twenty-six to go.\""],
+    ["3 to 10s", "You at the desk, pulled out, then hands and paint. Pictures pop in.", "<b>Them</b>, as voiceover"],
+    ["10 to 22s", "Split screen: you talking on top, the painting growing underneath. Your photos pop in.", "<b>Me</b>, to camera"],
+    ["22 to 30s", "One slow, satisfying close-up, with one big phrase", "<b>The turn</b>, as voiceover"],
+    ["30 to 38s", "The tiny person goes in", "<b>Something to use</b>, as voiceover"],
+    ["38 to 45s", "Pull back to the finished piece, then hang it on the wall", "<b>Last line</b>, then \"That's four. Twenty-six to go.\""],
   ]) + `<p class="small muted">Read straight through, each day's notes come to about 90 to 125 words, so they fit one reel. Say them your way rather than word for word.</p>`)}
+
+  ${sec("filming", "Filming: ten shots, every painting", playbookFilming())}
 
   ${sec("hooks", "Hooks", `<p>Every strong hook opened a question in the viewer's head, whether or not it was phrased as one.</p>` + pbTable(["Type", "Seen in", "Your version"], [
     ["A question with a personal answer", "that1sarcasticgirl, 124x her usual views", "When were you last properly bored?"],
@@ -119,7 +120,7 @@ function viewPlaybook() {
     [pbLink("https://www.tiktok.com/@cw.tapes/video/7719229918646701342", "cw.tapes"), "1.4M", "1,709x", "Bob Ross on looking but never seeing. Your theme exactly."],
   ]) + `<p class="small muted">Views as of 1 January 2027. Other creators' retention graphs are private, so your own graphs should overrule anything here. The ${pbLink("https://claude.ai/artifact/8bnxWcw3xqwRNCDGAHyAQ8", "full research doc")} has every video and how they were scored.</p>`)}
 
-  ${sec("checks", "Checklists", `<div class="pb-checks">${Object.entries(PB_CHECKS).map(([name, list]) => `<div><h3>${name}</h3>${list.map((t) => `<label class="check"><input type="checkbox" data-tick="${esc(t)}" ${ticks[t] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`).join("")}</div><button class="btn ghost small-btn pad-top" id="pb-clear">Clear ticks for the next painting</button>`)}
+  ${sec("checks", "Checklists", `<p>The filming list is on each day's own page, under "Film this one".</p><div class="pb-checks">${Object.entries(PB_CHECKS).map(([name, list]) => `<div><h3>${name}</h3>${list.map((t) => `<label class="check"><input type="checkbox" data-tick="${esc(t)}" ${ticks[t] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`).join("")}</div><button class="btn ghost small-btn pad-top" id="pb-clear">Clear ticks for the next painting</button>`)}
 
   ${sec("days", "All 30 opening and last lines", `<p>These come straight from your day pages, so edits there show up here.</p>` + pbTable(["Day", "Painting", "Open with", "Leave them with"], Array.from({ length: TOTAL }, (_, i) => getDay(i + 1)).map((d) => [`<a href="#/day/${d.n}">${pad(d.n)}</a>`, esc(d.place || d.title), `<b>${esc(d.hook)}</b>`, esc(d.ending)])))}`;
 }

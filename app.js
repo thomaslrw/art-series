@@ -87,10 +87,15 @@ function getDay(n) {
   }
   // voiceover notes written to the Playbook: handed out once per rev, and whatever was there before is kept on the page
   const N = window.ART_NOTES, note = N?.days[n - 1];
-  if (note && (saved.notesRev || 0) < N.rev) {
+  const rev = note?.rev || N?.rev;
+  if (note && saved.notesRev && saved.notesRev < rev) {
+    // reworded since: swap it only if the words are still the ones handed out, so your own edits stay put
+    if (d.thought === note.was) d.thought = note.thought;
+    d.notesRev = rev;
+  } else if (note && !saved.notesRev) {
     if ((d.thought || "").trim()) d.notesBefore = [...(d.notesBefore || []), { hook: d.hook || "", thought: d.thought, ending: d.ending || "" }];
     d.hook = note.hook; d.thought = note.thought; d.ending = note.ending;
-    d.notesRev = N.rev;
+    d.notesRev = rev;
   }
   d.hook ||= ""; d.ending ||= "";
   d.v2 = true; d.v3 = true;
@@ -266,7 +271,7 @@ function viewDay(n) {
   <header class="hero day-hero">
     <p class="mono kicker">Day ${pad(n)} of ${TOTAL} · ${esc(chapterOf(n))}</p>
     <textarea class="title-input" data-key="title" rows="1" placeholder="Name the topic" aria-label="Topic">${esc(d.title)}</textarea>
-    <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+    <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}<a class="btn film-btn" href="#/shoot/${n}">Film this one →</a></div>
   </header>
   <div class="cols">
     <div class="col">
@@ -514,11 +519,14 @@ let current = "";
 const PAGES = { playbook: [viewPlaybook, bindPlaybook], ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  const m = h.match(/^day\/(\d+)$/);
+  const m = h.match(/^(day|shoot)\/(\d+)$/);
   const app = $("#app");
   pasteHandler = null;
   let nav = "home";
-  if (m && +m[1] >= 1 && +m[1] <= TOTAL) { app.innerHTML = viewDay(+m[1]); bindDay(+m[1]); nav = ""; }
+  if (m && +m[2] >= 1 && +m[2] <= TOTAL) {
+    const n = +m[2], shoot = m[1] === "shoot";
+    app.innerHTML = (shoot ? viewShoot : viewDay)(n); (shoot ? bindShoot : bindDay)(n); nav = "";
+  }
   else if (PAGES[h]) { app.innerHTML = PAGES[h][0](); PAGES[h][1]?.(); nav = h; }
   else app.innerHTML = viewHome();
   $$("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === nav));

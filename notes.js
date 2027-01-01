@@ -1,7 +1,7 @@
 // The voiceover notes for all 30 days, written to the Playbook page's structure.
 // Each one is split roughly evenly: Them (the viewer), Me (your story), The turn, and Something to use.
 // A day picks these up once. Whatever notes it had before stay on its page under "Your earlier notes".
-// Raise rev to hand out a rewritten set; anything you've typed yourself is kept there too.
+// A day with its own rev was reworded later: it only replaces the earlier wording (was), never words typed on the site.
 window.ART_NOTES = {
   "rev": 1,
   "days": [
@@ -16,50 +16,64 @@ window.ART_NOTES = {
     },
     {
       "hook": "As a kid, nobody had to wake you up for the good days.",
-      "thought": "Them: Christmas, a school trip, the first day of summer. You were up before the alarm, and it had nothing to do with discipline.\n\nMe: For me it was rabbits. I'd be up early to see them before school. Now I struggle to get out of bed.\n\nThe turn: I don't think I got lazier. I think I stopped having a rabbit.\n\nSomething to use: Put one small thing you actually want in the first ten minutes of tomorrow. Not a productive thing. A nice one.",
-      "ending": "So what's your rabbit now?"
+      "thought": "Them: Christmas, a school trip, the first day of summer. You were up before the alarm, and it had nothing to do with discipline.\n\nMe: For me it was rabbits. I'd be up early just to go and see them before school. Nobody had to tell me.\n\nThe turn: If I struggle to get up now, I don't think I got lazier. I think I stopped having a rabbit.\n\nSomething to use: Put one small thing you actually want in the first ten minutes of tomorrow. Not a productive thing. A nice one.",
+      "ending": "So what's your rabbit now?",
+      "was": "Them: Christmas, a school trip, the first day of summer. You were up before the alarm, and it had nothing to do with discipline.\n\nMe: For me it was rabbits. I'd be up early to see them before school. Now I struggle to get out of bed.\n\nThe turn: I don't think I got lazier. I think I stopped having a rabbit.\n\nSomething to use: Put one small thing you actually want in the first ten minutes of tomorrow. Not a productive thing. A nice one.",
+      "rev": 2
     },
     {
       "hook": "You used to ask why about everything.",
-      "thought": "Them: Why is the sea salty? Why do crabs walk sideways? You didn't need a reason to want to know.\n\nMe: I was that kid. Everything was wonder to me. Then somewhere along the way I swapped asking for looking like I already knew.\n\nThe turn: Not knowing used to be the exciting bit. When did it start to feel like failing?\n\nSomething to use: Ask one honest why today, and don't look it up straight away. Have a guess first. The guessing is the fun part.",
-      "ending": "I can't remember the last thing I asked it about. Can you?"
+      "thought": "Them: Why is the sea salty? Why do crabs walk sideways? You didn't need a reason to want to know.\n\nMe: I was that kid. I'd ask why about everything, and a trip to somewhere like Disney was just pure wonder.\n\nThe turn: Not knowing used to be the exciting bit. When did it start to feel like failing?\n\nSomething to use: Ask one honest why today, and don't look it up straight away. Have a guess first. The guessing is the fun part.",
+      "ending": "I can't remember the last thing I asked it about. Can you?",
+      "was": "Them: Why is the sea salty? Why do crabs walk sideways? You didn't need a reason to want to know.\n\nMe: I was that kid. Everything was wonder to me. Then somewhere along the way I swapped asking for looking like I already knew.\n\nThe turn: Not knowing used to be the exciting bit. When did it start to feel like failing?\n\nSomething to use: Ask one honest why today, and don't look it up straight away. Have a guess first. The guessing is the fun part.",
+      "rev": 2
     },
     {
       "hook": "Maybe nothing's wrong with you. Maybe you're just full.",
-      "thought": "Them: You finish a film, a meal, a whole weekend, and it barely touches the sides. You wonder if you've gone a bit numb.\n\nMe: I've had that. Too much screen, too much coming in, and nothing landing as deep as it used to.\n\nThe turn: You can't taste anything when your mouth's already full.\n\nSomething to use: Pick one gap today, like the kettle boiling or the walk to the shop, and put nothing in it.",
-      "ending": "I don't think we need more. I think we need a bit less."
+      "thought": "Them: You finish a film, a meal, a whole weekend, and it barely touches the sides. You wonder if you've gone a bit numb.\n\nMe: The times that have landed deepest for me were really simple. Four days in a cabin. A coffee by the sea in Vietnam. Just doing the one thing.\n\nThe turn: You can't taste anything when your mouth's already full.\n\nSomething to use: Pick one gap today, like the kettle boiling or the walk to the shop, and put nothing in it.",
+      "ending": "I don't think we need more. I think we need a bit less.",
+      "was": "Them: You finish a film, a meal, a whole weekend, and it barely touches the sides. You wonder if you've gone a bit numb.\n\nMe: I've had that. Too much screen, too much coming in, and nothing landing as deep as it used to.\n\nThe turn: You can't taste anything when your mouth's already full.\n\nSomething to use: Pick one gap today, like the kettle boiling or the walk to the shop, and put nothing in it.",
+      "rev": 2
     },
     {
       "hook": "When were you last properly bored?",
-      "thought": "Them: Not tired. Not scrolling. Bored, with nothing to do and nowhere to be.\n\nMe: My good ideas have always turned up when I wasn't trying. Then I filled every gap with a screen and wondered where they'd gone.\n\nThe turn: We call it wasting time, but it might be the only time your own thoughts get a word in.\n\nSomething to use: In one study, people who did something really dull first came up with more creative ideas afterwards. The boredom was doing something.",
+      "thought": "Them: Not tired. Not scrolling. Bored, with nothing to do and nowhere to be.\n\nMe: My good ideas have always turned up when I wasn't trying. Never when I was staring at a screen waiting for one.\n\nThe turn: We call it wasting time, but it might be the only time your own thoughts get a word in.\n\nSomething to use: In one study, people who did something really dull first came up with more creative ideas afterwards. The boredom was doing something.",
       "ending": "I wonder what you'd think about if nothing interrupted you.",
       "fact": {
         "text": "People who copied out phone numbers first came up with more creative ideas afterwards (Mann and Cadman, 2014). Small studies, so say \"one study\".",
         "url": "https://www.sciencedaily.com/releases/2013/01/130108201517.htm"
-      }
+      },
+      "was": "Them: Not tired. Not scrolling. Bored, with nothing to do and nowhere to be.\n\nMe: My good ideas have always turned up when I wasn't trying. Then I filled every gap with a screen and wondered where they'd gone.\n\nThe turn: We call it wasting time, but it might be the only time your own thoughts get a word in.\n\nSomething to use: In one study, people who did something really dull first came up with more creative ideas afterwards. The boredom was doing something.",
+      "rev": 2
     },
     {
       "hook": "You can't turn down just the bad feelings.",
-      "thought": "Them: Something hurts, so you toughen up. You stop getting your hopes up. It works, and then the good stuff goes quiet too.\n\nMe: I did that without noticing. I thought feeling flat was the same as feeling calm.\n\nThe turn: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. I don't love it any less for the windy days.\n\nSomething to use: Next time something gets to you, give it five minutes before you try to fix it. It means the volume's still up.",
-      "ending": "I think I'd rather have all of it. Would you?"
+      "thought": "Them: Something hurts, so you toughen up. You stop getting your hopes up. It works, and then the good stuff goes quiet too.\n\nMe: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. I don't love it any less for the windy days.\n\nThe turn: I think feelings are a bit like that. Feeling flat isn't the same as feeling calm. It's just less weather.\n\nSomething to use: Next time something gets to you, give it five minutes before you try to fix it. It means the volume's still up.",
+      "ending": "I think I'd rather have all of it. Would you?",
+      "was": "Them: Something hurts, so you toughen up. You stop getting your hopes up. It works, and then the good stuff goes quiet too.\n\nMe: I did that without noticing. I thought feeling flat was the same as feeling calm.\n\nThe turn: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. I don't love it any less for the windy days.\n\nSomething to use: Next time something gets to you, give it five minutes before you try to fix it. It means the volume's still up.",
+      "rev": 2
     },
     {
       "hook": "You've walked past something incredible today.",
-      "thought": "Them: A leaf, a shell, a pine cone. You've seen a thousand of them, so you've stopped seeing them.\n\nMe: I've always wanted to know how things work. Then I talk myself out of it, because what's the point if it never amounts to anything?\n\nThe turn: Pick up a pine cone and count the spirals. It's often 8 one way and 13 the other. Sunflowers use the same family of numbers.\n\nSomething to use: Knowing that won't earn you a penny. But you'll never look at a pine cone the same way again, and I think that's worth something.",
+      "thought": "Them: A leaf, a shell, a pine cone. You've seen a thousand of them, so you've stopped seeing them.\n\nMe: I've always wanted to know how everything works, right down to the maths behind nature. I used to wonder if that was a waste of time. Then I find something like this.\n\nThe turn: Pick up a pine cone and count the spirals. It's often 8 one way and 13 the other. Sunflowers use the same family of numbers.\n\nSomething to use: Knowing that won't earn you a penny. But you'll never look at a pine cone the same way again, and I think that's worth something.",
       "ending": "So what else have we been walking past?",
       "fact": {
         "text": "Pine cone spirals are nearly always neighbouring Fibonacci numbers, most often 5 and 8 or 8 and 13. Count yours before you film it.",
         "url": "https://awkwardbotany.com/2019/12/25/pine-cones-and-the-fibonacci-sequence/"
-      }
+      },
+      "was": "Them: A leaf, a shell, a pine cone. You've seen a thousand of them, so you've stopped seeing them.\n\nMe: I've always wanted to know how things work. Then I talk myself out of it, because what's the point if it never amounts to anything?\n\nThe turn: Pick up a pine cone and count the spirals. It's often 8 one way and 13 the other. Sunflowers use the same family of numbers.\n\nSomething to use: Knowing that won't earn you a penny. But you'll never look at a pine cone the same way again, and I think that's worth something.",
+      "rev": 2
     },
     {
       "hook": "Nobody has ever climbed a mountain. They've taken steps.",
-      "thought": "Them: Think of the thing you keep putting off because it's too big. You're staring at the top and you haven't left the car park.\n\nMe: I'm learning to code from scratch. From down here it looks impossible.\n\nThe turn: The Great Pyramid is around 2.3 million blocks. Somebody had to put down the first one, and it must have looked like nothing.\n\nSomething to use: Shrink it until it's almost embarrassing. One email, one page, one step. Then stop looking up for a bit.",
+      "thought": "Them: Think of the thing you keep putting off because it's too big. You're staring at the top and you haven't left the car park.\n\nMe: I'm learning to code from scratch, and I'm a bit obsessed with how the pyramids got built. Both look impossible from the bottom.\n\nThe turn: But the Great Pyramid is around 2.3 million blocks. Somebody had to put down the first one, and it must have looked like nothing.\n\nSomething to use: Shrink it until it's almost embarrassing. One email, one page, one step. Then stop looking up for a bit.",
       "ending": "You probably already know what the first one is.",
       "fact": {
         "text": "About 2.3 million blocks is the usual estimate for the Great Pyramid.",
         "url": "https://smarthistory.org/?p=1080"
-      }
+      },
+      "was": "Them: Think of the thing you keep putting off because it's too big. You're staring at the top and you haven't left the car park.\n\nMe: I'm learning to code from scratch. From down here it looks impossible.\n\nThe turn: The Great Pyramid is around 2.3 million blocks. Somebody had to put down the first one, and it must have looked like nothing.\n\nSomething to use: Shrink it until it's almost embarrassing. One email, one page, one step. Then stop looking up for a bit.",
+      "rev": 2
     },
     {
       "hook": "When were you last terrible at something, on purpose?",
@@ -101,17 +115,21 @@ window.ART_NOTES = {
     },
     {
       "hook": "I used to say I don't like people. I was lying.",
-      "thought": "Them: You've probably said it too. Usually after a long week, usually as a joke.\n\nMe: I love people. I just hadn't liked who I'd become lately, and it was easier to blame everyone else.\n\nThe turn: How we feel about other people is often how we feel about ourselves, pointed outwards.\n\nSomething to use: So go a bit easier on yourself first. Then do something daft with someone. It's hard to stay guarded when you're both freezing in the sea.",
-      "ending": "When did we all stop being silly?"
+      "thought": "Them: You've probably said it too. Usually after a long week, usually as a joke.\n\nMe: Then I think about the crowd at the Amsterdam marathon, or my whole family in one room at Christmas, and I know it isn't true. I love people.\n\nThe turn: I think how we feel about other people is often how we feel about ourselves, pointed outwards.\n\nSomething to use: So go a bit easier on yourself first. Then do something daft with someone. It's hard to stay guarded when you're both freezing in the sea.",
+      "ending": "When did we all stop being silly?",
+      "was": "Them: You've probably said it too. Usually after a long week, usually as a joke.\n\nMe: I love people. I just hadn't liked who I'd become lately, and it was easier to blame everyone else.\n\nThe turn: How we feel about other people is often how we feel about ourselves, pointed outwards.\n\nSomething to use: So go a bit easier on yourself first. Then do something daft with someone. It's hard to stay guarded when you're both freezing in the sea.",
+      "rev": 2
     },
     {
       "hook": "There's a version of you that only comes out when nobody's watching.",
-      "thought": "Them: The one that dances in the kitchen and does the voices. The one about three people have ever met.\n\nMe: I used to be really outgoing. I still can be, but lately it's felt like putting on a mask.\n\nThe turn: The trouble with a mask is that it works. If they like the mask, you never find out if they'd have liked you.\n\nSomething to use: After a chat with someone new, we tend to underestimate how much they liked us. You're probably doing better than you think.",
+      "thought": "Them: The one that dances in the kitchen and does the voices. The one about three people have ever met.\n\nMe: I used to be so outgoing, happy to talk to anyone. That version of me is still in there, and he's a lot more fun.\n\nThe turn: The trouble with wearing a mask is that it works. If they like the mask, you never find out if they'd have liked you.\n\nSomething to use: After a chat with someone new, we tend to underestimate how much they liked us. You're probably doing better than you think.",
       "ending": "I think more people would like that version than you'd guess.",
       "fact": {
         "text": "After a conversation, people underestimate how much the other person liked them. It's called the liking gap (Boothby and others, 2018).",
         "url": "https://pubmed.ncbi.nlm.nih.gov/30183512/"
-      }
+      },
+      "was": "Them: The one that dances in the kitchen and does the voices. The one about three people have ever met.\n\nMe: I used to be really outgoing. I still can be, but lately it's felt like putting on a mask.\n\nThe turn: The trouble with a mask is that it works. If they like the mask, you never find out if they'd have liked you.\n\nSomething to use: After a chat with someone new, we tend to underestimate how much they liked us. You're probably doing better than you think.",
+      "rev": 2
     },
     {
       "hook": "Put the right four people in a room and something strange happens.",
@@ -130,41 +148,53 @@ window.ART_NOTES = {
     },
     {
       "hook": "I booked four countries before I worked out what I was running from.",
-      "thought": "Them: It doesn't have to be a flight. It can be a new city, a new plan, a new anything. Starting over always feels like progress.\n\nMe: Mine were last-minute solo trips. I'm glad I went. But later I realised a lot of it was escaping, and I'd brought myself along every time.\n\nThe turn: Running away and running towards look exactly the same from the outside. Only you know which one it is.\n\nSomething to use: Here's a way to check. Take away the thing you're leaving. Would you still want to go?",
-      "ending": "Running towards something feels different. You'll know."
+      "thought": "Them: It doesn't have to be a flight. It can be a new city, a new plan, a new anything. Starting over always feels like progress.\n\nMe: Vietnam, Malaysia, Singapore, Canada. Solo trips, booked last minute, and I'm so glad I went. But at some point I noticed I'd brought myself along every time.\n\nThe turn: Running away and running towards look exactly the same from the outside. Only you know which one it is.\n\nSomething to use: Here's a way to check. Take away the thing you're leaving. Would you still want to go?",
+      "ending": "Running towards something feels different. You'll know.",
+      "was": "Them: It doesn't have to be a flight. It can be a new city, a new plan, a new anything. Starting over always feels like progress.\n\nMe: Mine were last-minute solo trips. I'm glad I went. But later I realised a lot of it was escaping, and I'd brought myself along every time.\n\nThe turn: Running away and running towards look exactly the same from the outside. Only you know which one it is.\n\nSomething to use: Here's a way to check. Take away the thing you're leaving. Would you still want to go?",
+      "rev": 2
     },
     {
       "hook": "Nobody warns you about the bit between who you were and who you're becoming.",
-      "thought": "Them: You've let go of one thing and haven't got hold of the next. People ask what you're up to and you don't have a neat answer.\n\nMe: It hit me in Singapore airport. This strange feeling of being between places, and between versions of myself.\n\nThe turn: But you can't get into a new room without standing in the doorway first.\n\nSomething to use: You don't need to see all the way through the fog. Just far enough for the next few steps. Then you can see a few more.",
-      "ending": "Maybe this is the bit you'll miss."
+      "thought": "Them: You've let go of one thing and haven't got hold of the next. People ask what you're up to and you don't have a neat answer.\n\nMe: It hit me in Singapore airport, halfway between two places. I wasn't quite who I was when I left, and I wasn't anyone new yet either.\n\nThe turn: But you can't get into a new room without standing in the doorway first.\n\nSomething to use: You don't need to see all the way through the fog. Just far enough for the next few steps. Then you can see a few more.",
+      "ending": "Maybe this is the bit you'll miss.",
+      "was": "Them: You've let go of one thing and haven't got hold of the next. People ask what you're up to and you don't have a neat answer.\n\nMe: It hit me in Singapore airport. This strange feeling of being between places, and between versions of myself.\n\nThe turn: But you can't get into a new room without standing in the doorway first.\n\nSomething to use: You don't need to see all the way through the fog. Just far enough for the next few steps. Then you can see a few more.",
+      "rev": 2
     },
     {
       "hook": "What did you love before you cared who was looking?",
-      "thought": "Them: Singing, drawing, dressing up, talking to anyone. Maybe you didn't stop because you were bad at it. Maybe you stopped because someone might see.\n\nMe: As a kid I'd have done anything, anywhere. Now public speaking terrifies me. Posting these is me practising.\n\nThe turn: In one study, students walked into a room in an embarrassing T-shirt. They guessed half the room would notice. It was about a quarter.\n\nSomething to use: So however many people you think are watching, try halving it. And most of those are busy worrying about themselves.",
+      "thought": "Them: Singing, drawing, dressing up, talking to anyone. Maybe you didn't stop because you were bad at it. Maybe you stopped because someone might see.\n\nMe: As a kid I'd have done anything, anywhere, and not thought twice. Posting these paintings is me getting a bit of that back.\n\nThe turn: In one study, students walked into a room in an embarrassing T-shirt. They guessed half the room would notice. It was about a quarter.\n\nSomething to use: So however many people you think are watching, try halving it. And most of those are busy worrying about themselves.",
       "ending": "It's probably still in there.",
       "fact": {
         "text": "Students in an embarrassing T-shirt guessed about half the room would notice. About a quarter did (Gilovich and others, 2000).",
         "url": "https://www.healthline.com/health/mental-health/spotlight-effect"
-      }
+      },
+      "was": "Them: Singing, drawing, dressing up, talking to anyone. Maybe you didn't stop because you were bad at it. Maybe you stopped because someone might see.\n\nMe: As a kid I'd have done anything, anywhere. Now public speaking terrifies me. Posting these is me practising.\n\nThe turn: In one study, students walked into a room in an embarrassing T-shirt. They guessed half the room would notice. It was about a quarter.\n\nSomething to use: So however many people you think are watching, try halving it. And most of those are busy worrying about themselves.",
+      "rev": 2
     },
     {
       "hook": "What if neither path is the wrong one?",
-      "thought": "Them: You've got two options. You've made the list, you've asked everyone, and you still haven't moved.\n\nMe: I change my mind a lot. But mountain biking in Canada was one of the freest times of my life, and you can't stop to debate it halfway down.\n\nThe turn: There's no single right line down a trail. There's just the one you commit to. The wobble comes from trying to do both.\n\nSomething to use: Pick one, give it a proper go, and put a date in to check how it's going. That's not forever. It's just long enough to find out.",
-      "ending": "You only find out by walking."
+      "thought": "Them: You've got two options. You've made the list, you've asked everyone, and you still haven't moved.\n\nMe: Mountain biking in Canada was one of the freest times of my life. You pick a line and you go. You can't stop to debate it halfway down.\n\nThe turn: There's no single right line down a trail. There's just the one you commit to. The wobble comes from trying to do both.\n\nSomething to use: Pick one, give it a proper go, and put a date in to check how it's going. That's not forever. It's just long enough to find out.",
+      "ending": "You only find out by walking.",
+      "was": "Them: You've got two options. You've made the list, you've asked everyone, and you still haven't moved.\n\nMe: I change my mind a lot. But mountain biking in Canada was one of the freest times of my life, and you can't stop to debate it halfway down.\n\nThe turn: There's no single right line down a trail. There's just the one you commit to. The wobble comes from trying to do both.\n\nSomething to use: Pick one, give it a proper go, and put a date in to check how it's going. That's not forever. It's just long enough to find out.",
+      "rev": 2
     },
     {
       "hook": "A kite only flies because something's pushing against it.",
-      "thought": "Them: Think of something in your life that's pushing back right now. Something you didn't choose.\n\nMe: When things have gone out of my control, my first thought is that I've lost all of it. But I've usually still got hold of the string.\n\nThe turn: Take the wind away completely and the kite doesn't float. It drops.\n\nSomething to use: Split it in two. What's the wind, and what's the string? Then put your energy into the string.",
-      "ending": "Maybe you don't need the wind to stop."
+      "thought": "Them: Think of something in your life that's pushing back right now. Something you didn't choose.\n\nMe: Being around boats taught me a bit about wind. You don't get to choose it. You do get to choose what you do with it.\n\nThe turn: Take the wind away completely and the kite doesn't float. It drops.\n\nSomething to use: Split it in two. What's the wind, and what's the string? Then put your energy into the string.",
+      "ending": "Maybe you don't need the wind to stop.",
+      "was": "Them: Think of something in your life that's pushing back right now. Something you didn't choose.\n\nMe: When things have gone out of my control, my first thought is that I've lost all of it. But I've usually still got hold of the string.\n\nThe turn: Take the wind away completely and the kite doesn't float. It drops.\n\nSomething to use: Split it in two. What's the wind, and what's the string? Then put your energy into the string.",
+      "rev": 2
     },
     {
       "hook": "The you from five years ago would not believe this.",
-      "thought": "Them: There's something you do now without thinking that used to scare you. You just never stopped to notice.\n\nMe: I once got so nervous before an interview that I felt sick, and I didn't get it. They didn't see my value. Then I thought, hang on, do I?\n\nThe turn: Ask people how much they've changed in ten years and they'll say loads. Ask about the next ten and they'll say not much. We think that at every age.\n\nSomething to use: Write down three things you can do now that you couldn't five years ago. It'll be longer than three.",
+      "thought": "Them: There's something you do now without thinking that used to scare you. You just never stopped to notice.\n\nMe: Not that long ago, being on camera made me really uncomfortable. And now I'm sat here talking to you like it's normal.\n\nThe turn: Ask people how much they've changed in ten years and they'll say loads. Ask about the next ten and they'll say not much. We think that at every age.\n\nSomething to use: Write down three things you can do now that you couldn't five years ago. It'll be longer than three.",
       "ending": "You're probably further along than you feel.",
       "fact": {
         "text": "More than 19,000 people aged 18 to 68 said they'd changed a lot in ten years but expected to change little in the next ten (2013). Some psychologists question the method.",
         "url": "https://www.icpsr.umich.edu/web/ICPSR/studies/34516/staff"
-      }
+      },
+      "was": "Them: There's something you do now without thinking that used to scare you. You just never stopped to notice.\n\nMe: I once got so nervous before an interview that I felt sick, and I didn't get it. They didn't see my value. Then I thought, hang on, do I?\n\nThe turn: Ask people how much they've changed in ten years and they'll say loads. Ask about the next ten and they'll say not much. We think that at every age.\n\nSomething to use: Write down three things you can do now that you couldn't five years ago. It'll be longer than three.",
+      "rev": 2
     },
     {
       "hook": "Where are we all rushing to?",
@@ -187,8 +217,10 @@ window.ART_NOTES = {
     },
     {
       "hook": "Being scared makes the world look smaller than it is.",
-      "thought": "Them: You stop looking at what's possible and start looking at what could go wrong. Same world, tiny window.\n\nMe: I go back and forth. Be careful and save, or go at the world like it's got everything to offer. I think it has. I just struggle to see it sometimes.\n\nThe turn: From the back of a cave, the way out is a tiny dot of light. It isn't tiny. You're just far back.\n\nSomething to use: You don't have to pick between safe and brave. Keep one foot on solid ground and take one step towards the light.",
-      "ending": "It was always this big."
+      "thought": "Them: You stop looking at what's possible and start looking at what could go wrong. Same world, tiny window.\n\nMe: Part of me says be careful and save. The other part wants to go at the world like it's got everything to offer. I think it has.\n\nThe turn: From the back of a cave, the way out is a tiny dot of light. It isn't tiny. You're just far back.\n\nSomething to use: You don't have to pick between safe and brave. Keep one foot on solid ground and take one step towards the light.",
+      "ending": "It was always this big.",
+      "was": "Them: You stop looking at what's possible and start looking at what could go wrong. Same world, tiny window.\n\nMe: I go back and forth. Be careful and save, or go at the world like it's got everything to offer. I think it has. I just struggle to see it sometimes.\n\nThe turn: From the back of a cave, the way out is a tiny dot of light. It isn't tiny. You're just far back.\n\nSomething to use: You don't have to pick between safe and brave. Keep one foot on solid ground and take one step towards the light.",
+      "rev": 2
     },
     {
       "hook": "Look closely. Everyone's here.",
