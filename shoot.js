@@ -31,7 +31,7 @@ function scriptParts(d) {
 function buildScript(n) {
   const d = getDay(n), s = (window.ART_SHOTS || [])[n - 1] || {}, p = scriptParts(d);
   const rows = [
-    { part: "Opening line", line: d.hook, how: "Voiceover", layout: "full", shot: "Opening close-up", cap: "The whole line, big, in the middle", over: "Nothing. Let the paint and the line do it." },
+    { part: "Opening line", line: d.hook, how: "Voiceover", layout: "full", shot: "Opening close-up", cap: "The whole line, big, in the middle", over: s.open || "Nothing. Let the paint and the line do it." },
     { part: "Them", line: p.Them, how: "Voiceover", layout: "full", shot: "You at the desk, then hands and paint", cap: "Small captions, one or two words at a time", over: s.them },
     { part: "Me", line: p.Me, how: "To camera", layout: "split", shot: "You talking on top, the painting growing underneath", cap: "Small captions along the join", over: s.me, mine: true },
     { part: "The turn", line: p["The turn"], how: "Voiceover", layout: "full", shot: "The satisfying one, held long", cap: `Big phrase: "${s.big || ""}"`, over: "Nothing. This is the breather." },

@@ -2,7 +2,7 @@
 // The 30-day table at the bottom reads each day's own opening and last line, so it stays in step with the day pages.
 const PB_YT = [469125,637581,507099,466302,6137070,3522405,1025258,518498,5191252,446519,448081,389786,577055,637523,1271323,385314,370913,587132,506381,488406,611772,693869,594370,1513040,924622,337607,1566665,433116,578511,554775];
 const PB_CHECKS = {
-  "Before the voiceover": ["I can say the idea in one sentence", "The first line makes sense to a stranger", "\"You\" appears in the first two sentences", "My story is there, and it's no more than half", "There's one thing they can use or try", "It feels curious or hopeful by the end", "The last line leaves something open", "It's 125 words or fewer"],
+  "Before the voiceover": ["I can say the idea in one sentence", "The first line makes sense to a stranger", "\"You\" appears in the first two sentences", "My story is there, and it's no more than half", "There's one thing they can use or try", "Every part leaves a question the next one answers", "It feels curious and hopeful all the way through", "The last line leaves something open", "It's 125 words or fewer"],
   "Before posting": ["Voice and movement both start on the first frame", "Hook shows as text for the first three seconds", "The finished painting isn't given away early", "Captions are on and easy to read", "The day number comes after the hook", "The caption adds a new thought", "I'm free to reply for the first half hour"],
 };
 const pbTable = (head, rows) => `<div class="pb-scroll"><table class="pb-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${head[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -13,7 +13,7 @@ function pbTicks() { try { return JSON.parse(localStorage.getItem("art-playbook-
 function viewPlaybook() {
   const ticks = pbTicks();
   const sec = (id, title, body) => `<section class="glass card pb-sec" id="pb-${id}"><h2>${title}</h2>${body}</section>`;
-  const nav = [["short", "Short version"], ["balance", "Them and me"], ["structure", "Structure"], ["filming", "Filming"], ["hooks", "Hooks"], ["voice", "Voiceover"], ["comments", "Comments"], ["series", "30 days"], ["proof", "What worked"], ["checks", "Checklists"], ["days", "All 30 lines"]];
+  const nav = [["short", "Short version"], ["balance", "Them and me"], ["loops", "Open loops"], ["structure", "Structure"], ["filming", "Filming"], ["hooks", "Hooks"], ["voice", "Voiceover"], ["comments", "Comments"], ["series", "30 days"], ["proof", "What worked"], ["checks", "Checklists"], ["days", "All 30 lines"]];
   const top = Math.max(...PB_YT);
   return `
   <header class="hero">
@@ -31,7 +31,8 @@ function viewPlaybook() {
     "<b>Leave the thought slightly unfinished.</b> If you wrap it up perfectly, there's nothing left to add.",
     "<b>Hold back one visual.</b> Save the tiny person, or the full painting, for the last few seconds.",
     "<b>Make each day work for someone who has never seen you.</b>",
-    "<b>Stay curious, not heavy.</b>",
+    "<b>Be curious about everything,</b> including your own past. Say \"I wonder why\" instead of \"I used to struggle with\".",
+    "<b>Always leave one question open.</b> Answer it a few seconds later, just after you've opened the next.",
   ], "ol") + `<p>Aim for <b>35 to 50 seconds</b>, roughly 90 to 125 spoken words.</p>`)}
 
   ${sec("balance", "Them and me: the balance", `<p>Roughly half the video is about the viewer and half is you. They need to see themselves in it, and they need a real person to trust. Every day's talking points are laid out in these four parts.</p>` + pbTable(["Part", "What it does", "Ask yourself"], [
@@ -43,7 +44,22 @@ function viewPlaybook() {
     "<b>Your story earns the question.</b> Admit something first, then wonder about it out loud.",
     "<b>Swap \"I learned that\" for \"have you noticed\".</b> Same point, but now it's theirs.",
     "<b>If the \"Me\" part runs past two or three sentences, cut it</b> and keep the rest for YouTube.",
-    "<b>Be honest without going dark.</b> Say the hard bit once, then get curious about it.",
+    "<b>Your past is a mystery to explore, not a problem to confess.</b> \"Why did that stick with me?\" works. \"I've been struggling\" doesn't belong here.",
+  ]))}
+
+  ${sec("loops", "Open loops: giving them a reason to stay", `<p>An open loop is a question they can't answer yet. Each part closes one and opens another, so there's never a good moment to leave. Here's how day 22 does it.</p>` + pbTable(["Part", "What it says", "Why they stay"], [
+    ["<b>Opening line</b>", "You're being watched by about half as many people as you think.", "Opens: how does he know that?"],
+    ["<b>Them</b>", "They guessed half the room would notice. So how many did?", "Answers the first, opens a number they have to hear"],
+    ["<b>Me</b>", "I'll tell you in a second. As a kid I'd have done anything.", "Makes them wait, and lets them meet you while they do"],
+    ["<b>The turn</b>", "It was about a quarter.", "The payoff, and it's a nice surprise"],
+    ["<b>Something to use</b>", "So whatever you'd do if nobody was looking, good news.", "Turns it into their life"],
+    ["<b>Last line</b>", "What did you love before you wondered who was watching?", "Left open, so they carry on thinking"],
+  ]) + pbList([
+    "<b>Pay off every question you open,</b> apart from the last one. If you never answer, people stop trusting the next hook.",
+    "<b>The painting is a loop too.</b> Don't show the finished piece or the tiny person early.",
+    "<b>Get them playing along.</b> \"Look at your hand.\" \"Pick four people.\" \"Count the spirals.\"",
+    "<b>Teach one surprising thing.</b> Something they'd want to tell someone at dinner.",
+    "<b>Be a bit playful.</b> If a line makes you smile when you read it, keep it.",
   ]))}
 
   ${sec("structure", "The structure of a 45 second reel", `<p>Two open loops run at once. The voice asks a question, and the painting hides its answer until the end.</p>` + pbTable(["Time", "On screen", "Voice"], [
@@ -58,12 +74,12 @@ function viewPlaybook() {
   ${sec("filming", "Filming: ten shots, every painting", playbookFilming())}
 
   ${sec("hooks", "Hooks", `<p>Every strong hook opened a question in the viewer's head, whether or not it was phrased as one.</p>` + pbTable(["Type", "Seen in", "Your version"], [
-    ["A question with a personal answer", "that1sarcasticgirl, 124x her usual views", "When were you last properly bored?"],
-    ["A belief flipped", "makewithbrandon day 5, 6.1M views", "You've never actually seen the world. Only your brain's version of it."],
-    ["You, in an ordinary moment", "mind.observatory, 482x", "You've walked past something incredible today."],
-    ["A race against something", "makewithbrandon day 6, 3.5M views", "I've got about ten minutes before this paint dries."],
-    ["A strange fact about being human", "wisdoomer, 1,058x", "Nobody has ever climbed a mountain. They've taken steps."],
-    ["Something to find", "werner_bronkhorst, 20x", "Look closely. Everyone's here."],
+    ["A question with a personal answer", "that1sarcasticgirl, 124x her usual views", "Where do you go when you lose track of time?"],
+    ["A belief flipped", "makewithbrandon day 5, 6.1M views", "Nobody has ever climbed a mountain."],
+    ["You, in an ordinary moment", "mind.observatory, 482x", "You used to wake up before your alarm. What changed?"],
+    ["A strange fact about being human", "wisdoomer, 1,058x", "There's a hole in what you're looking at right now."],
+    ["Something to find", "werner_bronkhorst, 20x", "I've hidden 29 paintings inside this one."],
+    ["A secret you're about to share", "An extra idea, not from the research", "There's a secret number hidden in a pine cone."],
   ]))}
 
   ${sec("voice", "Voiceover", `<p>Talk to one friend who's sitting next to you while you paint.</p>` + pbList([
@@ -76,9 +92,9 @@ function viewPlaybook() {
     "<b>Say it three times.</b> Use the take where you stopped performing.",
     "<b>Keep music underneath,</b> quiet enough to hear the knife on the board.",
   ]) + pbTable(["Sounds like a quote page", "Sounds like you"], [
-    ["Boredom is the birthplace of creativity.", "When were you last properly bored? Not tired. Bored."],
-    ["Embrace every emotion life gives you.", "You toughen up, and then the good stuff goes quiet too."],
-    ["We must learn to be present.", "Ask me what I did last Tuesday and I've got nothing."],
+    ["Boredom is the birthplace of creativity.", "Your best idea might be waiting for you to get bored."],
+    ["Embrace every emotion life gives you.", "I don't think we remember perfect. I think we remember feeling something."],
+    ["We must learn to be present.", "What did you do last Tuesday? It's already gone."],
   ]))}
 
   ${sec("comments", "Comments without asking", `<p>On Instagram, specific questions got about eight times more comments per view than quotes read over a painting.</p>` + pbTable(["Format", "Comments per 1,000 views (middle video)"], [

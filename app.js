@@ -90,13 +90,14 @@ function getDay(n) {
   const rev = note?.rev || N?.rev;
   if (note && saved.notesRev && saved.notesRev < rev) {
     // reworded since: swap it only if the words are still the ones handed out, so your own edits stay put
-    if (d.thought === note.was) d.thought = note.thought;
+    for (const k of ["hook", "thought", "ending"]) if ((note.was || []).some((w) => w[k] === d[k])) d[k] = note[k];
     d.notesRev = rev;
   } else if (note && !saved.notesRev) {
     if ((d.thought || "").trim()) d.notesBefore = [...(d.notesBefore || []), { hook: d.hook || "", thought: d.thought, ending: d.ending || "" }];
     d.hook = note.hook; d.thought = note.thought; d.ending = note.ending;
     d.notesRev = rev;
   }
+  if (note?.takeaway && d.takeaway === note.takeawayWas) d.takeaway = note.takeaway;
   d.hook ||= ""; d.ending ||= "";
   d.v2 = true; d.v3 = true;
   return d;
