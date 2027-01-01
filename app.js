@@ -85,6 +85,14 @@ function getDay(n) {
     if (n === 28) d.images.push({ id: "place28b", src: "img/day28-striding-edge.jpg" });
     d.placeRev = P.rev;
   }
+  // voiceover notes written to the Playbook: handed out once per rev, and whatever was there before is kept on the page
+  const N = window.ART_NOTES, note = N?.days[n - 1];
+  if (note && (saved.notesRev || 0) < N.rev) {
+    if ((d.thought || "").trim()) d.notesBefore = [...(d.notesBefore || []), { hook: d.hook || "", thought: d.thought, ending: d.ending || "" }];
+    d.hook = note.hook; d.thought = note.thought; d.ending = note.ending;
+    d.notesRev = N.rev;
+  }
+  d.hook ||= ""; d.ending ||= "";
   d.v2 = true; d.v3 = true;
   return d;
 }
@@ -245,8 +253,12 @@ function viewHome() {
 }
 
 // ---------- a day ----------
+const WORDS = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen".split(" ");
+const inWords = (n) => n < 20 ? WORDS[n] : (n === 30 ? "Thirty" : "Twenty" + (n % 20 ? "-" + WORDS[n % 20].toLowerCase() : ""));
+const signOff = (n) => n === TOTAL ? "That's thirty." : `That's ${inWords(n).toLowerCase()}. ${inWords(TOTAL - n)} to go.`;
 function viewDay(n) {
   const d = getDay(n);
+  const fact = (window.ART_NOTES?.days[n - 1] || {}).fact;
   const prev = n > 1 ? `<a class="btn ghost" href="#/day/${n - 1}">← Day ${pad(n - 1)}</a>` : `<span></span>`;
   const next = n < TOTAL ? `<a class="btn ghost" href="#/day/${n + 1}">Day ${pad(n + 1)} →</a>` : `<span></span>`;
   return `
@@ -266,11 +278,16 @@ function viewDay(n) {
         ${field("feeling", "The feeling", d.feeling, "Free, safe, excited, proud, completely present…", 1)}
       </section>
       <section class="glass card">
-        <span class="mono kicker">The deeper thought</span>
+        <div class="card-head"><span class="mono kicker">The voiceover</span><a class="small" href="#/playbook">Playbook →</a></div>
         <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
-        ${field("thought", "Talking points", d.thought, "The main points you'll talk through while painting. Bullet points are fine.", 5)}
-        ${field("takeaway", "The takeaway", d.takeaway, "The one line people should leave with.", 1)}
+        <div class="hook-field">${field("hook", "Opening line", d.hook, "The first thing they hear. It should make sense to a stranger.", 1)}</div>
+        ${field("thought", "Talking points", d.thought, "Them, me, the turn, and something to use. About half them, half you.", 8)}
+        ${fact ? `<p class="fact small"><b>If you say this bit:</b> ${esc(fact.text)} <a href="${esc(fact.url)}" target="_blank" rel="noopener">Source</a></p>` : ""}
+        ${field("ending", "Last line", d.ending, "Leave the thought a little open. Don't ask for a comment.", 1)}
+        <p class="signoff small muted">Then sign off: "${signOff(n)}"</p>
+        ${field("takeaway", "The idea underneath", d.takeaway, "The point in one line. Keep it in mind, but let them get there on their own.", 1)}
         ${field("talk", "My own notes", d.talk, "Anything else: stories to tell, lines that came to you, links to other days.", 3)}
+        ${d.notesBefore?.length ? `<details class="old-notes"><summary class="mono kicker">Your earlier notes</summary>${d.notesBefore.map((b) => `<p class="small">${esc([b.hook, b.thought, b.ending].filter(Boolean).join("\n\n"))}</p>`).join("")}</details>` : ""}
       </section>
     </div>
     <div class="col">
@@ -494,7 +511,7 @@ function bindSeries() { const s = getSeries(); bindTextareas(s, () => put(s)); }
 let pasteHandler = null;
 document.addEventListener("paste", (e) => pasteHandler && pasteHandler(e));
 let current = "";
-const PAGES = { ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
+const PAGES = { playbook: [viewPlaybook, bindPlaybook], ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const m = h.match(/^day\/(\d+)$/);

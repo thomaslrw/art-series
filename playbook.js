@@ -1,0 +1,131 @@
+// The Playbook page: how to film, voice and post each reel. From research on 1 January 2027.
+// The 30-day table at the bottom reads each day's own opening and last line, so it stays in step with the day pages.
+const PB_YT = [469125,637581,507099,466302,6137070,3522405,1025258,518498,5191252,446519,448081,389786,577055,637523,1271323,385314,370913,587132,506381,488406,611772,693869,594370,1513040,924622,337607,1566665,433116,578511,554775];
+const PB_CHECKS = {
+  "While filming": ["A moving first shot: knife, brush or paint, close up", "Overhead of the whole painting, start to finish", "Side angle with your hands and face", "Three or more macro shots, 10 seconds each", "Clean sound of the knife, the brush and the water cup", "The tiny person going in, in one unbroken take", "A slow pull back to the finished piece", "Hanging it on the wall next to the others", "Subject kept in the centre, so it crops to vertical"],
+  "Before the voiceover": ["I can say the idea in one sentence", "The first line makes sense to a stranger", "\"You\" appears in the first two sentences", "My story is there, and it's no more than half", "There's one thing they can use or try", "It feels curious or hopeful by the end", "The last line leaves something open", "It's 125 words or fewer"],
+  "Before posting": ["Voice and movement both start on the first frame", "Hook shows as text for the first three seconds", "The finished painting isn't given away early", "Captions are on and easy to read", "The day number comes after the hook", "The caption adds a new thought", "I'm free to reply for the first half hour"],
+};
+const pbTable = (head, rows) => `<div class="pb-scroll"><table class="pb-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${head[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const pbList = (items, tag = "ul") => `<${tag} class="pb-list">${items.map((i) => `<li>${i}</li>`).join("")}</${tag}>`;
+const pbLink = (url, text) => `<a href="${url}" target="_blank" rel="noopener">${text}</a>`;
+function pbTicks() { try { return JSON.parse(localStorage.getItem("art-playbook-ticks")) || {}; } catch { return {}; } }
+
+function viewPlaybook() {
+  const ticks = pbTicks();
+  const sec = (id, title, body) => `<section class="glass card pb-sec" id="pb-${id}"><h2>${title}</h2>${body}</section>`;
+  const nav = [["short", "Short version"], ["balance", "Them and me"], ["structure", "Structure"], ["hooks", "Hooks"], ["voice", "Voiceover"], ["comments", "Comments"], ["series", "30 days"], ["proof", "What worked"], ["checks", "Checklists"], ["days", "All 30 lines"]];
+  const top = Math.max(...PB_YT);
+  return `
+  <header class="hero">
+    <p class="mono kicker">Playbook</p>
+    <h1>Make them <em>feel</em> something.</h1>
+    <p class="lede">How each video holds people and gets them thinking, based on videos that beat their own creator's usual views. Check it before you film and before you record.</p>
+    <div class="pb-nav">${nav.map(([id, t]) => `<button class="chip" data-jump="pb-${id}">${t}</button>`).join("")}</div>
+  </header>
+
+  ${sec("short", "The short version", pbList([
+    "<b>Open on a thought that stands alone.</b> No \"welcome back\", no \"day 4\". The day number comes second.",
+    "<b>Start with them.</b> Your story is the proof, not the subject.",
+    "<b>Use things people can picture.</b> \"Suddenly you're 25, making your morning coffee\" beats \"life moves so fast\".",
+    "<b>Ask something they can answer with a person, a place or a day.</b> Abstract questions get views. Specific ones get comments.",
+    "<b>Leave the thought slightly unfinished.</b> If you wrap it up perfectly, there's nothing left to add.",
+    "<b>Hold back one visual.</b> Save the tiny person, or the full painting, for the last few seconds.",
+    "<b>Make each day work for someone who has never seen you.</b>",
+    "<b>Stay curious, not heavy.</b>",
+  ], "ol") + `<p>Aim for <b>35 to 50 seconds</b>, roughly 90 to 125 spoken words.</p>`)}
+
+  ${sec("balance", "Them and me: the balance", `<p>Roughly half the video is about the viewer and half is you. They need to see themselves in it, and they need a real person to trust. Every day's talking points are laid out in these four parts.</p>` + pbTable(["Part", "What it does", "Ask yourself"], [
+    ["<b>Them</b>", "Describes a moment from their life so they think \"that's me\"", "Could a stranger nod at this?"],
+    ["<b>Me</b>", "One small true story, with a place and a detail", "Would I tell a friend this?"],
+    ["<b>The turn</b>", "The line that makes them see it differently", "Is this the bit they'd send to someone?"],
+    ["<b>Something to use</b>", "A tiny thing to try, or something worth knowing", "Could they do it today?"],
+  ]) + pbList([
+    "<b>Your story earns the question.</b> Admit something first, then wonder about it out loud.",
+    "<b>Swap \"I learned that\" for \"have you noticed\".</b> Same point, but now it's theirs.",
+    "<b>If the \"Me\" part runs past two or three sentences, cut it</b> and keep the rest for YouTube.",
+    "<b>Be honest without going dark.</b> Say the hard bit once, then get curious about it.",
+  ]))}
+
+  ${sec("structure", "The structure of a 45 second reel", `<p>Two open loops run at once. The voice asks a question, and the painting hides its answer until the end.</p>` + pbTable(["Time", "On screen", "Voice"], [
+    ["0 to 3s", "Knife or brush already moving, close up. Hook as text.", "<b>Opening line</b>, first word on frame one"],
+    ["3 to 10s", "Wider shot, still unclear what the painting is", "<b>Them</b>"],
+    ["10 to 22s", "Mountains, water and sky building up. New shot every 2 to 4 seconds.", "<b>Me</b>"],
+    ["22 to 30s", "Slow, satisfying macro shot. Hold it longer.", "<b>The turn</b>"],
+    ["30 to 40s", "The tiny person goes in", "<b>Something to use</b>"],
+    ["40 to 45s", "Pull back to the finished piece, then hang it on the wall", "<b>Last line</b>, then \"That's four. Twenty-six to go.\""],
+  ]) + `<p class="small muted">Read straight through, each day's notes come to about 90 to 125 words, so they fit one reel. Say them your way rather than word for word.</p>`)}
+
+  ${sec("hooks", "Hooks", `<p>Every strong hook opened a question in the viewer's head, whether or not it was phrased as one.</p>` + pbTable(["Type", "Seen in", "Your version"], [
+    ["A question with a personal answer", "that1sarcasticgirl, 124x her usual views", "When were you last properly bored?"],
+    ["A belief flipped", "makewithbrandon day 5, 6.1M views", "You've never actually seen the world. Only your brain's version of it."],
+    ["You, in an ordinary moment", "mind.observatory, 482x", "You've walked past something incredible today."],
+    ["A race against something", "makewithbrandon day 6, 3.5M views", "I've got about ten minutes before this paint dries."],
+    ["A strange fact about being human", "wisdoomer, 1,058x", "Nobody has ever climbed a mountain. They've taken steps."],
+    ["Something to find", "werner_bronkhorst, 20x", "Look closely. Everyone's here."],
+  ]))}
+
+  ${sec("voice", "Voiceover", `<p>Talk to one friend who's sitting next to you while you paint.</p>` + pbList([
+    "<b>Pace:</b> about 150 words a minute.",
+    "<b>Work it out as you talk.</b> \"I don't know, maybe it's...\" sounds like thinking. \"The truth is...\" sounds like a lecture.",
+    "<b>Start and finish on them.</b> Your story sits in the middle.",
+    "<b>One idea per video.</b> If you need \"also\", that's another day.",
+    "<b>Mix sentence lengths.</b> Leave a beat of brush sound after the line that matters most.",
+    "<b>Leave small stumbles in.</b> foltzstudio's video kept its \"ums\" and got 42x his usual views.",
+    "<b>Say it three times.</b> Use the take where you stopped performing.",
+    "<b>Keep music underneath,</b> quiet enough to hear the knife on the board.",
+  ]) + pbTable(["Sounds like a quote page", "Sounds like you"], [
+    ["Boredom is the birthplace of creativity.", "When were you last properly bored? Not tired. Bored."],
+    ["Embrace every emotion life gives you.", "You toughen up, and then the good stuff goes quiet too."],
+    ["We must learn to be present.", "Ask me what I did last Tuesday and I've got nothing."],
+  ]))}
+
+  ${sec("comments", "Comments without asking", `<p>On Instagram, specific questions got about eight times more comments per view than quotes read over a painting.</p>` + pbTable(["Format", "Comments per 1,000 views (middle video)"], [
+    ["Direct question to the viewer", "1.96"], ["Artist telling their own story", "0.73"], ["Painting with music only", "0.60"], ["Observation about life", "0.43"], ["Quote or reflection over art", "0.17"],
+  ]) + pbList([
+    "<b>Let them place themselves.</b> Exact ages, years and days of the week. \"Suddenly you're 25\" filled up with people giving their birth year.",
+    "<b>Start a list and leave it unfinished.</b> People add their own.",
+    "<b>Ask about a person or a day.</b> \"Who would be looking for you?\" gets \"my mum\".",
+    "<b>Say something people can disagree with.</b>",
+    "<b>Leave a detail to spot,</b> and don't point it out.",
+    "<b>Reply with a real follow-up,</b> like \"what was it about that day?\" The best comment can open a later video.",
+    "<b>Skip \"comment below\", \"tag a friend\" and \"which is your favourite?\".</b> You want stories, not votes.",
+  ], "ol"))}
+
+  ${sec("series", "Keeping people coming back for 30 days", `<p>In the closest series to yours, ${pbLink("https://www.instagram.com/reel/DL-AQg1xtLq/", "30 art styles in 30 days by makewithbrandon")}, three days drew almost half the views. Day 1 wasn't one of them.</p>
+    <div class="pb-chart" role="img" aria-label="Views per day across 30 days. Day 5 had 6.1 million, day 9 had 5.2 million and day 6 had 3.5 million. Most other days had about 0.4 to 0.7 million.">${PB_YT.map((v, i) => `<div title="Day ${i + 1}: ${v.toLocaleString("en-GB")} views"><span>${v > 1200000 ? (v / 1e6).toFixed(1) + "M" : ""}</span><i class="${v > 3e6 ? "hot" : ""}" style="height:${(v / top * 150).toFixed(1)}px"></i><b>${[1, 5, 10, 15, 20, 25, 30].includes(i + 1) ? i + 1 : ""}</b></div>`).join("")}</div>` + pbList([
+    "<b>Finish all 30.</b> Two of his hits came on days 24 and 27.",
+    "<b>A wall that fills up.</b> An empty space tomorrow is a better tease than \"follow for part 2\".",
+    "<b>The countdown line.</b> Same words, same place, every day. It's on each day's page.",
+    "<b>A hidden link.</b> Put one small repeated detail in every painting and never mention it.",
+    "<b>A bigger question over the whole series:</b> can you feel fully alive again without going anywhere? Return to it on days 1, 10, 20 and 30.",
+    "<b>\"I saw it, I painted it\" carousel.</b> Your photo, then the painting. Made for Striding Edge.",
+    "<b>A 10 to 15 second version.</b> The finished painting and one question, nothing else.",
+  ]) + `<h3>What to check after 48 hours</h3>` + pbTable(["Number", "If it's weak", "Change"], [
+    ["Viewers still there at 3 seconds", "They didn't get the hook", "Opening line and first shot"],
+    ["Average watch time", "The middle sags", "Cut your story by a third, move the turn earlier"],
+    ["Sends per reach", "Nobody thought of a friend", "Make it about a relationship"],
+    ["Comments per 1,000 views", "You closed the thought", "Leave the last line open"],
+  ]))}
+
+  ${sec("proof", "Videos that beat their creator's normal", `<p>"Times usual" compares each video with that creator's own middle video.</p>` + pbTable(["Video", "Views", "Times usual", "What to take"], [
+    [pbLink("https://www.instagram.com/reel/DecyvTdoT5V/", "alice.tillack"), "119K", "22x", "Your exact format: painting in the studio over a life question"],
+    [pbLink("https://www.instagram.com/reel/Df49meuJP0F/", "bloombybarkha"), "1.9M", "73x", "Only three shots. Satisfying strokes can hold longer."],
+    [pbLink("https://www.instagram.com/reel/Dcld2kLxy82/", "foltzstudio"), "3.9M", "42x", "His own unpolished voice"],
+    [pbLink("https://www.tiktok.com/@mercipourlalumiere/video/7698469536168693025", "mercipourlalumiere"), "1.0M", "143x", "\"I saw it, I painted it\": photo, then painting"],
+    [pbLink("https://www.instagram.com/reel/DYSM8J5yzSj/", "werner_bronkhorst"), "111M", "276x", "Tiny people give viewers something to find. It looks like a collab post, so some reach was borrowed."],
+    [pbLink("https://www.tiktok.com/@wisdoomer/video/7438630467584183585", "wisdoomer"), "78.2M", "1,058x", "A new thought about yourself, shown through quick examples"],
+    [pbLink("https://www.tiktok.com/@mind.observatory/video/7692515033414192398", "mind.observatory"), "12.0M", "482x", "An exact age and an ordinary day you can picture"],
+    [pbLink("https://www.tiktok.com/@cw.tapes/video/7719229918646701342", "cw.tapes"), "1.4M", "1,709x", "Bob Ross on looking but never seeing. Your theme exactly."],
+  ]) + `<p class="small muted">Views as of 1 January 2027. Other creators' retention graphs are private, so your own graphs should overrule anything here. The ${pbLink("https://claude.ai/artifact/8bnxWcw3xqwRNCDGAHyAQ8", "full research doc")} has every video and how they were scored.</p>`)}
+
+  ${sec("checks", "Checklists", `<div class="pb-checks">${Object.entries(PB_CHECKS).map(([name, list]) => `<div><h3>${name}</h3>${list.map((t) => `<label class="check"><input type="checkbox" data-tick="${esc(t)}" ${ticks[t] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`).join("")}</div><button class="btn ghost small-btn pad-top" id="pb-clear">Clear ticks for the next painting</button>`)}
+
+  ${sec("days", "All 30 opening and last lines", `<p>These come straight from your day pages, so edits there show up here.</p>` + pbTable(["Day", "Painting", "Open with", "Leave them with"], Array.from({ length: TOTAL }, (_, i) => getDay(i + 1)).map((d) => [`<a href="#/day/${d.n}">${pad(d.n)}</a>`, esc(d.place || d.title), `<b>${esc(d.hook)}</b>`, esc(d.ending)])))}`;
+}
+function bindPlaybook() {
+  $$("[data-jump]").forEach((b) => b.addEventListener("click", () => document.getElementById(b.dataset.jump).scrollIntoView({ behavior: "smooth", block: "start" })));
+  const save = (t) => { try { localStorage.setItem("art-playbook-ticks", JSON.stringify(t)); } catch { /* storage unavailable */ } };
+  $$("[data-tick]").forEach((c) => c.addEventListener("change", () => { const t = pbTicks(); if (c.checked) t[c.dataset.tick] = 1; else delete t[c.dataset.tick]; save(t); }));
+  $("#pb-clear").addEventListener("click", () => { save({}); $$("[data-tick]").forEach((c) => { c.checked = false; }); });
+}
