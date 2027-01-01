@@ -2,7 +2,7 @@
 // The 30-day table at the bottom reads each day's own opening and last line, so it stays in step with the day pages.
 const PB_YT = [469125,637581,507099,466302,6137070,3522405,1025258,518498,5191252,446519,448081,389786,577055,637523,1271323,385314,370913,587132,506381,488406,611772,693869,594370,1513040,924622,337607,1566665,433116,578511,554775];
 const PB_CHECKS = {
-  "Before the voiceover": ["I can say the idea in one sentence", "The first line makes sense to a stranger", "\"You\" appears in the first two sentences", "My story is there, and it's no more than half", "There's one thing they can use or try", "Every part leaves a question the next one answers", "It feels curious and hopeful all the way through", "The last line leaves something open", "It's 125 words or fewer"],
+  "Before the voiceover": ["I can say the idea in one sentence", "The first line makes sense to a stranger", "\"You\" appears in the first two sentences", "My story is there, and it's no more than half", "Nothing in it tells anyone what to do or how to live", "Every part leaves a question the next one answers", "It feels curious and hopeful all the way through", "The last line leaves something open", "It's 125 words or fewer"],
   "Before posting": ["Voice and movement both start on the first frame", "Hook shows as text for the first three seconds", "The finished painting isn't given away early", "Captions are on and easy to read", "The day number comes after the hook", "The caption adds a new thought", "I'm free to reply for the first half hour"],
 };
 const pbTable = (head, rows) => `<div class="pb-scroll"><table class="pb-table"><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td data-label="${head[i]}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -31,6 +31,7 @@ function viewPlaybook() {
     "<b>Leave the thought slightly unfinished.</b> If you wrap it up perfectly, there's nothing left to add.",
     "<b>Hold back one visual.</b> Save the tiny person, or the full painting, for the last few seconds.",
     "<b>Make each day work for someone who has never seen you.</b>",
+    "<b>Zero advice.</b> This is you working things out as you go, and they're along for it. No \"you should\", no \"try this\", no lessons.",
     "<b>Be curious about everything,</b> including your own past. Say \"I wonder why\" instead of \"I used to struggle with\".",
     "<b>Always leave one question open.</b> Answer it a few seconds later, just after you've opened the next.",
   ], "ol") + `<p>Aim for <b>35 to 50 seconds</b>, roughly 90 to 125 spoken words.</p>`)}
@@ -39,7 +40,7 @@ function viewPlaybook() {
     ["<b>Them</b>", "Describes a moment from their life so they think \"that's me\"", "Could a stranger nod at this?"],
     ["<b>Me</b>", "One small true story, with a place and a detail", "Would I tell a friend this?"],
     ["<b>The turn</b>", "The line that makes them see it differently", "Is this the bit they'd send to someone?"],
-    ["<b>Something to use</b>", "A tiny thing to try, or something worth knowing", "Could they do it today?"],
+    ["<b>Still wondering</b>", "Something you read, noticed or can't stop thinking about", "Am I sharing this, or telling them what to do?"],
   ]) + pbList([
     "<b>Your story earns the question.</b> Admit something first, then wonder about it out loud.",
     "<b>Swap \"I learned that\" for \"have you noticed\".</b> Same point, but now it's theirs.",
@@ -52,13 +53,13 @@ function viewPlaybook() {
     ["<b>Them</b>", "They guessed half the room would notice. So how many did?", "Answers the first, opens a number they have to hear"],
     ["<b>Me</b>", "I'll tell you in a second. As a kid I'd have done anything.", "Makes them wait, and lets them meet you while they do"],
     ["<b>The turn</b>", "It was about a quarter.", "The payoff, and it's a nice surprise"],
-    ["<b>Something to use</b>", "So whatever you'd do if nobody was looking, good news.", "Turns it into their life"],
+    ["<b>Still wondering</b>", "How many songs didn't I sing for an audience that wasn't even looking?", "Makes them think of their own"],
     ["<b>Last line</b>", "What did you love before you wondered who was watching?", "Left open, so they carry on thinking"],
   ]) + pbList([
     "<b>Pay off every question you open,</b> apart from the last one. If you never answer, people stop trusting the next hook.",
     "<b>The painting is a loop too.</b> Don't show the finished piece or the tiny person early.",
     "<b>Get them playing along.</b> \"Look at your hand.\" \"Pick four people.\" \"Count the spirals.\"",
-    "<b>Teach one surprising thing.</b> Something they'd want to tell someone at dinner.",
+    "<b>Share one surprising thing you've come across.</b> Say \"I read that\", so it's you passing it on, not teaching it.",
     "<b>Be a bit playful.</b> If a line makes you smile when you read it, keep it.",
   ]))}
 
@@ -67,7 +68,7 @@ function viewPlaybook() {
     ["3 to 10s", "You at the desk, pulled out, then hands and paint. Pictures pop in.", "<b>Them</b>, as voiceover"],
     ["10 to 22s", "Split screen: you talking on top, the painting growing underneath. Your photos pop in.", "<b>Me</b>, to camera"],
     ["22 to 30s", "One slow, satisfying close-up, with one big phrase", "<b>The turn</b>, as voiceover"],
-    ["30 to 38s", "The tiny person goes in", "<b>Something to use</b>, as voiceover"],
+    ["30 to 38s", "The tiny person goes in", "<b>Still wondering</b>, as voiceover"],
     ["38 to 45s", "Pull back to the finished piece, then hang it on the wall", "<b>Last line</b>, then \"That's four. Twenty-six to go.\""],
   ]) + `<p class="small muted">Read straight through, each day's notes come to about 90 to 125 words, so they fit one reel. Say them your way rather than word for word.</p>`)}
 
@@ -94,6 +95,7 @@ function viewPlaybook() {
   ]) + pbTable(["Sounds like a quote page", "Sounds like you"], [
     ["Boredom is the birthplace of creativity.", "Your best idea might be waiting for you to get bored."],
     ["Embrace every emotion life gives you.", "I don't think we remember perfect. I think we remember feeling something."],
+    ["Try being more present this week.", "I keep wondering how much of today I'll actually get to keep."],
     ["We must learn to be present.", "What did you do last Tuesday? It's already gone."],
   ]))}
 

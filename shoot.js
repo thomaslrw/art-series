@@ -19,11 +19,11 @@ const SHOT_YT = [
 ];
 const LAYOUTS = { full: "Full screen", split: "Split screen" };
 function scriptParts(d) {
-  const parts = { Them: "", Me: "", "The turn": "", "Something to use": "" };
+  const parts = { Them: "", Me: "", "The turn": "", "Still wondering": "" };
   let key = "Them";
   for (const line of String(d.thought || "").split("\n")) {
-    const m = line.match(/^\s*(Them|Me|The turn|Something to use)\s*:\s*(.*)$/i);
-    if (m) { key = Object.keys(parts).find((k) => k.toLowerCase() === m[1].toLowerCase()); parts[key] += (parts[key] ? " " : "") + m[2].trim(); }
+    const m = line.match(/^\s*(Them|Me|The turn|Still wondering|Something to use)\s*:\s*(.*)$/i);
+    if (m) { if (/^something to use$/i.test(m[1])) m[1] = "Still wondering"; key = Object.keys(parts).find((k) => k.toLowerCase() === m[1].toLowerCase()); parts[key] += (parts[key] ? " " : "") + m[2].trim(); }
     else if (line.trim()) parts[key] += (parts[key] ? " " : "") + line.trim();
   }
   return parts;
@@ -35,7 +35,7 @@ function buildScript(n) {
     { part: "Them", line: p.Them, how: "Voiceover", layout: "full", shot: "You at the desk, then hands and paint", cap: "Small captions, one or two words at a time", over: s.them },
     { part: "Me", line: p.Me, how: "To camera", layout: "split", shot: "You talking on top, the painting growing underneath", cap: "Small captions along the join", over: s.me, mine: true },
     { part: "The turn", line: p["The turn"], how: "Voiceover", layout: "full", shot: "The satisfying one, held long", cap: `Big phrase: "${s.big || ""}"`, over: "Nothing. This is the breather." },
-    { part: "Something to use", line: p["Something to use"], how: "Voiceover", layout: "full", shot: "The tiny person goes in", cap: "Small captions, kept off the person", over: s.use },
+    { part: "Still wondering", line: p["Still wondering"], how: "Voiceover", layout: "full", shot: "The tiny person goes in", cap: "Small captions, kept off the person", over: s.use },
     { part: "Last line", line: `${d.ending} ${signOff(n)}`, how: "Voiceover", layout: "full", shot: "The finished painting, then onto the wall", cap: "The last line, big, then let it clear", over: "Nothing. They need to see the painting." },
   ];
   let t = 0;

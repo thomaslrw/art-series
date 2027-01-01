@@ -97,7 +97,7 @@ function getDay(n) {
     d.hook = note.hook; d.thought = note.thought; d.ending = note.ending;
     d.notesRev = rev;
   }
-  if (note?.takeaway && d.takeaway === note.takeawayWas) d.takeaway = note.takeaway;
+  if (note?.takeaway && [].concat(note.takeawayWas).includes(d.takeaway)) d.takeaway = note.takeaway;
   d.hook ||= ""; d.ending ||= "";
   d.v2 = true; d.v3 = true;
   return d;
@@ -287,11 +287,11 @@ function viewDay(n) {
         <div class="card-head"><span class="mono kicker">The voiceover</span><a class="small" href="#/playbook">Playbook →</a></div>
         <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
         <div class="hook-field">${field("hook", "Opening line", d.hook, "The first thing they hear. It should make sense to a stranger.", 1)}</div>
-        ${field("thought", "Talking points", d.thought, "Them, me, the turn, and something to use. About half them, half you.", 8)}
+        ${field("thought", "Talking points", d.thought, "Them, me, the turn, and what you're still wondering. Curious, never advice.", 8)}
         ${fact ? `<p class="fact small"><b>If you say this bit:</b> ${esc(fact.text)} <a href="${esc(fact.url)}" target="_blank" rel="noopener">Source</a></p>` : ""}
         ${field("ending", "Last line", d.ending, "Leave the thought a little open. Don't ask for a comment.", 1)}
         <p class="signoff small muted">Then sign off: "${signOff(n)}"</p>
-        ${field("takeaway", "The idea underneath", d.takeaway, "The point in one line. Keep it in mind, but let them get there on their own.", 1)}
+        ${field("takeaway", "The question underneath", d.takeaway, "What you're really curious about here. Keep it in mind while you talk.", 1)}
         ${field("talk", "My own notes", d.talk, "Anything else: stories to tell, lines that came to you, links to other days.", 3)}
         ${d.notesBefore?.length ? `<details class="old-notes"><summary class="mono kicker">Your earlier notes</summary>${d.notesBefore.map((b) => `<p class="small">${esc([b.hook, b.thought, b.ending].filter(Boolean).join("\n\n"))}</p>`).join("")}</details>` : ""}
       </section>
