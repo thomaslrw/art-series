@@ -1,22 +1,27 @@
 // The filming page for a day: what to film in painting order, then the script matched to shots, captions and overlays.
 // Lines are read from the day page, so the script always follows your own edits.
+// way is how to hold the camera. Only what goes in the split screen is sideways.
+const SHOT_GROUPS = [["start", "Before any paint goes on"], ["during", "While you paint"], ["end", "When it's finished"]];
 const SHOTS = [
-  ["hook", "Opening close-up", "Both", "Super close", (s) => s.close, "Film the real first strokes. Three goes, 10 seconds each, with the knife or brush already moving when you press record."],
-  ["wide", "You at the desk", "Both", "Pulled right out", () => "You painting, from behind or the side, with the whole desk in shot", "Two clips, 15 seconds each. Sit in the middle so it crops."],
-  ["build", "The painting growing", "Both", "Medium, board fills the frame", () => "The board at the start, halfway and nearly done", "Three clips, 30 seconds each. These go under you in the split screen."],
-  ["macro", "The satisfying one", "Both", "Super close", (s) => s.macro, "One long, unbroken 20 seconds. Get the sound of it too."],
-  ["detail", "Hands and paint", "Both", "Super close", () => "Mixing a colour, loading the knife, rinsing the brush", "Three quick clips, 5 seconds each."],
-  ["person", "The tiny person goes in", "Both", "Super close, then medium", (s) => s.person, "You can't redo this, so check both cameras are recording first."],
-  ["reveal", "The finished painting", "Both", "Close, slowly pulling out", () => "Start on the tiny person and pull back until you see the whole board", "Two goes, 10 seconds each."],
-  ["wall", "Onto the wall", "Both", "Pulled right out", () => "Hang it in the next space, step back, leave the frame", "Same camera spot every day, so all 30 cut together."],
-  ["talk", "Your story to camera", "Osmo only", "Chest up, landscape", () => "Sit beside the painting and say the \"to camera\" lines below", "Three goes. Keep your head and shoulders in the middle three quarters of the frame."],
-  ["voice", "The voiceover", "Sound only", "No picture", () => "Say the rest of the script straight after, same seat, same mic", "Three goes. Use the one where you stopped performing."],
+  { id: "blank", group: "start", name: "The blank board", way: "Upright", size: "Medium", what: () => "The empty board on the desk, then your pencil starting the sketch", tip: "10 seconds. It only exists once." },
+  { id: "broll", group: "start", name: "One little moment", way: "Upright", size: "Close", what: () => "Lighting the candle, lining up the tubes, making a tea, filling the water", tip: "5 to 10 seconds. A different one each day, so you slowly build up a collection." },
+  { id: "detail", group: "start", name: "Hands and paint", way: "Upright", size: "Super close", what: () => "Squeezing out paint, mixing a colour, loading the knife, rinsing the brush", tip: "Three clips, 5 seconds each." },
+  { id: "hook", group: "during", name: "Opening close-up", way: "Upright", size: "Super close", what: (s) => s.close, tip: "Three goes, 10 seconds each, already moving when you press record. This is the first thing people see." },
+  { id: "build1", group: "during", name: "The painting growing: start", way: "Sideways", size: "Board fills the frame", what: () => "You painting the first big area", tip: "A minute, camera fixed in place. Goes under you in the split screen." },
+  { id: "build2", group: "during", name: "The painting growing: halfway", way: "Sideways", size: "Board fills the frame", what: () => "Same spot, same framing", tip: "A minute. Don't move the camera between these three." },
+  { id: "wide", group: "during", name: "You at the desk", way: "Upright", size: "Pulled right out", what: () => "You painting, from behind or the side, with the whole desk in shot", tip: "Two clips, 15 seconds each." },
+  { id: "macro", group: "during", name: "The satisfying one", way: "Upright", size: "Super close", what: (s) => s.macro, tip: "One long, unbroken 20 seconds. Get the sound of it too." },
+  { id: "build3", group: "during", name: "The painting growing: nearly there", way: "Sideways", size: "Board fills the frame", what: () => "Same spot again, before the people go in", tip: "A minute." },
+  { id: "person", group: "during", name: "The tiny person goes in", way: "Upright", size: "Super close", what: (s) => s.person, tip: "You can't redo this one, so check it's really recording." },
+  { id: "thought", group: "during", name: "A thought, as it happens", way: "Sideways", size: "Chest up", what: () => "Stop, look at the camera and say what just popped into your head", tip: "Messy is good. Do as many as turn up." },
+  { id: "reveal", group: "end", name: "The finished painting", way: "Upright", size: "Close, slowly pulling out", what: () => "Start on the tiny person and pull back until you see the whole board", tip: "Two goes, 10 seconds each." },
+  { id: "photo", group: "end", name: "A proper photo of it", way: "Photo", size: "Straight on", what: () => "Flat, in daylight, no glare, the whole board in frame", tip: "For your website, and for the end of the reel. If it's dark, do it in the morning." },
+  { id: "talk", group: "end", name: "Your story to camera", way: "Sideways", size: "Chest up", what: () => "Sit beside the painting and say the \"to camera\" lines from the filming page", tip: "Three goes. Keep your head and shoulders in the middle three quarters of the frame." },
+  { id: "voice", group: "end", name: "The voiceover", way: "Sound only", size: "No picture", what: () => "Say the rest straight after, same seat, same mic", tip: "Three goes. Use the one where you stopped performing." },
+  { id: "wall", group: "end", name: "Onto the wall", way: "Upright", size: "Pulled right out", what: () => "Put it in the next space, step back, leave the frame", tip: "Same camera spot every day, so all 30 cut together. If it's still wet, prop it on a shelf and hang it later." },
 ];
-const SHOT_YT = [
-  ["yt-room", "The room, wide and still, for 15 seconds"],
-  ["yt-answer", ""],
-  ["yt-honest", "One minute, no script: what went wrong today, and how you feel about it"],
-];
+const shotTick = (x, s, done, cls = "") => `<label class="check shot-check ${cls}"><input type="checkbox" data-shot="${x.id}" ${done[x.id] ? "checked" : ""}><span><b>${cls ? { Photo: "Take: ", "Sound only": "Record: " }[x.way] || "Film: " : ""}${esc(x.name)}</b><em class="tag ${x.way === "Upright" ? "" : "alt"}">${x.way}</em><em class="tag plain">${x.size}</em><br>${esc(x.what(s))}<small>${esc(x.tip)}</small></span></label>`;
+const saveShots = (d) => { d.shots = Object.fromEntries($$("[data-shot]").filter((x) => x.checked).map((x) => [x.dataset.shot, 1])); put(d, true); };
 const LAYOUTS = { full: "Full screen", split: "Split screen" };
 function scriptParts(d) {
   const parts = { "The idea": "", Them: "", Me: "", "The turn": "", "Still wondering": "" };
@@ -46,23 +51,20 @@ const shotFrame = (layout) => `<span class="frame ${layout}" role="img" aria-lab
 
 function viewShoot(n) {
   const { d, s, rows, total } = buildScript(n), done = d.shots || {};
-  const tick = (id, html) => `<label class="check shot-check"><input type="checkbox" data-shot="${id}" ${done[id] ? "checked" : ""}><span>${html}</span></label>`;
   const prev = n > 1 ? `<a class="btn ghost" href="#/shoot/${n - 1}">← Day ${pad(n - 1)}</a>` : "<span></span>";
   const next = n < TOTAL ? `<a class="btn ghost" href="#/shoot/${n + 1}">Day ${pad(n + 1)} →</a>` : "<span></span>";
   return `
-  <div class="daynav">${prev}<a class="btn ghost" href="#/day/${n}">Back to the notes</a>${next}</div>
+  <div class="daynav">${prev}<a class="btn ghost" href="#/paint/${n}">Back to painting it</a>${next}</div>
   <header class="hero day-hero">
     <p class="mono kicker">Filming day ${pad(n)} of ${TOTAL}</p>
     <h1>${esc(d.place || d.title)}</h1>
-    <p class="lede">Film the list in order while you paint. Then sit down and record the script.</p>
+    <p class="lede">Everything to film, the words to say, and how the reel goes together. The same ticks show on the painting page.</p>
   </header>
 
   <section class="glass card shoot">
     <div class="card-head"><h2>1. Film this, in this order</h2><span class="small muted" id="shot-count"></span></div>
-    <p class="small muted">"Both" means the iPhone upright for the reel and the Osmo sideways for YouTube, recording at the same time.</p>
-    <div class="shot-list">${SHOTS.map(([id, name, cam, size, what, tip]) => tick(id, `<b>${name}</b><em class="tag ${cam === "Both" ? "" : "alt"}">${cam}</em><em class="tag plain">${size}</em><br>${esc(what(s))}<small>${esc(tip)}</small>`)).join("")}</div>
-    <h3>Extra for YouTube <span class="muted small">Osmo, sideways</span></h3>
-    <div class="shot-list">${SHOT_YT.map(([id, text]) => tick(id, id === "yt-answer" ? `<b>Answer this to camera:</b> ${esc(s.yt)}` : esc(text))).join("")}</div>
+    <p class="small muted">Hold it <b>upright</b> for everything, except the two things that go in the split screen: you talking, and the painting growing. Those are <b>sideways</b>.</p>
+    ${SHOT_GROUPS.map(([g, t]) => `<h3>${t}</h3><div class="shot-list">${SHOTS.filter((x) => x.group === g).map((x) => shotTick(x, s, done)).join("")}</div>`).join("")}
     <button class="btn ghost small-btn" id="shot-clear">Clear ticks</button>
   </section>
 
@@ -83,14 +85,20 @@ function viewShoot(n) {
         <p class="line">${esc(r.line)}</p>
         <dl><dt>On screen</dt><dd>${esc(r.shot)}</dd><dt>Captions</dt><dd>${esc(r.cap)}</dd><dt>${r.mine ? "Your photos" : "Overlays"}</dt><dd>${esc(r.over)}</dd></dl>
       </div></article>`).join("")}</div>
-    <h3>The YouTube chapter</h3>
-    <p class="small">Same script and order, using the Osmo clips. Open on the room, show yourself full screen where the reel was split, and put the photos beside you. Add your answer to camera after "Me", and the honest minute before the reveal.</p>
+    <h3>Do it in this order</h3>
+    <ol class="pb-list">
+      <li><b>Voice first.</b> Put your best voiceover and talking clips in, and cut the gaps. That's the length of your reel.</li>
+      <li><b>Then the painting clips,</b> following the list above. Start each one where something's already moving.</li>
+      <li><b>Then listen back and write down every picture it makes you think of.</b> Find those: your own photos first, free ones second.</li>
+      <li><b>Captions, sounds, then music.</b> Music last, and quiet.</li>
+      <li><b>Watch it once with the sound off</b> and once with your eyes shut. Fix whatever bores you.</li>
+    </ol>
   </section>`;
 }
 function bindShoot(n) {
   const d = getDay(n);
   const count = () => { const c = $$("[data-shot]"); $("#shot-count").textContent = `${c.filter((x) => x.checked).length} of ${c.length} filmed`; };
-  const save = () => { d.shots = Object.fromEntries($$("[data-shot]").filter((x) => x.checked).map((x) => [x.dataset.shot, 1])); put(d, true); count(); };
+  const save = () => { saveShots(d); count(); };
   $$("[data-shot]").forEach((c) => c.addEventListener("change", save));
   $("#shot-clear").addEventListener("click", () => { $$("[data-shot]").forEach((c) => { c.checked = false; }); save(); });
   $("#copy-script").addEventListener("click", async (e) => {
@@ -104,17 +112,20 @@ function bindShoot(n) {
 
 // The Filming section on the Playbook page
 function playbookFilming() {
-  return `<p>Every painting uses the same ten shots in the same order, so you never have to work it out on the day. Each day's own page has its list, script and overlays.</p>
+  return `<p>Every painting uses the same shots in the same order, so you never have to work it out on the day. Press <b>Paint this one</b> on any day and each clip shows up at the step where it happens. This is for reels only. YouTube is parked for now.</p>
   <div class="layouts">
     <div>${shotFrame("full")}<p><b>Full screen painting</b><br>For the thoughts about life. Voiceover only.</p></div>
     <div>${shotFrame("split")}<p><b>Split screen</b><br>For your own stories, and only the good ones. You on top, the painting underneath.</p></div>
   </div>
-  <h3>Why this isn't double the filming</h3>` + pbList([
-    "<b>Both cameras run at once.</b> iPhone upright for the reel, Osmo sideways for YouTube.",
-    "<b>The split screen is all sideways footage.</b> Crop each clip to 4:3 for the reel, and use the same clips uncropped on YouTube.",
+  <h3>Keeping it simple</h3>` + pbList([
+    "<b>Upright for everything except the split screen.</b> You talking and the painting growing are sideways, because they get cropped to 4:3 and stacked.",
+    "<b>If you use both cameras:</b> the Osmo stays fixed, sideways, on the board. The phone is upright for everything else.",
+    "<b>Film in bits, not all day.</b> About a minute at each step is plenty, and there's far less to sort through after.",
     "<b>Split screen size:</b> two 1080 x 810 panels touching, with 150 pixels spare at the top and bottom.",
     "<b>Keep the action in the middle three quarters</b> of the sideways frame. That's the part that survives the crop.",
-    "<b>24fps, 4K and matching white balance</b> on both.",
+    "<b>24fps, 4K and matching white balance</b> if you use two cameras.",
+  ]) + `<h3>Little moments to collect</h3><p>Film one or two a day. By the end of week one you'll have spares for any reel that needs them.</p>` + pbList([
+    "Lighting the candle, and blowing it out", "Washing a brush and watching the colour swirl", "Opening the curtains, the light moving across the desk", "Tubes lined up, a lid coming off, paint squeezed out", "Making a tea or coffee, the steam", "Paint on your hands, wiping the knife", "Flicking through a book or your notes", "You looking at it from across the room, thinking", "The wall filling up, from the same spot every time", "A bit of outside: a walk, the sky, the rain on the window",
   ]) + `<h3>Shot sizes</h3>` + pbList([
     "<b>Alternate close and far.</b> Super close, pulled out, medium, super close. Two the same in a row feels slow.",
     "<b>Change something every 2 to 3 seconds</b> during \"The idea\" and \"Me\": a cut, a photo or a caption.",
@@ -129,9 +140,9 @@ function playbookFilming() {
     "<b>Use your own photos, or free ones</b> from Pexels, Unsplash or a museum's open collection. Pinterest pictures usually belong to someone.",
     "<b>Ask family and friends</b> before you put their faces in a video.",
   ]) + `<h3>Every evening</h3>` + pbList([
-    "Make a folder for the day with <b>Landscape, Portrait, Voice, Photos and Exports</b> inside.",
-    "Copy both cameras' clips in before you open CapCut. Moving them later breaks the links.",
-    "Edit the reel, then drop the best sideways clips into your YouTube project.",
+    "Make a folder for the day with <b>Painting, Talking, Voice, Photos and Exports</b> inside.",
+    "Copy all the clips in before you open CapCut. Moving them later breaks the links.",
+    "Edit the reel. Keep the best leftover clips, in case you ever want them for something longer.",
     "Delete the bad takes, check it's uploaded to iCloud, then wipe the card.",
   ], "ol");
 }

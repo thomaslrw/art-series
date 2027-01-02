@@ -321,3 +321,23 @@ details.card summary { cursor: pointer; }
 .dig dl { margin: 10px 0 12px; } .dig dt { font-weight: 600; font-size: 14px; margin-top: 10px; } .dig dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; }
 .dig .pb-list { margin: 10px 0 4px; } .dig[open] summary { margin-bottom: 8px; }
 .concept { margin: 4px 0 14px; color: var(--ink-2); }
+
+/* painting page */
+.paint-cols { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.paint-side { display: grid; gap: 20px; }
+.paint-main { display: grid; gap: 20px; min-width: 0; }
+.paint-cols .card { margin: 0; }
+.paint-side h3 { margin: 0 0 12px; font-size: 16px; } .paint-side summary { cursor: pointer; font-weight: 500; }
+.paint-pic { position: relative; margin-bottom: 12px; } .paint-pic img { display: block; width: 100%; border-radius: 14px; }
+.grid-lines { position: absolute; inset: 0; border-radius: 14px; background: linear-gradient(to right, rgba(255,255,255,.85) 1.5px, transparent 1.5px) 0 0 / 25% 100%, linear-gradient(to bottom, rgba(255,255,255,.85) 1.5px, transparent 1.5px) 0 0 / 100% 20%; mix-blend-mode: difference; }
+.grid-lines[hidden] { display: none; }
+.mixes { margin: 0; font-size: 14px; line-height: 1.5; } .mixes dt { font-weight: 500; margin-top: 10px; } .mixes dt:first-child { margin-top: 0; } details .mixes { margin-top: 14px; } .mixes dd { margin: 0; color: var(--ink-2); }
+.paint-check { align-items: flex-start; padding: 12px 0; line-height: 1.55; } .paint-check input { margin-top: 3px; } .paint-check small { display: block; color: var(--muted); font-size: 13px; margin-top: 4px; }
+.paint-check input:checked + span { opacity: .45; }
+.paint-main h2 { margin-bottom: 8px; }
+.paint-step { border-top: 1px solid var(--line); padding: 8px 0 14px; } .paint-step:first-of-type { border-top: 0; }
+.step-t { font: 400 24px/1.3 var(--serif); }
+.film-cue { border: 0; background: var(--orange-soft); border-radius: 14px; padding: 12px 14px; margin: 6px 0 8px; font-size: 14px; }
+.wait { margin: 10px 0 0 28px; color: var(--ink-2); }
+@media (max-width: 1000px) { .paint-cols { grid-template-columns: minmax(0, 1fr); } .paint-pic { max-width: 340px; } .wait { margin-left: 0; } .paint-check > span, .film-cue > span { min-width: 0; } }
+@media (max-width: 820px) { .step-t { display: block; } .paint-check .tag, .film-cue .tag { margin: 4px 4px 4px 0; } .film-cue b { display: block; } }

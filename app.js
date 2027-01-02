@@ -314,7 +314,7 @@ function viewDay(n) {
     <p class="mono kicker">Day ${pad(n)} of ${TOTAL} · ${esc(chapterOf(n))}</p>
     <textarea class="title-input" data-key="title" rows="1" placeholder="Name the topic" aria-label="Topic">${esc(d.title)}</textarea>
     ${concept ? `<p class="concept">${concept.name.toLowerCase() === d.title.trim().toLowerCase() ? "" : `<b>${esc(concept.name)}</b> · `}${esc(concept.from)}</p>` : ""}
-    <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}<a class="btn film-btn" href="#/shoot/${n}">Film this one →</a></div>
+    <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}<a class="btn film-btn" href="#/paint/${n}">Paint this one →</a><a class="btn ghost" href="#/shoot/${n}">Film this one</a></div>
   </header>
   <div class="cols">
     <div class="col">
@@ -345,6 +345,7 @@ function viewDay(n) {
         <div class="card-head"><span class="mono kicker">Style · technique</span><a class="small" href="#/styles">All 30 →</a></div>
         <input class="style-input" data-key="style" value="${esc(d.style)}" placeholder="Type the style or technique" aria-label="Style">
         <div class="pad-top">${field("how", "How it's done", d.how, "How this technique works, step by step.", 3)}</div>
+        <p class="small"><a href="#/paint/${n}">Full step-by-step guide →</a></p>
         ${field("colours", "Colours", d.colours || "", "The tubes you need for this one.", 1)}
       </section>
       <section class="glass card">
@@ -564,13 +565,13 @@ let current = "";
 const PAGES = { library: [viewLibrary, bindLibrary], playbook: [viewPlaybook, bindPlaybook], ideas: [viewIdeas, bindIdeas], styles: [viewStyles, null], materials: [viewMaterials, bindMaterials], series: [viewSeries, bindSeries] };
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  const m = h.match(/^(day|shoot)\/(\d+)$/);
+  const m = h.match(/^(day|shoot|paint)\/(\d+)$/);
   const app = $("#app");
   pasteHandler = null;
   let nav = "home";
   if (m && +m[2] >= 1 && +m[2] <= TOTAL) {
-    const n = +m[2], shoot = m[1] === "shoot";
-    app.innerHTML = (shoot ? viewShoot : viewDay)(n); (shoot ? bindShoot : bindDay)(n); nav = "";
+    const n = +m[2], [view, bind] = { day: [viewDay, bindDay], shoot: [viewShoot, bindShoot], paint: [viewPaint, bindPaint] }[m[1]];
+    app.innerHTML = view(n); bind(n); nav = "";
   }
   else if (PAGES[h]) { app.innerHTML = PAGES[h][0](); PAGES[h][1]?.(); nav = h; }
   else app.innerHTML = viewHome();

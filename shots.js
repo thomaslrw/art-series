@@ -51,7 +51,7 @@ window.ART_SHOTS = [
     "yt": "Where's the smallest you've ever felt, in a good way?"
   },
   {
-    "close": "Knife laying in the dark side of the storm",
+    "close": "The dark side of the storm going on in long, slanted strokes",
     "macro": "Light breaking through the cloud on a soft brush",
     "person": "The two people leaning into the wind",
     "them": "Waves hitting a sea wall, hoods up, people grinning into the wind",
@@ -111,8 +111,8 @@ window.ART_SHOTS = [
     "yt": "Sit and stare at nothing for one full minute on camera. Leave it all in."
   },
   {
-    "close": "Knife smoothing the wide, empty sand",
-    "macro": "Sandcastle edges being cut in with the corner of the knife",
+    "close": "Knife heaping up the first tower of the sandcastle",
+    "macro": "Sandcastle edges being cut in with the tip of the knife",
     "person": "The child kneeling beside it",
     "them": "Coloured sand falling grain by grain, then one sweep of a brush",
     "me": "Things you've made: designs, builds, earlier art",
@@ -122,7 +122,7 @@ window.ART_SHOTS = [
   },
   {
     "close": "The first warm dot of fire on a dark board",
-    "macro": "Firelight edges going onto a shoulder, super close",
+    "macro": "The last yellow flick going into the flames, super close",
     "person": "The friends, one at a time",
     "them": "Two people with the same laugh, a handwritten recipe, a shared jumper",
     "me": "Family Christmases. The messier the photo, the better.",
@@ -161,8 +161,8 @@ window.ART_SHOTS = [
     "yt": "Who's someone you've never had to perform for?"
   },
   {
-    "close": "Knife scraping in the first piece of driftwood",
-    "macro": "Grass and sand being flicked around the shelter",
+    "close": "Knife pressing in the first piece of driftwood",
+    "macro": "White wave tops being dragged on with the edge of the knife",
     "person": "The group, each carrying something",
     "them": "Old planks, a name painted on a boat, a school photo next to you now",
     "me": "Photos of you at three or four different ages",
@@ -172,7 +172,7 @@ window.ART_SHOTS = [
   },
   {
     "close": "Knife pressing bark into the trunk",
-    "macro": "Leaves tapped in with an old scruffy brush",
+    "macro": "Leaves being pressed on one dab at a time, super close",
     "person": "The person on the swing, then the two ropes",
     "them": "A perfectly straight plank, then a wild old tree",
     "me": "The paintings so far, a pyramid, anything you love for no reason",
@@ -221,8 +221,8 @@ window.ART_SHOTS = [
     "yt": "Do something pointless on camera for thirty seconds. Don't explain it."
   },
   {
-    "close": "Knife cutting the first path through the green",
-    "macro": "Paths splitting, drawn with the tip of the knife",
+    "close": "Knife laying in the first big fold of the valley",
+    "macro": "Paths splitting, scraped out with the tip of the knife",
     "person": "The tiny walkers on one of the paths",
     "them": "Two doors, a coin in the air, train tracks splitting",
     "me": "Mountain biking in Canada: trails, bike, view",
@@ -272,7 +272,7 @@ window.ART_SHOTS = [
   },
   {
     "close": "Knife breaking the first rock along the ridge",
-    "macro": "Snow scraped thinly over dark rock",
+    "macro": "Pale grey catching on the raised ridges, super close",
     "person": "The climbers, one behind the last",
     "them": "Zoom slowly into the photo, one climber at a time",
     "me": "The drive, your friend, the ridge, your boots. Any others from that day.",
@@ -282,7 +282,7 @@ window.ART_SHOTS = [
     "open": "The Striding Edge photo, straight away, full width. Then cut to paint."
   },
   {
-    "close": "Black being brushed round the edge of the cave",
+    "close": "Dark rock going on round the edge of the cave",
     "macro": "The first slash of bright sea in the middle",
     "person": "The person standing in the opening",
     "them": "Hand shadows on a bedroom wall, then the hands making them",

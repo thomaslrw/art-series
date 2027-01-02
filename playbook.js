@@ -44,7 +44,7 @@ function viewPlaybook() {
   ]) + pbList([
     "<b>Your story earns the question.</b> Admit something first, then wonder about it out loud.",
     "<b>Swap \"I learned that\" for \"have you noticed\".</b> Same point, but now it's theirs.",
-    "<b>If the \"Me\" part runs past two or three sentences, cut it</b> and keep the rest for YouTube.",
+    "<b>If the \"Me\" part runs past two or three sentences, cut it</b> and save the rest for another day.",
     "<b>Your past is a mystery to explore, not a problem to confess.</b> \"Why did that stick with me?\" works. \"I've been struggling\" doesn't belong here.",
   ]))}
 
@@ -72,7 +72,7 @@ function viewPlaybook() {
     ["38 to 45s", "Pull back to the finished piece, then hang it on the wall", "<b>Last line</b>, then \"That's four. Twenty-six to go.\""],
   ]) + `<p class="small muted">Read straight through, each day's notes come to about 90 to 125 words, so they fit one reel. Say them your way rather than word for word.</p>`)}
 
-  ${sec("filming", "Filming: ten shots, every painting", playbookFilming())}
+  ${sec("filming", "Filming: the same shots, every painting", playbookFilming())}
 
   ${sec("hooks", "Hooks", `<p>Every strong hook opened a question in the viewer's head, whether or not it was phrased as one.</p>` + pbTable(["Type", "Seen in", "Your version"], [
     ["A question with a personal answer", "that1sarcasticgirl, 124x her usual views", "When did you last stare at nothing?"],
@@ -138,7 +138,7 @@ function viewPlaybook() {
     [pbLink("https://www.tiktok.com/@cw.tapes/video/7719229918646701342", "cw.tapes"), "1.4M", "1,709x", "Bob Ross on looking but never seeing. Your theme exactly."],
   ]) + `<p class="small muted">Views as of 1 January 2027. Other creators' retention graphs are private, so your own graphs should overrule anything here. The ${pbLink("https://claude.ai/artifact/8bnxWcw3xqwRNCDGAHyAQ8", "full research doc")} has every video and how they were scored.</p>`)}
 
-  ${sec("checks", "Checklists", `<p>The filming list is on each day's own page, under "Film this one".</p><div class="pb-checks">${Object.entries(PB_CHECKS).map(([name, list]) => `<div><h3>${name}</h3>${list.map((t) => `<label class="check"><input type="checkbox" data-tick="${esc(t)}" ${ticks[t] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`).join("")}</div><button class="btn ghost small-btn pad-top" id="pb-clear">Clear ticks for the next painting</button>`)}
+  ${sec("checks", "Checklists", `<p>The filming list is on each day's own page, under "Paint this one" and "Film this one".</p><div class="pb-checks">${Object.entries(PB_CHECKS).map(([name, list]) => `<div><h3>${name}</h3>${list.map((t) => `<label class="check"><input type="checkbox" data-tick="${esc(t)}" ${ticks[t] ? "checked" : ""}><span>${esc(t)}</span></label>`).join("")}</div>`).join("")}</div><button class="btn ghost small-btn pad-top" id="pb-clear">Clear ticks for the next painting</button>`)}
 
   ${sec("days", "All 30 opening and last lines", `<p>These come straight from your day pages, so edits there show up here.</p>` + pbTable(["Day", "Painting", "Open with", "Leave them with"], Array.from({ length: TOTAL }, (_, i) => getDay(i + 1)).map((d) => [`<a href="#/day/${d.n}">${pad(d.n)}</a>`, esc(d.place || d.title), `<b>${esc(d.hook)}</b>`, esc(d.ending)])))}`;
 }

@@ -71,6 +71,7 @@ window.ART_DEFAULTS = {
     "Gesso",
     "Water jar and paper towel",
     "Matte varnish",
+    "Ruler, pencil and cocktail sticks",
   ],
   frames: [
     "Pine stripwood 12 x 25mm, 2.4m (about 20)",
