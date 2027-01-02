@@ -14,260 +14,260 @@ window.ART_SHOTS = [
     "close": "A soft brush blending gold into the first strip of sky",
     "macro": "Mist being brushed over a hill until it nearly disappears",
     "person": "The small person on the nearest hilltop",
-    "them": "Christmas stockings, a packed school bag, an alarm clock still in the dark",
+    "them": "A wall calendar with the same day on every page, a coffee going round in a loop",
     "me": "You as a kid, and the rabbits if you have any",
-    "use": "Paint going onto an empty board, early light",
-    "big": "run out of rabbits",
-    "yt": "What's getting you out of bed for this series?"
+    "use": "The same morning window three times, the light a little different each time",
+    "big": "would you take again",
+    "yt": "Tell us about one ordinary day you'd live again."
   },
   {
     "close": "Knife pressing the first wet-looking rock into place",
     "macro": "Turquoise paint filling the pool, super close",
     "person": "The child crouched at the edge",
-    "them": "The word \"why\" in lots of handwriting, a crab, a salt shaker",
+    "them": "The same rock pool three ways: normal, blurred, black and white",
     "me": "You as a kid, or a Disney trip photo",
-    "use": "A crab with three silly hand-drawn theories round it",
-    "big": "the exciting bit",
-    "yt": "What's something you're curious about at the moment, and why that?"
+    "use": "Two people on one bench, looking in different directions",
+    "big": "no way of noticing",
+    "yt": "Spend five minutes looking at one small patch of ground outside, on camera."
   },
   {
     "close": "Knife dragging white down the first mountain ridge",
     "macro": "A wide brush sweeping sideways across the water once",
     "person": "The paddleboarder, then the board and paddle",
-    "them": "A calendar with last Tuesday circled, a plate with a question mark on it",
+    "them": "Hands shaping a clay pot, then looking straight down into it",
     "me": "Gambier Island: the cabin, the lake, your family, you paddleboarding",
-    "use": "A mug, a leaf, someone laughing, each held for a beat",
-    "big": "actually there",
+    "use": "An empty chair, an empty diary page, a phone face down",
+    "big": "Or was it the empty space?",
     "yt": "Talk through one of those four days from waking up to going to bed."
   },
   {
-    "close": "The first blades of grass being flicked up",
-    "macro": "One wildflower going in, super close",
-    "person": "The person sitting in the middle of the meadow",
-    "them": "A shower, a walking path, a pillow, each with a lightbulb doodle",
-    "me": "An old sketch, a photo of something you made, or your notebook",
-    "use": "An empty chair by a window, a phone face down, dust in the light",
-    "big": "too polite to shout",
-    "yt": "When did the idea for this series turn up? What were you doing?"
+    "close": "Deep blue being brushed across the whole board",
+    "macro": "One star going in, super close",
+    "person": "The two people sitting together",
+    "them": "A torch pointed at the sky, an old family photo, a star chart",
+    "me": "The best night sky or big view you've ever taken",
+    "use": "A photo of you as a kid, fading into stars",
+    "big": "which version of you can they see",
+    "yt": "Where's the smallest you've ever felt, in a good way?"
   },
   {
     "close": "Knife laying in the dark side of the storm",
     "macro": "Light breaking through the cloud on a soft brush",
     "person": "The two people leaning into the wind",
-    "them": "Rain on a windscreen, an upside-down map, a splash",
+    "them": "Waves hitting a sea wall, hoods up, people grinning into the wind",
     "me": "Portugal: the beach, your family, any windy or stormy ones",
-    "use": "A burnt barbecue, a muddy shoe, people laughing",
-    "big": "the bits we really felt",
+    "use": "An umbrella turning inside out, somebody laughing",
+    "big": "makes you feel so awake",
     "yt": "What's your favourite memory of that coast?"
   },
   {
     "close": "Knife tapping in the first orange leaves",
     "macro": "Trunk texture being scraped back, super close",
     "person": "The tiny person looking up at the branches",
-    "them": "A pine cone in your hand, a sunflower up close, frost on glass",
+    "them": "One leaf letting go, the last day of a holiday, a candle getting low",
     "me": "You out walking, or something you took apart or built",
-    "use": "One pine cone on your desk, turning slowly",
-    "big": "bigger or smaller",
-    "yt": "Pick up something from outside and just look at it on camera for a full minute. Say what you notice."
+    "use": "Leaves falling in slow motion, a hand catching one",
+    "big": "would you ever look up",
+    "yt": "What's something you loved more because you knew it was ending?"
   },
   {
     "close": "Knife pulling thick white down the slope",
     "macro": "Footprints going in one by one",
     "person": "The tiny person at the end of the trail",
-    "them": "A mountain seen from a car park, a footprint, then another",
-    "me": "Your code on screen, or a photo of you up a hill",
-    "use": "The first page of a book, a first footprint, a single block",
-    "big": "just put down a stone",
-    "yt": "What's the smallest first step you took to start these paintings?"
+    "them": "Fresh footprints in snow, a map being drawn from the wrong end",
+    "me": "Photos from the last year, laid out in order",
+    "use": "Old photos laid out in a line on the floor",
+    "big": "won't make sense for years",
+    "yt": "Trace it back: what are the steps that led you to this desk?"
   },
   {
     "close": "The first wave being brushed up the beach",
     "macro": "White foam dragged thin with a dry brush",
     "person": "The grown-up, then the small hand in theirs",
-    "them": "A wobbly bike, a scraped knee, a big grin",
+    "them": "A stack of books about the sea, a black and white photo, then one red thing",
     "me": "You at the piano, hands close up, or your language notes",
-    "use": "Your worst early painting or sketch",
-    "big": "You only get to be new at something once",
-    "yt": "Play the piano badly for ten seconds on camera. Leave the mistake in."
+    "use": "Bare feet and the first wave, very close",
+    "big": "never actually felt",
+    "yt": "Describe the first time you did something you'd only ever read about."
   },
   {
     "close": "Sky colour going onto the sand, mirrored",
     "macro": "The reflection being softened with a dry brush",
     "person": "The person walking across the sky",
-    "them": "An eye in black and white, a hole punched in a photo, a tiny paintbrush filling it in",
-    "me": "The book you're reading, held open, with your notes",
-    "use": "Something yellow, then lots of yellow things",
-    "big": "the same beach",
-    "yt": "Draw a dot on a piece of paper and go looking for your own blind spot on camera. React, don't explain."
+    "them": "A butterfly on a pillow, a reflection in wet sand, turned upside down",
+    "me": "Your bag on the bedroom floor, then the trip photos",
+    "use": "Feet on wet sand with the sky underneath them",
+    "big": "the one who woke up",
+    "yt": "Turn the painting upside down on camera. Which way up do you prefer?"
   },
   {
-    "close": "Deep blue being brushed across the whole board",
-    "macro": "One star going in, super close",
-    "person": "The two people sitting together",
-    "them": "Your own hand close up, then a hand skeleton drawing, then a question mark",
-    "me": "The best night sky or big view you've ever taken",
-    "use": "A night sky with more and more stars appearing",
-    "big": "who's looking at what",
-    "yt": "Where's the smallest you've ever felt, in a good way?"
+    "close": "The first blades of grass being flicked up",
+    "macro": "One wildflower going in, super close",
+    "person": "The person sitting in the middle of the meadow",
+    "them": "A cloud changing shape, a train window, a cat staring at a wall",
+    "me": "An old sketch, a photo of something you made, or your notebook",
+    "use": "Grass moving, and nothing else happening",
+    "big": "too polite to shout",
+    "yt": "Sit and stare at nothing for one full minute on camera. Leave it all in."
   },
   {
     "close": "Knife smoothing the wide, empty sand",
     "macro": "Sandcastle edges being cut in with the corner of the knife",
     "person": "The child kneeling beside it",
-    "them": "A clock spinning, a cold cup of tea, a window going from day to night",
+    "them": "Coloured sand falling grain by grain, then one sweep of a brush",
     "me": "Things you've made: designs, builds, earlier art",
-    "use": "A light on in a window late at night, hands still working",
-    "big": "stopped thinking about myself",
-    "yt": "Film the clock before and after today's session."
+    "use": "A wave reaching a sandcastle",
+    "big": "in the making of it",
+    "yt": "Paint something small on a scrap board, show it once, then paint over it."
   },
   {
     "close": "The first warm dot of fire on a dark board",
     "macro": "Firelight edges going onto a shoulder, super close",
     "person": "The friends, one at a time",
-    "them": "A blurry party photo, a pile of coats on a bed, a light on in a kitchen",
+    "them": "Two people with the same laugh, a handwritten recipe, a shared jumper",
     "me": "Family Christmases. The messier the photo, the better.",
-    "use": "A kettle, a match being struck, a hand setting the table",
-    "big": "while you were in it",
-    "yt": "Who taught you what a good night feels like?"
+    "use": "Faces lit by a fire, one after another",
+    "big": "whose laugh have you got",
+    "yt": "Name one thing you do that you got from somebody else."
   },
   {
     "close": "Knife laying in the golden hill",
     "macro": "Little flicks of people appearing along the ridge",
     "person": "The ones at the side with their arms up",
-    "them": "A huge crowd, a hand-made sign, clapping hands",
+    "them": "A crowd where one face at a time comes into focus",
     "me": "The Amsterdam marathon: crowds, runners, signs",
-    "use": "A held door, a \"nice coat\" note, a wave",
-    "big": "on each other's side",
-    "yt": "Tell the story of one moment from that marathon."
+    "use": "A framed holiday photo, slowly zooming in on a stranger at the back",
+    "big": "walked straight through the middle of",
+    "yt": "Tell the story of one stranger you've never forgotten."
   },
   {
     "close": "Thick white wave being built with the knife",
     "macro": "Spray flicked off the top edge of a wave with a brush",
     "person": "The line of friends holding hands",
-    "them": "A \"do not disturb\" sign, then people laughing until they cry",
+    "them": "A watch left on a pile of clothes, a clock with no hands",
     "me": "Amsterdam, a family Christmas, friends laughing",
-    "use": "People sprinting into cold water",
-    "big": "the good bit takes a minute",
-    "yt": "What's the silliest thing you've done with friends?"
+    "use": "People sprinting into cold water, shrieking",
+    "big": "how old would you be",
+    "yt": "Tell us about a moment you nearly said no to."
   },
   {
     "close": "Orange and peach being blended across the sky",
     "macro": "The dark hill being cut in against the glow",
     "person": "The dancer, arms everywhere",
-    "them": "Kitchen socks, a hairbrush microphone, a curtain being peeked round",
+    "them": "Somebody dancing in a kitchen, a door opening, a sudden stop",
     "me": "You mid-laugh, or doing something daft",
-    "use": "An empty chair at a table, a curtain being pulled back",
-    "big": "what they're missing",
-    "yt": "Who's someone you've never had to put a mask on around?"
+    "use": "An empty hilltop, music still playing",
+    "big": "where does that first version of you go",
+    "yt": "Who's someone you've never had to perform for?"
   },
   {
     "close": "Knife scraping in the first piece of driftwood",
     "macro": "Grass and sand being flicked around the shelter",
     "person": "The group, each carrying something",
-    "them": "Four blank polaroids on the sand, filling in one at a time",
-    "me": "Anyone you've made something with, or a place full of makers",
-    "use": "Two mugs on a workbench, two people laughing",
-    "big": "wanting to make something too",
-    "yt": "Who would your four be, and why?"
+    "them": "Old planks, a name painted on a boat, a school photo next to you now",
+    "me": "Photos of you at three or four different ages",
+    "use": "Driftwood being picked up and turned over in two hands",
+    "big": "never a plank",
+    "yt": "Hold up an old photo of yourself and say what's still the same."
   },
   {
     "close": "Knife pressing bark into the trunk",
     "macro": "Leaves tapped in with an old scruffy brush",
     "person": "The person on the swing, then the two ropes",
-    "them": "A plane window, a front door, a plane window, a front door",
-    "me": "Your family, then a favourite travel photo next to it",
-    "use": "A tree's roots, then its branches, then the whole tree",
-    "big": "if it wasn't tied to something",
-    "yt": "What do you miss first when you're away?"
+    "them": "A perfectly straight plank, then a wild old tree",
+    "me": "The paintings so far, a pyramid, anything you love for no reason",
+    "use": "A swing moving by itself, like somebody's just jumped off",
+    "big": "who decided what counts as useful",
+    "yt": "Show us something you love that has no use at all."
   },
   {
     "close": "Warm sunrise colour brushed along the horizon",
     "macro": "Palm leaves going in with the edge of the knife",
     "person": "The person sitting with the cup",
-    "them": "Hotel floor tiles, a slice of fruit, morning light on a wall, then your own floor",
+    "them": "Steam coming off a cup, two cups on a table, light moving across a wall",
     "me": "Da Nang: the coffee, the beach, the street",
-    "use": "Your own street, filmed like you're a tourist",
-    "big": "like I'd never see it again",
+    "use": "An empty cup and a pulled out chair",
+    "big": "in one of those right now",
     "yt": "Make the coffee on camera, slowly, and describe that morning."
   },
   {
     "close": "Bright green pulled down the hillside",
     "macro": "Two greens blending where the light hits",
     "person": "The runner, arms out",
-    "them": "A packed bag, a \"Monday\" list, a map with no marks on it",
+    "them": "A small boat, a stack of plans, the same small boat",
     "me": "Vietnam, Malaysia, Singapore, Canada, one after another",
-    "use": "Something ordinary at home, filmed like a travel video",
-    "big": "had I packed him",
-    "yt": "Which of those four places would you go back to tomorrow?"
+    "use": "A kid's shoes running through grass",
+    "big": "at the bottom of the hill",
+    "yt": "Which of those four places would you go back to tomorrow, and what for?"
   },
   {
     "close": "Pale grey being brushed on so soft you can hardly see it",
     "macro": "A hill disappearing under one sweep of a dry brush",
     "person": "The person, painted thinner than usual",
-    "them": "A departure board, a corridor, a house half built",
+    "them": "A departure board, an empty corridor, a door left half open",
     "me": "Singapore airport, or any photo from that trip",
     "use": "Car headlights in fog, a few metres of road at a time",
-    "big": "in a doorway",
+    "big": "What if it's the story?",
     "yt": "What were you thinking about in that airport?"
   },
   {
     "close": "Long gold grass flicked upwards",
     "macro": "Seed heads tapped in, super close",
     "person": "The head and the two arms in the air",
-    "them": "A loud shirt left on a hanger, a microphone nobody's holding, a half-typed message",
+    "them": "Somebody skipping, a paper boat, a cartwheel gone wrong",
     "me": "You as a kid doing something ridiculous",
-    "use": "Someone singing in a car, a hairbrush, an empty theatre",
-    "big": "are they even looking",
-    "yt": "What would eight-year-old you think of this series?"
+    "use": "Long grass closing behind somebody who's just run through it",
+    "big": "start needing a point",
+    "yt": "Do something pointless on camera for thirty seconds. Don't explain it."
   },
   {
     "close": "Knife cutting the first path through the green",
     "macro": "Paths splitting, drawn with the tip of the knife",
     "person": "The tiny walkers on one of the paths",
-    "them": "A pros and cons list, two doors, a coin in the air",
+    "them": "Two doors, a coin in the air, train tracks splitting",
     "me": "Mountain biking in Canada: trails, bike, view",
-    "use": "A map with every path rubbed out but one",
-    "big": "just the one I was on",
-    "yt": "Describe your favourite trail from top to bottom."
+    "use": "Two tiny figures walking away from each other",
+    "big": "wondering the same thing about you",
+    "yt": "Describe one decision that changed everything, and who you'd be if you'd gone the other way."
   },
   {
     "close": "Big cloud shapes pushed on with the brush",
     "macro": "The edge of a cloud being softened",
     "person": "The person leaning back, then the kite",
-    "them": "A kite climbing, then the wind arrows drawn in by hand",
+    "them": "A kite climbing, then the wind drawn on in pencil",
     "me": "Boats, sails, water. Nothing that shows a job or a client.",
     "use": "The string, close up, then the hands",
-    "big": "the thing holding you up",
-    "yt": "What's something you couldn't control that turned out well?"
+    "big": "if the hard bit went",
+    "yt": "What's something you couldn't control that you're glad about now?"
   },
   {
     "close": "Knife dragging wet black rock down the board",
     "macro": "White water pulled straight down in one stroke",
     "person": "The tiny person in the patch of light",
-    "them": "You ten years ago, you now, then a blank polaroid",
+    "them": "The same river at three times of day, old passport photos in a row",
     "me": "An early attempt at filming yourself, next to you now",
-    "use": "A blank polaroid with a question mark on it",
-    "big": "we're not finished",
-    "yt": "Watch one of your old videos on camera and react to it, kindly."
+    "use": "Water falling, very close, no two seconds the same",
+    "big": "who does your oldest friend think they're talking to",
+    "yt": "Watch one of your old videos on camera and say hello to him."
   },
   {
     "close": "Golden cliff edge cut in with the knife",
     "macro": "The sea going from light to dark, blended slowly",
     "person": "The two people, then their dangling legs",
-    "them": "Trains, lifts, escalators, all sped up",
+    "them": "A street from a plane window, tiny cars, then one lit window",
     "me": "A city you loved, then the cabin",
-    "use": "The same tree in four seasons",
-    "big": "falling behind",
+    "use": "Dangling boots, then the whole sea below them",
+    "big": "which bits of your life can you still see",
     "yt": "City or cabin? Argue both sides."
   },
   {
     "close": "Knife building the edge of the high rock",
     "macro": "Bright water being swirled in below",
     "person": "The person in mid-air. Hold your breath and film it in one go.",
-    "them": "A roller coaster, a first date, an interview chair, a heartbeat line",
+    "them": "A towel on a rock, wet footprints, friends cheering from the water",
     "me": "You before something big, or jumping into water",
-    "use": "Feet on the edge of a jetty, a hand on a door handle",
-    "big": "this one matters",
+    "use": "A big splash, then the surface going still",
+    "big": "the second after you went in",
     "yt": "What are you most excited about after day 30?"
   },
   {
@@ -276,8 +276,8 @@ window.ART_SHOTS = [
     "person": "The climbers, one behind the last",
     "them": "Zoom slowly into the photo, one climber at a time",
     "me": "The drive, your friend, the ridge, your boots. Any others from that day.",
-    "use": "A foot on a stair, a foot on a kerb, a foot on grass",
-    "big": "Where does all the noise go?",
+    "use": "One boot, one rock, then the whole ridge",
+    "big": "if we weren't there yet",
     "yt": "Tell the whole day: the drive, the ridge, and taking the photo.",
     "open": "The Striding Edge photo, straight away, full width. Then cut to paint."
   },
@@ -285,20 +285,20 @@ window.ART_SHOTS = [
     "close": "Black being brushed round the edge of the cave",
     "macro": "The first slash of bright sea in the middle",
     "person": "The person standing in the opening",
-    "them": "A keyhole, a tiny dot of light on black, a hand measuring it",
+    "them": "Hand shadows on a bedroom wall, then the hands making them",
     "me": "The biggest view from any of your trips",
-    "use": "A hand measuring the dot, then the dot filling the frame",
-    "big": "just far away",
-    "yt": "What would you do this year if you knew it would work out?"
+    "use": "Eyes adjusting, a blurry white that turns into a view",
+    "big": "still looking at the wall",
+    "yt": "What did you believe at ten that turned out to be tiny?"
   },
   {
     "close": "The first strip of sunrise over the clouds",
     "macro": "Cloud tops being lifted with a soft brush",
     "person": "Everyone, a few at a time. Film more of this than usual.",
-    "them": "Quick flashes of the paddleboarder, the kite, the swing, then a magnifying glass",
+    "them": "Water drops on a web, each with a tiny world in it",
     "me": "One photo from each memory: cabin, Portugal, Christmas, Canada, Da Nang",
-    "use": "A hand-written list of five, with the repeats circled",
-    "big": "thirty paintings to see it",
+    "use": "Magnifying glass over the crowd, one figure at a time",
+    "big": "who would they find",
     "yt": "Stand in front of all 30. What surprised you most?"
   }
 ];

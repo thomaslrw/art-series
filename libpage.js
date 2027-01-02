@@ -2,6 +2,8 @@
 const LIB_STAGES = ["Saved", "Researching", "Ready", "Made"];
 // saved as one record, in a kind the sign-in already syncs
 const getLibrary = () => ({ id: "art-library", kind: "art_ideas", stage: {}, notes: {}, day: {}, own: [], ...(items["art-library"] || {}) });
+// the day an idea is on: your own choice first, then the one its script is built on
+const libDay = (L, id) => L.day[id] || ((window.ART_NOTES?.days || []).findIndex((d) => d.concept?.id === id) + 1);
 const libCats = () => [...window.ART_LIBRARY.cats, ["own", "Added by me"]];
 const libAll = () => [...getLibrary().own.map((o) => ({ ...o, cat: "own" })), ...window.ART_LIBRARY.items];
 const libCatName = (id) => (libCats().find(([c]) => c === id) || [])[1] || "";
@@ -23,7 +25,7 @@ function libCards() {
     ${it.from ? `<span class="small muted">${esc(it.from)}</span>` : ""}
     <span class="lib-what">${esc(it.what)}</span>
     ${it.ask ? `<span class="lib-ask">${esc(it.ask)}</span>` : ""}
-    ${L.day[it.id] ? `<span class="small">On day ${pad(L.day[it.id])}</span>` : ""}
+    ${libDay(L, it.id) ? `<span class="small">On day ${pad(libDay(L, it.id))}</span>` : ""}
   </button>`).join("");
 }
 function viewLibrary() {
@@ -64,7 +66,7 @@ function openLibraryItem(id) {
     <p class="small muted lib-label">Where you're at</p>
     <div class="lib-chips">${LIB_STAGES.map((s) => `<button class="chip ${L.stage[id] === s ? "on" : ""}" data-set="${s}" aria-pressed="${L.stage[id] === s}">${s}</button>`).join("")}</div>
     <label class="lib-label small muted" for="lib-day">Use it on a day</label>
-    <select id="lib-day"><option value="">Not placed yet</option>${Array.from({ length: TOTAL }, (_, i) => getDay(i + 1)).map((d) => `<option value="${d.n}" ${L.day[id] === d.n ? "selected" : ""}>Day ${pad(d.n)} · ${esc(d.place || d.title)}</option>`).join("")}</select>
+    <select id="lib-day"><option value="">Not placed yet</option>${Array.from({ length: TOTAL }, (_, i) => getDay(i + 1)).map((d) => `<option value="${d.n}" ${libDay(L, id) === d.n ? "selected" : ""}>Day ${pad(d.n)} · ${esc(d.place || d.title)}</option>`).join("")}</select>
     <label class="lib-label small muted" for="lib-note">My research</label>
     <textarea id="lib-note" rows="6" placeholder="What you've found, what surprised you, what you still don't get…">${esc(L.notes[id] || "")}</textarea>
     ${it.cat === "own" ? `<button class="btn ghost small-btn" id="lib-remove">Remove this idea</button>` : ""}`;
@@ -101,6 +103,6 @@ function bindLibrary() {
 }
 // Ideas placed on a day, shown on that day's page
 function libraryForDay(n) {
-  const L = getLibrary(), list = libAll().filter((i) => L.day[i.id] === n);
+  const L = getLibrary(), list = libAll().filter((i) => libDay(L, i.id) === n && !(L.day[i.id] === undefined && !L.notes[i.id]));
   return list.length ? `<div class="from-lib"><span class="mono kicker">From the library</span>${list.map((i) => `<p class="small"><b>${esc(i.name)}.</b> ${esc(i.what)}${L.notes[i.id] ? `<br><span class="muted">${esc(L.notes[i.id])}</span>` : ""}</p>`).join("")}</div>` : "";
 }

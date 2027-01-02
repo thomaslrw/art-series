@@ -44,20 +44,7 @@ window.ART_DAY_IMAGES = [
    "credit": "https://commons.wikimedia.org/wiki/File:Cabin,_Gambier_Island_(3876703336).jpg"
   }
  ],
- [
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/500px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Whistler-Nocturne_in_black_and_gold.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg/500px-James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Whistler_James_Nocturne_Trafalgar_Square_Chelsea_Snow_1876.jpg/500px-Whistler_James_Nocturne_Trafalgar_Square_Chelsea_Snow_1876.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Whistler_James_Nocturne_Trafalgar_Square_Chelsea_Snow_1876.jpg"
-  }
- ],
+ [],
  [],
  [
   {
@@ -94,7 +81,20 @@ window.ART_DAY_IMAGES = [
    "credit": "https://commons.wikimedia.org/wiki/File:Kandinsky_-_Gelb-Rot-Blau,_1925.jpg"
   }
  ],
- [],
+ [
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/500px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Whistler-Nocturne_in_black_and_gold.jpg"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg/500px-James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:James_McNeill_Whistler_-_Nocturne_in_Blue_and_Silver_-_Google_Art_Project.jpg"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Whistler_James_Nocturne_Trafalgar_Square_Chelsea_Snow_1876.jpg/500px-Whistler_James_Nocturne_Trafalgar_Square_Chelsea_Snow_1876.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Whistler_James_Nocturne_Trafalgar_Square_Chelsea_Snow_1876.jpg"
+  }
+ ],
  [
   {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Great_Wave_off_Kanagawa2.jpg/960px-Great_Wave_off_Kanagawa2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

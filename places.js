@@ -67,16 +67,16 @@ window.ART_PLACES = {
       ]
     },
     {
-      "name": "Sitting in a wild meadow",
-      "scene": "A hillside of long grass and wildflowers under a big, pale sky. One person sitting in the middle of it, doing absolutely nothing.",
-      "question": "When were you last properly bored?",
-      "style": "Upward flicks",
-      "how": "Brush: a soft sky with big, loose clouds. Knife: the whole hillside. Flick upwards with the edge for the grass, dark first and then lighter, small at the back and longer at the front. Dot the flowers on last with the very tip.",
-      "colours": "Hooker's green, yellow, white, small dabs of red",
-      "src": "img/days/05.jpg",
+      "name": "Two people under the stars",
+      "scene": "An enormous night sky full of stars, taking up most of the board. Two people sitting close together on a dark hilltop, looking up.",
+      "question": "How big are your worries from up there?",
+      "style": "Sweeping curves",
+      "how": "Brush: the sky, in long slanted strokes of deep blue, with the milky way brushed in pale and then broken up with a little dark. Knife: the hill, and the stars once the sky is dry, touched on with the corner. Uneven is better.",
+      "colours": "Primary blue, black, Hooker's green, white",
+      "src": "img/days/11.jpg",
       "was": {
-        "style": "Upward flicks",
-        "how": "Use the edge of a small knife and flick upwards from the bottom for grass, layering dark to light. Dot the flowers on last with the very tip."
+        "style": "Sweeping curves",
+        "how": "Cover the sky in broad, curved sweeps of deep blue and let the ridges catch the light. Once it's dry, touch the stars on with the corner of the knife. Uneven is better."
       }
     },
     {
@@ -145,16 +145,16 @@ window.ART_PLACES = {
       }
     },
     {
-      "name": "Two people under the stars",
-      "scene": "An enormous night sky full of stars, taking up most of the board. Two people sitting close together on a dark hilltop, looking up.",
-      "question": "How big are your worries from up there?",
-      "style": "Sweeping curves",
-      "how": "Brush: the sky, in long slanted strokes of deep blue, with the milky way brushed in pale and then broken up with a little dark. Knife: the hill, and the stars once the sky is dry, touched on with the corner. Uneven is better.",
-      "colours": "Primary blue, black, Hooker's green, white",
-      "src": "img/days/11.jpg",
+      "name": "Sitting in a wild meadow",
+      "scene": "A hillside of long grass and wildflowers under a big, pale sky. One person sitting in the middle of it, doing absolutely nothing.",
+      "question": "When were you last properly bored?",
+      "style": "Upward flicks",
+      "how": "Brush: a soft sky with big, loose clouds. Knife: the whole hillside. Flick upwards with the edge for the grass, dark first and then lighter, small at the back and longer at the front. Dot the flowers on last with the very tip.",
+      "colours": "Hooker's green, yellow, white, small dabs of red",
+      "src": "img/days/05.jpg",
       "was": {
-        "style": "Sweeping curves",
-        "how": "Cover the sky in broad, curved sweeps of deep blue and let the ridges catch the light. Once it's dry, touch the stars on with the corner of the knife. Uneven is better."
+        "style": "Upward flicks",
+        "how": "Use the edge of a small knife and flick upwards from the bottom for grass, layering dark to light. Dot the flowers on last with the very tip."
       }
     },
     {

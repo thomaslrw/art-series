@@ -320,3 +320,4 @@ details.card summary { cursor: pointer; }
 .dig summary { cursor: pointer; }
 .dig dl { margin: 10px 0 12px; } .dig dt { font-weight: 600; font-size: 14px; margin-top: 10px; } .dig dd { margin: 2px 0 0; font-size: 14px; line-height: 1.5; }
 .dig .pb-list { margin: 10px 0 4px; } .dig[open] summary { margin-bottom: 8px; }
+.concept { margin: 4px 0 14px; color: var(--ink-2); }

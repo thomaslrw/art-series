@@ -18,22 +18,23 @@ const chapterOf = (n) => D.chapters.find((c) => n >= c.from && n <= c.to)?.name 
 const STORE_KEY = "art-series-v1";
 const sync = { sb: null, user: null };
 let items = load();
-// Days 1 and 4 traded places on 2 Jan 2027. Anything saved before that moves with its painting, once.
-// Records saved since carry order: 2, so they're never moved again.
-const ORDER = 2, TRADED = { 1: 4, 4: 1 };
+// Days that have traded places (2 Jan 2027): first 1 and 4, then 5 and 11. Anything saved before a trade moves with its painting, once.
+// Records carry order, the number of the last trade they've been through, so they're never moved twice.
+const TRADES = [{ 1: 4, 4: 1 }, { 5: 11, 11: 5 }], ORDER = TRADES.length + 1;
+const nowOn = (n, order) => TRADES.slice((order || 1) - 1).reduce((at, t) => t[at] || at, n);
 function reorder(map) {
   const out = { ...map }, moved = [];
   const old = (it) => it && (it.order || 1) < ORDER;
-  const days = [1, 4].map((n) => map[dayId(n)]).filter(old);
-  for (const it of days) if (out[it.id] === it) delete out[it.id];
+  const days = [1, 4, 5, 11].map((n) => map[dayId(n)]).filter((it) => old(it) && nowOn(+it.id.slice(-2), it.order) !== +it.id.slice(-2));
+  for (const it of days) delete out[it.id];
   for (const it of days) {
-    const n = TRADED[+it.id.slice(-2)], id = dayId(n), there = out[id];
+    const n = nowOn(+it.id.slice(-2), it.order), id = dayId(n), there = out[id];
     if (there && (there.updated || "") >= (it.updated || "")) continue;
     out[id] = { ...it, id, n, order: ORDER }; moved.push(id);
   }
   const ideas = map["art-ideas"], lib = map["art-library"];
-  if (old(ideas)) { out["art-ideas"] = { ...ideas, order: ORDER, list: (ideas.list || []).map((i) => ({ ...i, day: TRADED[i.day] || i.day })) }; moved.push("art-ideas"); }
-  if (old(lib)) { out["art-library"] = { ...lib, order: ORDER, day: Object.fromEntries(Object.entries(lib.day || {}).map(([k, v]) => [k, TRADED[v] || v])) }; moved.push("art-library"); }
+  if (old(ideas)) { out["art-ideas"] = { ...ideas, order: ORDER, list: (ideas.list || []).map((i) => ({ ...i, day: nowOn(i.day, ideas.order) })) }; moved.push("art-ideas"); }
+  if (old(lib)) { out["art-library"] = { ...lib, order: ORDER, day: Object.fromEntries(Object.entries(lib.day || {}).map(([k, v]) => [k, nowOn(v, lib.order)])) }; moved.push("art-library"); }
   return { map: out, moved };
 }
 { const r = reorder(items); if (r.moved.length) { items = r.map; saveLocal(); } }
@@ -113,6 +114,7 @@ function getDay(n) {
     const was = saved.notesRev ? { hook: saved.hook || "", thought: saved.thought || "", ending: saved.ending || "" } : note.parked;
     d.notesBefore = [...(d.notesBefore || []), was];
     for (const k of ["hook", "thought", "ending", "takeaway"]) d[k] = note[k];
+    Object.assign(d, note.set);
     d.notesRev = rev;
   } else if (note && saved.notesRev && saved.notesRev < rev) {
     // reworded since: swap it only if the words are still the ones handed out, so your own edits stay put
@@ -275,7 +277,7 @@ function viewHome() {
   <header class="hero">
     <p class="mono kicker">Planning · 30 days, 30 paintings, 30 thoughts</p>
     <h1>Getting my <em>spark</em> back.</h1>
-    <p class="lede">One painting a day. Each one carries a deeper thought about life, sparked by a feeling or a time I was truly present, painted as tiny people in big places.</p>
+    <p class="lede">One painting a day. Each one starts with an idea worth wondering about, from philosophy, science and cultures all over the world, painted as tiny people in big places.</p>
     <div class="stats">
       ${stat(days.filter((d) => d.scene.trim()).length, "Paintings planned")}
       ${stat(days.filter((d) => (d.question || "").trim()).length, "Questions asked")}
@@ -295,7 +297,7 @@ const inWords = (n) => n < 20 ? WORDS[n] : (n === 30 ? "Thirty" : "Twenty" + (n 
 const signOff = (n) => n === TOTAL ? "That's thirty." : `That's ${inWords(n).toLowerCase()}. ${inWords(TOTAL - n)} to go.`;
 function viewDay(n) {
   const d = getDay(n);
-  const { fact, dig } = window.ART_NOTES?.days[n - 1] || {};
+  const { fact, dig, concept } = window.ART_NOTES?.days[n - 1] || {};
   const prev = n > 1 ? `<a class="btn ghost" href="#/day/${n - 1}">← Day ${pad(n - 1)}</a>` : `<span></span>`;
   const next = n < TOTAL ? `<a class="btn ghost" href="#/day/${n + 1}">Day ${pad(n + 1)} →</a>` : `<span></span>`;
   return `
@@ -303,6 +305,7 @@ function viewDay(n) {
   <header class="hero day-hero">
     <p class="mono kicker">Day ${pad(n)} of ${TOTAL} · ${esc(chapterOf(n))}</p>
     <textarea class="title-input" data-key="title" rows="1" placeholder="Name the topic" aria-label="Topic">${esc(d.title)}</textarea>
+    ${concept ? `<p class="concept">${concept.name.toLowerCase() === d.title.trim().toLowerCase() ? "" : `<b>${esc(concept.name)}</b> · `}${esc(concept.from)}</p>` : ""}
     <div class="status-row">${STATUSES.map((s) => `<button class="chip ${s === d.status ? "on" : ""}" data-status="${esc(s)}">${esc(s)}</button>`).join("")}<a class="btn film-btn" href="#/shoot/${n}">Film this one →</a></div>
   </header>
   <div class="cols">
@@ -319,7 +322,7 @@ function viewDay(n) {
         <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
         ${libraryForDay(n)}
         <div class="hook-field">${field("hook", "Opening line", d.hook, "The first thing they hear. It should make sense to a stranger.", 1)}</div>
-        ${field("thought", "Talking points", d.thought, "Them, me, the question, and what you're still wondering. Ask it, never answer it.", 8)}
+        ${field("thought", "Talking points", d.thought, "The idea in a line or two, then you, then the question. Ask it, never answer it.", 8)}
         ${fact ? `<p class="fact small"><b>If you say this bit:</b> ${esc(fact.text)} <a href="${esc(fact.url)}" target="_blank" rel="noopener">Source</a></p>` : ""}
         ${dig ? `<details class="dig"><summary class="mono kicker">${esc(dig.title)}</summary><p class="small">${esc(dig.note)}</p><ul class="pb-list">${dig.ask.map((q) => `<li>${esc(q)}</li>`).join("")}</ul><dl>${dig.points.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl><p class="small">${dig.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p></details>` : ""}
         ${field("ending", "Last line", d.ending, "Leave the thought a little open. Don't ask for a comment.", 1)}

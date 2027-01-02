@@ -19,10 +19,10 @@ const SHOT_YT = [
 ];
 const LAYOUTS = { full: "Full screen", split: "Split screen" };
 function scriptParts(d) {
-  const parts = { Them: "", Me: "", "The turn": "", "Still wondering": "" };
-  let key = "Them";
+  const parts = { "The idea": "", Them: "", Me: "", "The turn": "", "Still wondering": "" };
+  let key = /^\s*The idea\s*:/im.test(d.thought || "") ? "The idea" : "Them";
   for (const line of String(d.thought || "").split("\n")) {
-    const m = line.match(/^\s*(Them|Me|The turn|Still wondering|Something to use)\s*:\s*(.*)$/i);
+    const m = line.match(/^\s*(The idea|Them|Me|The turn|Still wondering|Something to use)\s*:\s*(.*)$/i);
     if (m) { if (/^something to use$/i.test(m[1])) m[1] = "Still wondering"; key = Object.keys(parts).find((k) => k.toLowerCase() === m[1].toLowerCase()); parts[key] += (parts[key] ? " " : "") + m[2].trim(); }
     else if (line.trim()) parts[key] += (parts[key] ? " " : "") + line.trim();
   }
@@ -32,7 +32,7 @@ function buildScript(n) {
   const d = getDay(n), s = (window.ART_SHOTS || [])[n - 1] || {}, p = scriptParts(d);
   const rows = [
     { part: "Opening line", line: d.hook, how: "Voiceover", layout: "full", shot: "Opening close-up", cap: "The whole line, big, in the middle", over: s.open || "Nothing. Let the paint and the line do it." },
-    { part: "Them", line: p.Them, how: "Voiceover", layout: "full", shot: "You at the desk, then hands and paint", cap: "Small captions, one or two words at a time", over: s.them },
+    { part: p["The idea"] ? "The idea" : "Them", line: [p["The idea"], p.Them].filter(Boolean).join(" "), how: "Voiceover", layout: "full", shot: "You at the desk, then hands and paint", cap: "Small captions, one or two words at a time", over: s.them },
     { part: "Me", line: p.Me, how: "To camera", layout: "split", shot: "You talking on top, the painting growing underneath", cap: "Small captions along the join", over: s.me, mine: true },
     { part: "The turn", line: p["The turn"], how: "Voiceover", layout: "full", shot: "The satisfying one, held long", cap: `Big phrase: "${s.big || ""}"`, over: "Nothing. This is the breather." },
     { part: "Still wondering", line: p["Still wondering"], how: "Voiceover", layout: "full", shot: "The tiny person goes in", cap: "Small captions, kept off the person", over: s.use },
@@ -117,7 +117,7 @@ function playbookFilming() {
     "<b>24fps, 4K and matching white balance</b> on both.",
   ]) + `<h3>Shot sizes</h3>` + pbList([
     "<b>Alternate close and far.</b> Super close, pulled out, medium, super close. Two the same in a row feels slow.",
-    "<b>Change something every 2 to 3 seconds</b> during \"Them\" and \"Me\": a cut, a photo or a caption.",
+    "<b>Change something every 2 to 3 seconds</b> during \"The idea\" and \"Me\": a cut, a photo or a caption.",
     "<b>Hold \"The turn\" on one shot.</b> Leave a beat of silence after the question, so they have time to think about their own answer.",
   ]) + `<h3>Captions and photos</h3><p>The idea comes from ${pbLink("https://www.instagram.com/reel/Dg-TPySOb_e/", "@isabelrdfrd")}: layered like a scrapbook, always moving. Make the fonts, colours and textures your own.</p>` + pbList([
     "<b>Two caption styles.</b> Small, clean and white for what you're saying. Big and full of character for one key phrase.",

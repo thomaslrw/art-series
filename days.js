@@ -14,7 +14,7 @@ window.ART_DAYS = [
     takeaway: "What would hold me if I stopped holding on?",
   },
   {
-    title: "Up with the rabbits",
+    title: "Eternal Return",
     story: "As a kid I was up bright and early to see the rabbits before school. Now I struggle to get out of bed.",
     feeling: "Fresh, excited for the day",
     themes: ["Play", "Simplicity"],
@@ -23,7 +23,7 @@ window.ART_DAYS = [
     takeaway: "Give your morning a reason and it'll get you out of bed.",
   },
   {
-    title: "Why?",
+    title: "Umwelt",
     story: "Children ask 'why' about everything, constantly. I used to be like that, and trips like Disney felt like pure wonder.",
     feeling: "Wide-eyed wonder",
     themes: ["Curiosity", "Wonder"],
@@ -33,7 +33,7 @@ window.ART_DAYS = [
   },
   {
     rev: 2,
-    title: "Four days with no Wi-Fi",
+    title: "The Empty Space",
     story: "Gambier Island, Canada. Four days in a secluded log cabin with no Wi-Fi and nothing to do but take it slow: long, real conversations with my family and paddleboarding out on the water. I was completely present. I haven't felt that since, and it's the feeling I'm trying to get back.",
     feeling: "Slow, connected, completely here",
     themes: ["Presence", "Connection", "Simplicity"],
@@ -42,16 +42,16 @@ window.ART_DAYS = [
     takeaway: "You can't remember a moment you were never really in.",
   },
   {
-    title: "Sitting with my thoughts",
-    story: "I need to sit with my thoughts more and let my imagination run free instead of filling every gap with a screen.",
-    feeling: "Still, a bit uncomfortable at first, then clear",
-    themes: ["Presence", "Curiosity"],
-    scene: "A lone bench by a perfectly still lake at dusk, the sky mirrored in the water.",
-    thought: "• We never let ourselves be bored any more\n• Boredom is where imagination starts\n• Every good idea I've had came when I wasn't trying\n• Creativity needs empty space to flow into",
-    takeaway: "Boredom isn't wasted time. It's where ideas come from.",
+    title: "Looking Back in Time",
+    story: "The insane complexity of the universe and the earth: when I really think about it, my problems shrink.",
+    feeling: "Tiny, in a good way",
+    themes: ["Wonder", "Gratitude"],
+    scene: "Deep space: a nebula or the Milky Way, layers of colour and stars with real depth.",
+    thought: "• We're on a rock spinning through space and we worry about emails\n• Awe is one of the few things that quiets a racing mind\n• Looking up puts everything back in proportion\n• When did I last feel awe? I want more of it",
+    takeaway: "Look up more often.",
   },
   {
-    title: "Feel all of it",
+    title: "The Sublime",
     story: "To experience life to the fullest you have to embrace every emotion, negative and positive. Growing up going to Portugal, I remember the coast in every kind of weather.",
     feeling: "Alive, open",
     themes: ["Courage", "Presence"],
@@ -62,7 +62,7 @@ window.ART_DAYS = [
 
   // ---------- Curiosity ----------
   {
-    title: "The maths behind nature",
+    title: "Mono no Aware",
     story: "I've always wanted to understand everything, from the maths behind nature to how things work. But I ask myself: is it a waste of time if it amounts to nothing?",
     feeling: "Fascinated",
     themes: ["Curiosity", "Wonder"],
@@ -71,7 +71,7 @@ window.ART_DAYS = [
     takeaway: "Learning doesn't need a payoff to be worth it.",
   },
   {
-    title: "One block at a time",
+    title: "Life, Backwards",
     story: "I'm fascinated by how the pyramids were built, and I'm learning to code from scratch. Both feel impossible from the start.",
     feeling: "Determined, in awe",
     themes: ["Courage", "Curiosity"],
@@ -80,7 +80,7 @@ window.ART_DAYS = [
     takeaway: "Nothing great was built in one go.",
   },
   {
-    title: "Falling in love with being a beginner",
+    title: "Mary's Room",
     story: "I love the slow process of learning the piano or another language: the tiny progress you only notice weeks later.",
     feeling: "Patient, warm",
     themes: ["Curiosity", "Presence"],
@@ -89,7 +89,7 @@ window.ART_DAYS = [
     takeaway: "Enjoy being bad at something. It doesn't last.",
   },
   {
-    title: "Our brains paint the world",
+    title: "The Butterfly Dream",
     story: "Our brains build the whole world around us from sound, light and the nervous system. It's something I keep coming back to while reading Reality Transurfing.",
     feeling: "Mind blown",
     themes: ["Wonder", "Curiosity"],
@@ -98,16 +98,16 @@ window.ART_DAYS = [
     takeaway: "Change the lens and you change the world you live in.",
   },
   {
-    title: "Awe",
-    story: "The insane complexity of the universe and the earth: when I really think about it, my problems shrink.",
-    feeling: "Tiny, in a good way",
-    themes: ["Wonder", "Gratitude"],
-    scene: "Deep space: a nebula or the Milky Way, layers of colour and stars with real depth.",
-    thought: "• We're on a rock spinning through space and we worry about emails\n• Awe is one of the few things that quiets a racing mind\n• Looking up puts everything back in proportion\n• When did I last feel awe? I want more of it",
-    takeaway: "Look up more often.",
+    title: "Boketto",
+    story: "I need to sit with my thoughts more and let my imagination run free instead of filling every gap with a screen.",
+    feeling: "Still, a bit uncomfortable at first, then clear",
+    themes: ["Presence", "Curiosity"],
+    scene: "A lone bench by a perfectly still lake at dusk, the sky mirrored in the water.",
+    thought: "• We never let ourselves be bored any more\n• Boredom is where imagination starts\n• Every good idea I've had came when I wasn't trying\n• Creativity needs empty space to flow into",
+    takeaway: "Boredom isn't wasted time. It's where ideas come from.",
   },
   {
-    title: "Flow",
+    title: "Sand Mandalas",
     story: "Entering a flow state with something I'm passionate about: the times I lost track of hours because I was building or making something.",
     feeling: "Effortless, absorbed",
     themes: ["Presence", "Play"],
@@ -118,7 +118,7 @@ window.ART_DAYS = [
 
   // ---------- Connection ----------
   {
-    title: "Warmth",
+    title: "Ubuntu",
     story: "Amazing family Christmases growing up. The magic was never the presents, it was everyone together in one room.",
     feeling: "Safe, cosy, held",
     themes: ["Connection", "Belonging"],
@@ -127,7 +127,7 @@ window.ART_DAYS = [
     takeaway: "Home is a feeling you can build anywhere.",
   },
   {
-    title: "Strangers cheering strangers",
+    title: "Sonder",
     story: "The Amsterdam marathon: I loved the connection between people and how everyone came together.",
     feeling: "Lifted, part of something",
     themes: ["Connection", "Belonging"],
@@ -136,7 +136,7 @@ window.ART_DAYS = [
     takeaway: "We're wired to belong, so go and find your people.",
   },
   {
-    title: "I actually love people",
+    title: "Kairos",
     story: "I sometimes say 'I don't like people', but really I love people. I just haven't liked who I've become lately, and I want more meaningful relationships.",
     feeling: "Honest, open",
     themes: ["Connection", "Courage"],
@@ -145,7 +145,7 @@ window.ART_DAYS = [
     takeaway: "Be kinder to yourself and you'll have more to give everyone else.",
   },
   {
-    title: "The mask",
+    title: "The Gaze",
     story: "I used to be incredibly outgoing and social. I still can be, but it feels like a mask now.",
     feeling: "Peeling back layers",
     themes: ["Courage", "Connection"],
@@ -154,7 +154,7 @@ window.ART_DAYS = [
     takeaway: "The real you is more likeable than the version you perform.",
   },
   {
-    title: "Makers in one room",
+    title: "The Ship of Theseus",
     story: "The incredible things that happen when passionate makers come together.",
     feeling: "Energised, inspired",
     themes: ["Connection", "Curiosity"],
@@ -163,7 +163,7 @@ window.ART_DAYS = [
     takeaway: "Surround yourself with people who build.",
   },
   {
-    title: "Roots and wings",
+    title: "The Useless Tree",
     story: "I want to see the world, but I'd miss my family tremendously if I were away for too long.",
     feeling: "Pulled two ways, grateful for both",
     themes: ["Belonging", "Freedom"],
@@ -174,7 +174,7 @@ window.ART_DAYS = [
 
   // ---------- Letting go ----------
   {
-    title: "Coffee in Da Nang",
+    title: "Ichi-go Ichi-e",
     story: "Vietnam: sitting with a Vietnamese coffee in Da Nang. How I felt out there compared to normal life opened my eyes to wanting to fall in love with life again.",
     feeling: "Slow, alive, everything new",
     themes: ["Presence", "Gratitude"],
@@ -183,7 +183,7 @@ window.ART_DAYS = [
     takeaway: "You don't need a plane ticket to see life with fresh eyes.",
   },
   {
-    title: "Running away or running towards",
+    title: "The Fisherman",
     story: "Booking solo trips last minute to Vietnam, Malaysia, Singapore and Canada, then realising later that all I was doing was escaping reality.",
     feeling: "Restless, then honest",
     themes: ["Freedom", "Courage"],
@@ -192,7 +192,7 @@ window.ART_DAYS = [
     takeaway: "Travel towards something, not away from something.",
   },
   {
-    title: "The in-between",
+    title: "Liminal",
     story: "A strange feeling of loss in Singapore airport: between places, between versions of myself.",
     feeling: "Suspended, curious",
     themes: ["Presence", "Courage"],
@@ -201,7 +201,7 @@ window.ART_DAYS = [
     takeaway: "Being between chapters is part of the story.",
   },
   {
-    title: "What will people think?",
+    title: "Lila",
     story: "When I was younger I didn't care, I'd do anything anywhere. Now I'd be terrified of public speaking and I worry about what others think.",
     feeling: "Brave, a bit exposed",
     themes: ["Courage", "Freedom"],
@@ -210,7 +210,7 @@ window.ART_DAYS = [
     takeaway: "Most people are too busy worrying about themselves to judge you.",
   },
   {
-    title: "Choosing my own line",
+    title: "The Other Path",
     story: "Mountain biking in Canada, one of the freest times of my life. Now I don't know which career to follow, and I keep changing my mind and not following through.",
     feeling: "Free, committed",
     themes: ["Freedom", "Courage"],
@@ -219,7 +219,7 @@ window.ART_DAYS = [
     takeaway: "Pick a line and commit. You can always choose a new one.",
   },
   {
-    title: "Adjusting the sails",
+    title: "Amor Fati",
     story: "When things feel out of my control, like losing a job, am I actually still in control and my mind just isn't seeing it yet? Working on boats taught me a bit about wind.",
     feeling: "Steady in rough water",
     themes: ["Courage", "Presence"],
@@ -230,7 +230,7 @@ window.ART_DAYS = [
 
   // ---------- Becoming ----------
   {
-    title: "Seeing my own value",
+    title: "Panta Rhei",
     story: "I got anxious to the point of nausea before a job interview. I didn't get it. They didn't see the value in me, but do I even see the value in me?",
     feeling: "Hidden, then revealed",
     themes: ["Courage", "Gratitude"],
@@ -239,7 +239,7 @@ window.ART_DAYS = [
     takeaway: "Your value isn't someone else's verdict.",
   },
   {
-    title: "Machine or slow",
+    title: "The View from Above",
     story: "I want a fast-paced city life and a slow, secluded one at the same time. Part of me wants to work like a machine, part of me wants to slow right down.",
     feeling: "Balanced",
     themes: ["Simplicity", "Freedom"],
@@ -248,7 +248,7 @@ window.ART_DAYS = [
     takeaway: "Life has seasons. You're allowed to sprint and to rest.",
   },
   {
-    title: "Worried and excited",
+    title: "The Leap",
     story: "I'm worried and excited at the same time, but I know it'll be okay.",
     feeling: "Butterflies",
     themes: ["Courage", "Freedom"],
@@ -258,7 +258,7 @@ window.ART_DAYS = [
   },
   {
     rev: 3,
-    title: "One step at a time",
+    title: "The Journey Is Home",
     story: "Striding Edge on Helvellyn, in the Lake District. During a work project up north, a friend and colleague and I used a day off to drive over from Middlesbrough and climb it. My favourite photo I've ever taken is from that day: a line of climbers picking their way along the ridge in the snow. Up there you can't think about the summit, only the next handhold.",
     feeling: "Calm, focused, quietly proud",
     themes: ["Presence", "Courage", "Connection"],
@@ -267,7 +267,7 @@ window.ART_DAYS = [
     takeaway: "Just the next step. Then the next one.",
   },
   {
-    title: "The world has everything to offer",
+    title: "Plato's Cave",
     story: "Should I worry about the future and save money, or be optimistic and charge at the world as if it has everything to offer? It does, I just struggle to see it.",
     feeling: "Hopeful, rising",
     themes: ["Freedom", "Gratitude"],
@@ -276,7 +276,7 @@ window.ART_DAYS = [
     takeaway: "The world is offering more than you can see right now.",
   },
   {
-    title: "Falling in love with life again",
+    title: "Indra's Net",
     story: "When I look at the times I remember fondly, what do they have in common? Community, connection, exploration, learning, making, health, peace. Day 30, looking back on the series.",
     feeling: "Spark back",
     themes: ["Gratitude", "Connection"],
@@ -323,13 +323,14 @@ window.ART_DAY_STYLES = [
     ]
   },
   {
-    "style": "Colour field glazing",
-    "how": "Wide soft bands of colour built from many thin, see-through glazes, each dry before the next, so the colour glows. Minimal detail: just the tiny bench silhouette.",
+    "style": "Hand-painted space",
+    "how": "Soft blended nebula clouds built up in layers on a dark ground, then stars added by hand: dry-brushed haze, tiny dots with the tip of a liner brush, a few bigger glowing stars with a soft halo.",
     "materials": [
-      "Gel medium (thinned for glazing)",
-      "Large flat brush"
+      "Soft blending brush",
+      "Liner brush",
+      "Old stiff brush (for dry brush)"
     ],
-    "rev": 3
+    "rev": 2
   },
   {
     "style": "Romantic dramatic sky",
@@ -379,14 +380,13 @@ window.ART_DAY_STYLES = [
     ]
   },
   {
-    "style": "Hand-painted space",
-    "how": "Soft blended nebula clouds built up in layers on a dark ground, then stars added by hand: dry-brushed haze, tiny dots with the tip of a liner brush, a few bigger glowing stars with a soft halo.",
+    "style": "Colour field glazing",
+    "how": "Wide soft bands of colour built from many thin, see-through glazes, each dry before the next, so the colour glows. Minimal detail: just the tiny bench silhouette.",
     "materials": [
-      "Soft blending brush",
-      "Liner brush",
-      "Old stiff brush (for dry brush)"
+      "Gel medium (thinned for glazing)",
+      "Large flat brush"
     ],
-    "rev": 2
+    "rev": 3
   },
   {
     "style": "Japanese woodblock style",
