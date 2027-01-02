@@ -1,14 +1,14 @@
 // What to film and overlay for each of the 30 days. The words themselves come from the day page, so edits there show up in the script.
 window.ART_SHOTS = [
   {
-    "close": "Knife dragging white down the first mountain ridge",
-    "macro": "A wide brush sweeping sideways across the water once",
-    "person": "The paddleboarder, then the board and paddle",
-    "them": "A calendar with last Tuesday circled, a plate with a question mark on it",
-    "me": "Gambier Island: the cabin, the lake, your family, you paddleboarding",
-    "use": "A mug, a leaf, someone laughing, each held for a beat",
-    "big": "finally in the room",
-    "yt": "Talk through one of those four days from waking up to going to bed."
+    "close": "The knife pressing the first thick slab of rock onto the board",
+    "macro": "A loaded knife dragging white foam along the edge of the rocks",
+    "person": "The floating person, arms out, then their shadow on the sea floor",
+    "them": "Someone splashing about, then the same person lying back, completely still",
+    "me": "The Alan Watts book in your hands, then thirty blank boards in a stack",
+    "use": "A hand closing around water, then opening",
+    "big": "The gripping is the sinking",
+    "yt": "Read the first couple of pages of the book on camera and say what you make of it."
   },
   {
     "close": "A soft brush blending gold into the first strip of sky",
@@ -31,14 +31,14 @@ window.ART_SHOTS = [
     "yt": "What's something you're curious about at the moment, and why that?"
   },
   {
-    "close": "Pale turquoise being brushed out thin and smooth",
-    "macro": "Two blues meeting and blending on the board",
-    "person": "The floating person, arms out",
-    "them": "A huge roast dinner, then one perfect little dish next to it",
-    "me": "The cabin, then the coffee in Da Nang",
-    "use": "A kettle boiling, an empty pavement",
-    "big": "There was room",
-    "yt": "What does a day with less in it look like for you?"
+    "close": "Knife dragging white down the first mountain ridge",
+    "macro": "A wide brush sweeping sideways across the water once",
+    "person": "The paddleboarder, then the board and paddle",
+    "them": "A calendar with last Tuesday circled, a plate with a question mark on it",
+    "me": "Gambier Island: the cabin, the lake, your family, you paddleboarding",
+    "use": "A mug, a leaf, someone laughing, each held for a beat",
+    "big": "finally in the room",
+    "yt": "Talk through one of those four days from waking up to going to bed."
   },
   {
     "close": "The first blades of grass being flicked up",

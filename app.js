@@ -18,6 +18,25 @@ const chapterOf = (n) => D.chapters.find((c) => n >= c.from && n <= c.to)?.name 
 const STORE_KEY = "art-series-v1";
 const sync = { sb: null, user: null };
 let items = load();
+// Days 1 and 4 traded places on 2 Jan 2027. Anything saved before that moves with its painting, once.
+// Records saved since carry order: 2, so they're never moved again.
+const ORDER = 2, TRADED = { 1: 4, 4: 1 };
+function reorder(map) {
+  const out = { ...map }, moved = [];
+  const old = (it) => it && (it.order || 1) < ORDER;
+  const days = [1, 4].map((n) => map[dayId(n)]).filter(old);
+  for (const it of days) if (out[it.id] === it) delete out[it.id];
+  for (const it of days) {
+    const n = TRADED[+it.id.slice(-2)], id = dayId(n), there = out[id];
+    if (there && (there.updated || "") >= (it.updated || "")) continue;
+    out[id] = { ...it, id, n, order: ORDER }; moved.push(id);
+  }
+  const ideas = map["art-ideas"], lib = map["art-library"];
+  if (old(ideas)) { out["art-ideas"] = { ...ideas, order: ORDER, list: (ideas.list || []).map((i) => ({ ...i, day: TRADED[i.day] || i.day })) }; moved.push("art-ideas"); }
+  if (old(lib)) { out["art-library"] = { ...lib, order: ORDER, day: Object.fromEntries(Object.entries(lib.day || {}).map(([k, v]) => [k, TRADED[v] || v])) }; moved.push("art-library"); }
+  return { map: out, moved };
+}
+{ const r = reorder(items); if (r.moved.length) { items = r.map; saveLocal(); } }
 function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch { return {}; } }
 function saveLocal() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(items)); return true; }
@@ -69,26 +88,33 @@ function getDay(n) {
   const P = window.ART_PLACES, place = P?.days[n - 1];
   const PEOPLE = "\n\nThe people: once it's dry, paint them small and dark with your finest brush or a fine paint pen.";
   const people = PEOPLE + " Keep the outline crisp: hair, hands, the fold of a jacket.";
-  if (place && saved.placeRev === 1 && P.rev > 1) {
+  const placeRev = place?.rev || P?.rev;
+  if (place && !place.rev && saved.placeRev === 1 && P.rev > 1) {
     // same painting, new look: only wording you haven't changed yourself is updated
     const was = place.was || place;
     if (d.style === was.style) d.style = place.style;
     if (d.how === was.how + PEOPLE) d.how = place.how + people;
     if (JSON.stringify(d.materials) === JSON.stringify(P.prevMaterials)) d.materials = [...P.materials, ...(place.extra || [])];
     d.placeRev = P.rev;
-  } else if (place && (saved.placeRev || 0) < P.rev) {
+  } else if (place && (saved.placeRev || 0) < placeRev) {
     if (!d.placeRev && d.scene) d.before = { scene: d.scene, style: d.style, how: d.how, materials: d.materials, images: d.images.filter((im) => String(im.id).startsWith("ex")) };
     d.place = place.name; d.scene = place.scene; d.question = place.question;
     d.style = place.style; d.how = place.how + people;
     d.colours = place.colours; d.materials = [...P.materials, ...(place.extra || [])];
     d.images = [{ id: "place" + n, src: place.src }, ...d.images.filter((im) => !/^(ex|place)/.test(String(im.id)))];
     if (n === 28) d.images.push({ id: "place28b", src: "img/day28-striding-edge.jpg" });
-    d.placeRev = P.rev;
+    d.placeRev = placeRev;
   }
   // voiceover notes written to the Playbook: handed out once per rev, and whatever was there before is kept on the page
   const N = window.ART_NOTES, note = N?.days[n - 1];
   const rev = note?.rev || N?.rev;
-  if (note && saved.notesRev && saved.notesRev < rev) {
+  if (note?.replace && (saved.notesRev || 0) < rev) {
+    // a whole new topic for this day: the script that was here moves to "Your earlier notes"
+    const was = saved.notesRev ? { hook: saved.hook || "", thought: saved.thought || "", ending: saved.ending || "" } : note.parked;
+    d.notesBefore = [...(d.notesBefore || []), was];
+    for (const k of ["hook", "thought", "ending", "takeaway"]) d[k] = note[k];
+    d.notesRev = rev;
+  } else if (note && saved.notesRev && saved.notesRev < rev) {
     // reworded since: swap it only if the words are still the ones handed out, so your own edits stay put
     for (const k of ["hook", "thought", "ending"]) if ((note.was || []).some((w) => w[k] === d[k])) d[k] = note[k];
     d.notesRev = rev;
@@ -109,6 +135,7 @@ const getSeries = () => ({ id: "art-series", kind: "art_series", concept: "", ar
 const pending = {};
 function put(it, now = false) {
   it.updated = new Date().toISOString();
+  it.order = ORDER;
   items[it.id] = it;
   const okLocal = saveLocal();
   setSync("Saving", false);
@@ -128,7 +155,11 @@ async function loadCloud() {
   if (error) { setSync("Sync failed, saved here", false); return; }
   const cloud = {};
   for (const r of rows) cloud[r.id] = r.data;
+  const re = reorder(cloud);
+  for (const k of Object.keys(cloud)) delete cloud[k];
+  Object.assign(cloud, re.map);
   const up = Object.values(items).filter((it) => KINDS.includes(it.kind) && (!cloud[it.id] || (it.updated || "") > (cloud[it.id].updated || "")));
+  for (const id of re.moved) if (!up.some((it) => it.id === id)) up.push(cloud[id]);
   // a copy whose photos were trimmed for space keeps its newer text but takes the photos from the cloud
   const safe = up.map((it) => (it.images || []).some((im) => im.cloudOnly)
     ? { ...it, images: cloud[it.id]?.images || it.images.filter((im) => !im.cloudOnly) }
@@ -264,7 +295,7 @@ const inWords = (n) => n < 20 ? WORDS[n] : (n === 30 ? "Thirty" : "Twenty" + (n 
 const signOff = (n) => n === TOTAL ? "That's thirty." : `That's ${inWords(n).toLowerCase()}. ${inWords(TOTAL - n)} to go.`;
 function viewDay(n) {
   const d = getDay(n);
-  const fact = (window.ART_NOTES?.days[n - 1] || {}).fact;
+  const { fact, dig } = window.ART_NOTES?.days[n - 1] || {};
   const prev = n > 1 ? `<a class="btn ghost" href="#/day/${n - 1}">← Day ${pad(n - 1)}</a>` : `<span></span>`;
   const next = n < TOTAL ? `<a class="btn ghost" href="#/day/${n + 1}">Day ${pad(n + 1)} →</a>` : `<span></span>`;
   return `
@@ -290,6 +321,7 @@ function viewDay(n) {
         <div class="hook-field">${field("hook", "Opening line", d.hook, "The first thing they hear. It should make sense to a stranger.", 1)}</div>
         ${field("thought", "Talking points", d.thought, "Them, me, the turn, and what you're still wondering. Curious, never advice.", 8)}
         ${fact ? `<p class="fact small"><b>If you say this bit:</b> ${esc(fact.text)} <a href="${esc(fact.url)}" target="_blank" rel="noopener">Source</a></p>` : ""}
+        ${dig ? `<details class="dig" open><summary class="mono kicker">${esc(dig.title)}</summary><dl>${dig.points.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl><p class="small">${dig.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p></details>` : ""}
         ${field("ending", "Last line", d.ending, "Leave the thought a little open. Don't ask for a comment.", 1)}
         <p class="signoff small muted">Then sign off: "${signOff(n)}"</p>
         ${field("takeaway", "The question underneath", d.takeaway, "What you're really curious about here. Keep it in mind while you talk.", 1)}

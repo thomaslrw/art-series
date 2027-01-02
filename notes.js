@@ -6,30 +6,80 @@ window.ART_NOTES = {
   "rev": 4,
   "days": [
     {
-      "rev": 4,
-      "hook": "You can't remember most of your life. I think I know why.",
-      "thought": "Them: What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nStill wondering: I read that our minds wander for nearly half the time we're awake. So now I keep wondering how much of today I'll actually get to keep.",
-      "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it.",
+      "rev": 5,
+      "replace": true,
+      "hook": "The harder you fight to stay afloat, the faster you sink. So what happens if you try to sink?",
+      "thought": "Them: You kick, you tense up, you go under. Then you give up, lie back, and the water just holds you. Same water. Same you. So what changed?\n\nMe: I found this in an Alan Watts book. He calls it the backwards law. I've spent so long trying to work everything out before I start. And here I am, on painting one of thirty, no idea how it ends.\n\nThe turn: He says feeling safe works the same way. The more you chase it, the less you feel it. The gripping is the sinking.\n\nStill wondering: So now I keep wondering what else I'm gripping that would hold me up if I let it.",
+      "ending": "Maybe the water was never the problem.",
+      "takeaway": "What would hold me if I stopped holding on?",
       "fact": {
-        "text": "People spend about 47% of their waking hours thinking about something other than what they're doing (Killingsworth and Gilbert, Harvard, 2010).",
-        "url": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/"
+        "text": "Alan Watts opens The Wisdom of Insecurity (1951) with this. His names for it are \"the law of reversed effort\" and \"the backwards law\".",
+        "url": "https://www.goodreads.com/work/quotes/538761"
       },
-      "takeaway": "How much of my life am I actually there for?",
-      "takeawayWas": [
-        "You can't remember a moment you were never really in."
-      ],
-      "was": [
-        {
-          "hook": "When did you last hear absolutely nothing?",
-          "thought": "Them: No phone, no music, nobody needing anything from you. For most of us it's been a while.\n\nMe: For me it was four days in a log cabin in Canada, with my family and no Wi-Fi. The first day I kept reaching for my phone. By day three I'd forgotten it existed.\n\nThe turn: I can still remember all of it. The water, the conversations. But ask me what I did last Tuesday and I've got nothing.\n\nSomething to use: Our minds are somewhere else for nearly half the time we're awake. That's a lot of life to not be in the room for.",
-          "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it."
-        },
-        {
-          "hook": "You can't remember most of your life. I think I know why.",
-          "thought": "Them: Try it. What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nSomething to use: Our minds wander for nearly half the time we're awake. So pick one small thing today and really be there for it. See if it sticks.",
-          "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it."
-        }
-      ]
+      "dig": {
+        "title": "From the book: the law of reversed effort",
+        "points": [
+          [
+            "Where it is",
+            "Right at the start, in the introduction. Easy to find if you want to film the page."
+          ],
+          [
+            "Floating",
+            "Work at staying on the surface and you go down. Aim for the bottom and the water pushes you back up."
+          ],
+          [
+            "Breath",
+            "His second example. Cling to a breath and you end up losing it. It's only yours if you keep giving it back."
+          ],
+          [
+            "Security",
+            "This is where he takes it: \"insecurity is the result of trying to be secure\". Wanting to feel safe and feeling unsafe turn out to be one feeling, not two."
+          ],
+          [
+            "The bigger version",
+            "He pictures a whole society built on chasing security as a contest to see who can hold their breath longest."
+          ],
+          [
+            "The bucket",
+            "You can't take a river home in a bucket. Once it's in there it has stopped running, so it isn't a river any more. He sees life the same way."
+          ],
+          [
+            "Why chasing it can't work",
+            "Everything is always moving. To be fully protected from change, you'd have to be separate from life itself."
+          ],
+          [
+            "Belief and faith",
+            "For him, belief is holding on to how you want things to be. Faith is letting go and finding out. Floating is the second one."
+          ],
+          [
+            "Where he got it",
+            "He credits Lao-tzu and Taoism. Aldous Huxley wrote about a law of reversed effort too: the harder we consciously try, the worse it often goes."
+          ],
+          [
+            "Goes well with",
+            "Wu wei, in your Library, and the idea of excess importance in Reality Transurfing."
+          ]
+        ],
+        "links": [
+          [
+            "Passages from the book",
+            "https://www.goodreads.com/work/quotes/538761"
+          ],
+          [
+            "The Marginalian on the book",
+            "https://www.themarginalian.org/2014/01/06/alan-watts-wisdom-of-insecurity-1/"
+          ],
+          [
+            "Watts and Huxley compared",
+            "https://www.sloww.co/backwards-law-reversed-effort/"
+          ]
+        ]
+      },
+      "parked": {
+        "hook": "What if nothing's missing? What if you're just full?",
+        "thought": "Them: Think of the best meal you've ever had. Now imagine eating it straight after a massive lunch. Same food. You'd barely taste it.\n\nMe: The moments that landed deepest for me were tiny. Four days in a cabin. One coffee by the sea in Vietnam. So what did they have in common?\n\nThe turn: Nothing else was going on. There was room.\n\nStill wondering: It makes me wonder about all the little gaps. The kettle boiling, the walk to the shop. What would turn up in there if I left them alone?",
+        "ending": "I've got a feeling it wouldn't stay empty for long."
+      }
     },
     {
       "rev": 4,
@@ -87,28 +137,27 @@ window.ART_NOTES = {
     },
     {
       "rev": 4,
-      "hook": "What if nothing's missing? What if you're just full?",
-      "thought": "Them: Think of the best meal you've ever had. Now imagine eating it straight after a massive lunch. Same food. You'd barely taste it.\n\nMe: The moments that landed deepest for me were tiny. Four days in a cabin. One coffee by the sea in Vietnam. So what did they have in common?\n\nThe turn: Nothing else was going on. There was room.\n\nStill wondering: It makes me wonder about all the little gaps. The kettle boiling, the walk to the shop. What would turn up in there if I left them alone?",
-      "ending": "I've got a feeling it wouldn't stay empty for long.",
-      "takeaway": "What turns up when nothing else is going on?",
+      "hook": "You can't remember most of your life. I think I know why.",
+      "thought": "Them: What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nStill wondering: I read that our minds wander for nearly half the time we're awake. So now I keep wondering how much of today I'll actually get to keep.",
+      "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it.",
+      "fact": {
+        "text": "People spend about 47% of their waking hours thinking about something other than what they're doing (Killingsworth and Gilbert, Harvard, 2010).",
+        "url": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/"
+      },
+      "takeaway": "How much of my life am I actually there for?",
       "takeawayWas": [
-        "To feel more, take in less."
+        "You can't remember a moment you were never really in."
       ],
       "was": [
         {
-          "hook": "Maybe nothing's wrong with you. Maybe you're just full.",
-          "thought": "Them: You finish a film, a meal, a whole weekend, and it barely touches the sides. You wonder if you've gone a bit numb.\n\nMe: I've had that. Too much screen, too much coming in, and nothing landing as deep as it used to.\n\nThe turn: You can't taste anything when your mouth's already full.\n\nSomething to use: Pick one gap today, like the kettle boiling or the walk to the shop, and put nothing in it.",
-          "ending": "I don't think we need more. I think we need a bit less."
+          "hook": "When did you last hear absolutely nothing?",
+          "thought": "Them: No phone, no music, nobody needing anything from you. For most of us it's been a while.\n\nMe: For me it was four days in a log cabin in Canada, with my family and no Wi-Fi. The first day I kept reaching for my phone. By day three I'd forgotten it existed.\n\nThe turn: I can still remember all of it. The water, the conversations. But ask me what I did last Tuesday and I've got nothing.\n\nSomething to use: Our minds are somewhere else for nearly half the time we're awake. That's a lot of life to not be in the room for.",
+          "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it."
         },
         {
-          "hook": "Maybe nothing's wrong with you. Maybe you're just full.",
-          "thought": "Them: You finish a film, a meal, a whole weekend, and it barely touches the sides. You wonder if you've gone a bit numb.\n\nMe: The times that have landed deepest for me were really simple. Four days in a cabin. A coffee by the sea in Vietnam. Just doing the one thing.\n\nThe turn: You can't taste anything when your mouth's already full.\n\nSomething to use: Pick one gap today, like the kettle boiling or the walk to the shop, and put nothing in it.",
-          "ending": "I don't think we need more. I think we need a bit less."
-        },
-        {
-          "hook": "What if nothing's missing? What if you're just full?",
-          "thought": "Them: Think of the best meal you've ever had. Now imagine eating it straight after a massive lunch. Same food. You'd barely taste it.\n\nMe: The moments that landed deepest for me were tiny. Four days in a cabin. One coffee by the sea in Vietnam. So what did they have in common?\n\nThe turn: Nothing else was going on. There was room.\n\nSomething to use: So pick one gap today. The kettle boiling, the walk to the shop. Leave it empty and see what turns up in it.",
-          "ending": "I've got a feeling it won't stay empty for long."
+          "hook": "You can't remember most of your life. I think I know why.",
+          "thought": "Them: Try it. What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nSomething to use: Our minds wander for nearly half the time we're awake. So pick one small thing today and really be there for it. See if it sticks.",
+          "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it."
         }
       ]
     },

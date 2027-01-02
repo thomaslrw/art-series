@@ -1,24 +1,7 @@
 // Example images for each day's mood board: freely licensed or public domain works from Wikimedia Commons.
 // Click one on the site to see it large, with a link to its source and licence. Remove any you don't want.
 window.ART_DAY_IMAGES = [
- [
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/GambierIslandSilhouette.jpg/500px-GambierIslandSilhouette.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:GambierIslandSilhouette.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Looking_to_Gambier_%284220219491%29.jpg/500px-Looking_to_Gambier_%284220219491%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Looking_to_Gambier_(4220219491).jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Howe_Sound_from_Horseshoe_Bay.jpg/500px-Howe_Sound_from_Horseshoe_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Howe_Sound_from_Horseshoe_Bay.jpg"
-  },
-  {
-   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cabin%2C_Gambier_Island_%283876703336%29.jpg/500px-Cabin%2C_Gambier_Island_%283876703336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-   "credit": "https://commons.wikimedia.org/wiki/File:Cabin,_Gambier_Island_(3876703336).jpg"
-  }
- ],
+ [],
  [
   {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Claude_Monet_-_Jardin_%C3%A0_Sainte-Adresse.jpg/500px-Claude_Monet_-_Jardin_%C3%A0_Sainte-Adresse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -43,7 +26,24 @@ window.ART_DAY_IMAGES = [
    "credit": "https://commons.wikimedia.org/wiki/File:Starry_Night_Over_the_Rhone.jpg"
   }
  ],
- [],
+ [
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/GambierIslandSilhouette.jpg/500px-GambierIslandSilhouette.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:GambierIslandSilhouette.jpg"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Looking_to_Gambier_%284220219491%29.jpg/500px-Looking_to_Gambier_%284220219491%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Looking_to_Gambier_(4220219491).jpg"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Howe_Sound_from_Horseshoe_Bay.jpg/500px-Howe_Sound_from_Horseshoe_Bay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Howe_Sound_from_Horseshoe_Bay.jpg"
+  },
+  {
+   "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Cabin%2C_Gambier_Island_%283876703336%29.jpg/500px-Cabin%2C_Gambier_Island_%283876703336%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+   "credit": "https://commons.wikimedia.org/wiki/File:Cabin,_Gambier_Island_(3876703336).jpg"
+  }
+ ],
  [
   {
    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Whistler-Nocturne_in_black_and_gold.jpg/500px-Whistler-Nocturne_in_black_and_gold.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

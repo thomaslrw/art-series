@@ -4,14 +4,14 @@
 window.ART_DAYS = [
   // ---------- Waking up ----------
   {
-    rev: 2,
-    title: "Four days with no Wi-Fi",
-    story: "Gambier Island, Canada. Four days in a secluded log cabin with no Wi-Fi and nothing to do but take it slow: long, real conversations with my family and paddleboarding out on the water. I was completely present. I haven't felt that since, and it's the feeling I'm trying to get back.",
-    feeling: "Slow, connected, completely here",
-    themes: ["Presence", "Connection", "Simplicity"],
-    scene: "A huge, still lake with mountains rising behind it, layer after layer fading into the haze. A small log cabin tucked into the trees on the shore, and one tiny paddleboarder out on the water: the small detail you only find when you slow down and look.",
-    thought: "• Open with the honest bit: I've lost my spark, and this series is me trying to get it back\n• Four days on Gambier Island with no signal. The first day I kept reaching for my phone. By day three I'd forgotten it existed\n• What filled the space: proper conversations with my family, slow mornings, paddling out on glassy water\n• That's the last time I remember being fully present, and it's no coincidence it's one of my best memories\n• Now my mind is always somewhere else, mostly worrying about the future\n• The question for this whole series: can I find that feeling again without flying to the other side of the world?",
-    takeaway: "You can't remember a moment you were never really in.",
+    rev: 3,
+    title: "The backwards law",
+    story: "I'm reading The Wisdom of Insecurity by Alan Watts, and one idea won't leave me alone: the harder you fight to stay afloat, the more you sink, and the moment you stop fighting, the water holds you. I've spent a lot of time trying to work everything out before I start. This is me starting, without knowing how the 30 days turn out.",
+    feeling: "Light, held, at ease",
+    themes: ["Presence", "Courage", "Curiosity"],
+    scene: "Seen from above: a rocky shore down one side, and one person floating in the open water, in no hurry to get back to it.",
+    thought: "",
+    takeaway: "What would hold me if I stopped holding on?",
   },
   {
     title: "Up with the rabbits",
@@ -32,13 +32,14 @@ window.ART_DAYS = [
     takeaway: "Curiosity isn't something you grow out of. It's something you stop practising.",
   },
   {
-    title: "Too much noise",
-    story: "Too much screen time, constant input, and things never feel as deep as they used to. I can't feel things the way I did.",
-    feeling: "Overloaded, then relief",
-    themes: ["Presence", "Simplicity"],
-    scene: "A busy, noisy pattern of signs, screens and clutter that fades into one calm, empty space in the middle of the board.",
-    thought: "• We take in more in a day than people used to in a month\n• When everything is stimulating, nothing feels special\n• Why things don't hit as deeply as they used to\n• Less input, more feeling: what I'm cutting back on",
-    takeaway: "To feel more, take in less.",
+    rev: 2,
+    title: "Four days with no Wi-Fi",
+    story: "Gambier Island, Canada. Four days in a secluded log cabin with no Wi-Fi and nothing to do but take it slow: long, real conversations with my family and paddleboarding out on the water. I was completely present. I haven't felt that since, and it's the feeling I'm trying to get back.",
+    feeling: "Slow, connected, completely here",
+    themes: ["Presence", "Connection", "Simplicity"],
+    scene: "A huge, still lake with mountains rising behind it, layer after layer fading into the haze. A small log cabin tucked into the trees on the shore, and one tiny paddleboarder out on the water: the small detail you only find when you slow down and look.",
+    thought: "• Open with the honest bit: I've lost my spark, and this series is me trying to get it back\n• Four days on Gambier Island with no signal. The first day I kept reaching for my phone. By day three I'd forgotten it existed\n• What filled the space: proper conversations with my family, slow mornings, paddling out on glassy water\n• That's the last time I remember being fully present, and it's no coincidence it's one of my best memories\n• Now my mind is always somewhere else, mostly worrying about the future\n• The question for this whole series: can I find that feeling again without flying to the other side of the world?",
+    takeaway: "You can't remember a moment you were never really in.",
   },
   {
     title: "Sitting with my thoughts",
@@ -289,13 +290,12 @@ window.ART_DAYS = [
 // Each entry fills that day's Style, "How it's done" and materials until you edit them.
 window.ART_DAY_STYLES = [
   {
-    "style": "Atmospheric landscape",
-    "how": "Soft blended gradients and aerial perspective: everything fades paler and bluer into the distance, so the one sharp tiny detail jumps out. Blend wet, work fast, add the detail last with a fine brush.",
+    "style": "Fauvism",
+    "how": "Wild, unnatural colour straight from the tube: pinks, greens and oranges where you wouldn't expect them, laid in bold confident strokes. Let the loud colour on one side fade into soft calm neutrals on the other.",
     "materials": [
-      "Soft blending brush",
-      "Slow-drying medium",
-      "Fine detail brush"
-    ]
+      "Flat brushes"
+    ],
+    "rev": 2
   },
   {
     "style": "Impressionism",
@@ -314,12 +314,13 @@ window.ART_DAY_STYLES = [
     "rev": 3
   },
   {
-    "style": "Fauvism",
-    "how": "Wild, unnatural colour straight from the tube: pinks, greens and oranges where you wouldn't expect them, laid in bold confident strokes. Let the loud colour on one side fade into soft calm neutrals on the other.",
+    "style": "Atmospheric landscape",
+    "how": "Soft blended gradients and aerial perspective: everything fades paler and bluer into the distance, so the one sharp tiny detail jumps out. Blend wet, work fast, add the detail last with a fine brush.",
     "materials": [
-      "Flat brushes"
-    ],
-    "rev": 2
+      "Soft blending brush",
+      "Slow-drying medium",
+      "Fine detail brush"
+    ]
   },
   {
     "style": "Colour field glazing",

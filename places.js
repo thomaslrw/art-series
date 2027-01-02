@@ -15,20 +15,14 @@ window.ART_PLACES = {
   ],
   "days": [
     {
-      "name": "Paddleboarder on a still lake",
-      "scene": "A huge, still lake at first light, with layers of mountains behind it and their reflection underneath. One tiny person standing on a paddleboard, alone in the middle of all that water.",
-      "question": "When did you last hear nothing?",
-      "style": "Knife peaks, brushed water",
-      "how": "Knife: the mountains, in short broken ridges with the dark side of each one left showing. Brush: a soft criss-cross sky, then turn the mountains upside down in the water, pull the paint down and sweep a wide brush sideways across it once. Tap the pines in with a fan brush or an old scruffy one.",
-      "colours": "Primary blue, burnt umber, Hooker's green, white",
-      "src": "img/days/01.jpg",
-      "was": {
-        "style": "Long, flat pulls",
-        "how": "Build the mountains first in short, broken ridges, darkest at the back. Then load the knife with thinned blue-grey and pull it straight across the board for the water, one long stroke at a time. Leave the gaps. They read as light on the surface."
-      },
-      "extra": [
-        "Fan brush, or an old scruffy one, for the pines"
-      ]
+      "rev": 3,
+      "name": "Floating off a rocky shore",
+      "scene": "Seen from above: a chunky, rocky shore down the left side with white foam breaking along it, then clear turquoise water going from pale to deep. Out in the open water, one person floating on their back with their arms out. Solid ground is right there, and they've let go of it.",
+      "question": "What would happen if you stopped trying to stay afloat?",
+      "style": "Thick rock, soft sea",
+      "how": "Brush first: lay pale aqua near the shore and deep teal in the far corner while they're both wet, and cross them with light, curved sweeps. Smudge in a few darker patches for the rocks under the water and let it dry. Knife: build the shore in thick, stubby slabs of grey, brown and cream, lifting off sharply so it leaves peaks, and put two or three loose rocks just offshore. Then load the edge of the knife with white and drag a broken line of foam where the water meets the rock. Thin a little white and trail it outwards like lace. Leave the water around the person empty.",
+      "colours": "Primary blue, yellow, white, burnt umber, black",
+      "src": "img/days/floating-shore.jpg"
     },
     {
       "name": "Watching the sun come up",
@@ -57,17 +51,20 @@ window.ART_PLACES = {
       }
     },
     {
-      "name": "Floating in turquoise",
-      "scene": "Seen from above: nothing but clear turquoise sea, fading from pale to deep. One person floating on their back with their arms out.",
-      "question": "When did you last let go?",
-      "style": "Soft, crossing sweeps",
-      "how": "Nearly all brush. Lay two or three blues side by side while they're wet and cross them with light, curved sweeps, deep at the top and pale at the bottom. Knife: just a few thin white ripples. Stop early, because the emptiness is the point.",
-      "colours": "Primary blue, yellow, white",
-      "src": "img/days/04.jpg",
+      "name": "Paddleboarder on a still lake",
+      "scene": "A huge, still lake at first light, with layers of mountains behind it and their reflection underneath. One tiny person standing on a paddleboard, alone in the middle of all that water.",
+      "question": "When did you last hear nothing?",
+      "style": "Knife peaks, brushed water",
+      "how": "Knife: the mountains, in short broken ridges with the dark side of each one left showing. Brush: a soft criss-cross sky, then turn the mountains upside down in the water, pull the paint down and sweep a wide brush sideways across it once. Tap the pines in with a fan brush or an old scruffy one.",
+      "colours": "Primary blue, burnt umber, Hooker's green, white",
+      "src": "img/days/01.jpg",
       "was": {
-        "style": "Soft, crossing sweeps",
-        "how": "Lay two or three blues side by side while they're wet and cross them with light, curved sweeps. Add thin white ridges for ripples. Stop early, because the emptiness is the point."
-      }
+        "style": "Long, flat pulls",
+        "how": "Build the mountains first in short, broken ridges, darkest at the back. Then load the knife with thinned blue-grey and pull it straight across the board for the water, one long stroke at a time. Leave the gaps. They read as light on the surface."
+      },
+      "extra": [
+        "Fan brush, or an old scruffy one, for the pines"
+      ]
     },
     {
       "name": "Sitting in a wild meadow",
