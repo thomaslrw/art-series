@@ -90,13 +90,13 @@ function getDay(n) {
   const PEOPLE = "\n\nThe people: once it's dry, paint them small and dark with your finest brush or a fine paint pen.";
   const people = PEOPLE + " Keep the outline crisp: hair, hands, the fold of a jacket.";
   const placeRev = place?.rev || P?.rev;
-  if (place && !place.rev && saved.placeRev === 1 && P.rev > 1) {
+  if (place && (!place.rev || place.prev) && saved.placeRev === 1 && P.rev > 1) {
     // same painting, new look: only wording you haven't changed yourself is updated
     const was = place.was || place;
     if (d.style === was.style) d.style = place.style;
     if (d.how === was.how + PEOPLE) d.how = place.how + people;
     if (JSON.stringify(d.materials) === JSON.stringify(P.prevMaterials)) d.materials = [...P.materials, ...(place.extra || [])];
-    d.placeRev = P.rev;
+    d.placeRev = placeRev;
   } else if (place?.prev && saved.placeRev && saved.placeRev < placeRev) {
     // same idea, reworked picture: the picture always changes, the wording only where you haven't edited it
     const old = place.prev, hows = [old.how + people, old.how + PEOPLE, (place.was?.how || "") + PEOPLE];
