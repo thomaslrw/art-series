@@ -108,7 +108,7 @@ function getDay(n) {
   // voiceover notes written to the Playbook: handed out once per rev, and whatever was there before is kept on the page
   const N = window.ART_NOTES, note = N?.days[n - 1];
   const rev = note?.rev || N?.rev;
-  if (note?.replace && (saved.notesRev || 0) < rev) {
+  if (note?.replace && (saved.notesRev || 0) < note.replace) {
     // a whole new topic for this day: the script that was here moves to "Your earlier notes"
     const was = saved.notesRev ? { hook: saved.hook || "", thought: saved.thought || "", ending: saved.ending || "" } : note.parked;
     d.notesBefore = [...(d.notesBefore || []), was];
@@ -319,9 +319,9 @@ function viewDay(n) {
         <div class="themes">${D.themes.map((t) => `<button class="chip ${d.themes.includes(t) ? "on" : ""}" data-theme="${esc(t)}">${esc(t)}</button>`).join("")}</div>
         ${libraryForDay(n)}
         <div class="hook-field">${field("hook", "Opening line", d.hook, "The first thing they hear. It should make sense to a stranger.", 1)}</div>
-        ${field("thought", "Talking points", d.thought, "Them, me, the turn, and what you're still wondering. Curious, never advice.", 8)}
+        ${field("thought", "Talking points", d.thought, "Them, me, the question, and what you're still wondering. Ask it, never answer it.", 8)}
         ${fact ? `<p class="fact small"><b>If you say this bit:</b> ${esc(fact.text)} <a href="${esc(fact.url)}" target="_blank" rel="noopener">Source</a></p>` : ""}
-        ${dig ? `<details class="dig" open><summary class="mono kicker">${esc(dig.title)}</summary><dl>${dig.points.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl><p class="small">${dig.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p></details>` : ""}
+        ${dig ? `<details class="dig"><summary class="mono kicker">${esc(dig.title)}</summary><p class="small">${esc(dig.note)}</p><ul class="pb-list">${dig.ask.map((q) => `<li>${esc(q)}</li>`).join("")}</ul><dl>${dig.points.map(([t, x]) => `<dt>${esc(t)}</dt><dd>${esc(x)}</dd>`).join("")}</dl><p class="small">${dig.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p></details>` : ""}
         ${field("ending", "Last line", d.ending, "Leave the thought a little open. Don't ask for a comment.", 1)}
         <p class="signoff small muted">Then sign off: "${signOff(n)}"</p>
         ${field("takeaway", "The question underneath", d.takeaway, "What you're really curious about here. Keep it in mind while you talk.", 1)}

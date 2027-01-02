@@ -118,7 +118,7 @@ function playbookFilming() {
   ]) + `<h3>Shot sizes</h3>` + pbList([
     "<b>Alternate close and far.</b> Super close, pulled out, medium, super close. Two the same in a row feels slow.",
     "<b>Change something every 2 to 3 seconds</b> during \"Them\" and \"Me\": a cut, a photo or a caption.",
-    "<b>Hold \"The turn\" on one shot.</b> The stillness is what makes the line land.",
+    "<b>Hold \"The turn\" on one shot.</b> Leave a beat of silence after the question, so they have time to think about their own answer.",
   ]) + `<h3>Captions and photos</h3><p>The idea comes from ${pbLink("https://www.instagram.com/reel/Dg-TPySOb_e/", "@isabelrdfrd")}: layered like a scrapbook, always moving. Make the fonts, colours and textures your own.</p>` + pbList([
     "<b>Two caption styles.</b> Small, clean and white for what you're saying. Big and full of character for one key phrase.",
     "<b>Move the big phrase around.</b> Put it in the sky, along a ridge or down one side. Never over the tiny person.",

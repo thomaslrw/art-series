@@ -1,23 +1,23 @@
 // The voiceover scripts for all 30 days, written to the Playbook page's structure.
-// Them (the viewer), Me (a small story of yours), The turn, and Still wondering. No advice anywhere. Each part opens a question the next one answers.
+// Them (the viewer), Me (a small story of yours), The turn, and Still wondering. No advice anywhere. Nothing is answered for the viewer: every part leaves them with a question, a picture or a feeling.
 // was holds every earlier wording that was handed out. A day swaps to the new wording only where its words still match one of those,
 // so anything typed on the site is kept.
 window.ART_NOTES = {
   "rev": 4,
   "days": [
     {
-      "rev": 5,
-      "replace": true,
-      "hook": "The harder you fight to stay afloat, the faster you sink. So what happens if you try to sink?",
-      "thought": "Them: You kick, you tense up, you go under. Then you give up, lie back, and the water just holds you. Same water. Same you. So what changed?\n\nMe: I found this in an Alan Watts book. He calls it the backwards law. I've spent so long trying to work everything out before I start. And here I am, on painting one of thirty, no idea how it ends.\n\nThe turn: He says feeling safe works the same way. The more you chase it, the less you feel it. The gripping is the sinking.\n\nStill wondering: So now I keep wondering what else I'm gripping that would hold me up if I let it.",
-      "ending": "Maybe the water was never the problem.",
+      "rev": 6,
+      "replace": 5,
+      "hook": "Have you ever noticed you only float once you stop trying to?",
+      "thought": "Them: You lie back. Your ears go under and everything goes quiet. And for a second you don't quite trust it. Will it hold me?\n\nMe: I read something by Alan Watts that I can't shake. That we feel insecure because we're trying so hard to be secure. I like to have everything worked out before I start. And here I am, on painting one of thirty, no idea how it ends.\n\nThe turn: So what if it's not just water? What else have you been kicking to stay on top of?\n\nStill wondering: I keep picturing that second before you let go. What would you have to believe, to lie back anyway?",
+      "ending": "When did you last let something hold you?",
       "takeaway": "What would hold me if I stopped holding on?",
       "fact": {
-        "text": "Alan Watts opens The Wisdom of Insecurity (1951) with this. His names for it are \"the law of reversed effort\" and \"the backwards law\".",
+        "text": "Alan Watts, The Wisdom of Insecurity (1951), right at the start. His names for the idea are \"the law of reversed effort\" and \"the backwards law\".",
         "url": "https://www.goodreads.com/work/quotes/538761"
       },
       "dig": {
-        "title": "From the book: the law of reversed effort",
+        "title": "Background, just for you",
         "points": [
           [
             "Where it is",
@@ -58,6 +58,10 @@ window.ART_NOTES = {
           [
             "Goes well with",
             "Wu wei, in your Library, and the idea of excess importance in Reality Transurfing."
+          ],
+          [
+            "The podcast's version",
+            "David Bayer uses the same name for something else. His is about getting what you want: act as if you already have it, and it comes. Watts is asking if you can let go of needing it at all. The one line worth keeping is that wanting something makes you notice it's missing."
           ]
         ],
         "links": [
@@ -72,19 +76,39 @@ window.ART_NOTES = {
           [
             "Watts and Huxley compared",
             "https://www.sloww.co/backwards-law-reversed-effort/"
+          ],
+          [
+            "The podcast episode",
+            "https://www.youtube.com/watch?v=Bbo7j14ooxM"
           ]
+        ],
+        "note": "So you know the idea inside out. None of this goes in the video. If you catch yourself explaining it, ask one of these instead.",
+        "ask": [
+          "What would you do today if you already felt safe?",
+          "Who are you when you're not trying to be anything?",
+          "The second you want something, you notice it isn't there. Was it missing before you looked?",
+          "Is there something that only turned up once you'd stopped chasing it?",
+          "What are you more scared of: sinking, or finding out you float?",
+          "What would be left if you put everything down for a minute?"
         ]
       },
       "parked": {
         "hook": "What if nothing's missing? What if you're just full?",
         "thought": "Them: Think of the best meal you've ever had. Now imagine eating it straight after a massive lunch. Same food. You'd barely taste it.\n\nMe: The moments that landed deepest for me were tiny. Four days in a cabin. One coffee by the sea in Vietnam. So what did they have in common?\n\nThe turn: Nothing else was going on. There was room.\n\nStill wondering: It makes me wonder about all the little gaps. The kettle boiling, the walk to the shop. What would turn up in there if I left them alone?",
         "ending": "I've got a feeling it wouldn't stay empty for long."
-      }
+      },
+      "was": [
+        {
+          "hook": "The harder you fight to stay afloat, the faster you sink. So what happens if you try to sink?",
+          "thought": "Them: You kick, you tense up, you go under. Then you give up, lie back, and the water just holds you. Same water. Same you. So what changed?\n\nMe: I found this in an Alan Watts book. He calls it the backwards law. I've spent so long trying to work everything out before I start. And here I am, on painting one of thirty, no idea how it ends.\n\nThe turn: He says feeling safe works the same way. The more you chase it, the less you feel it. The gripping is the sinking.\n\nStill wondering: So now I keep wondering what else I'm gripping that would hold me up if I let it.",
+          "ending": "Maybe the water was never the problem."
+        }
+      ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "You used to wake up before your alarm. What changed?",
-      "thought": "Them: Christmas morning. A school trip. You were up in the dark and nobody had to ask you twice. That wasn't discipline. So what was it?\n\nMe: For me it was rabbits. I'd be up early before school, just to go and see them. I couldn't wait.\n\nThe turn: I don't think we get lazier as we grow up. I think we run out of rabbits.\n\nStill wondering: So I've been wondering what I'd get up in the dark for now. I think it might be these paintings.",
+      "thought": "Them: Christmas morning. A school trip. You were up in the dark and nobody had to ask you twice. What was pulling you out of bed?\n\nMe: For me it was rabbits. I'd be up early before school, just to go and see them. I couldn't wait.\n\nThe turn: So did we get lazier? Or did we just run out of rabbits?\n\nStill wondering: I've been wondering what I'd get up in the dark for now. It might be these paintings. It might be something I haven't met yet.",
       "ending": "So what's your rabbit?",
       "takeaway": "What did I use to get up in the dark for?",
       "takeawayWas": [
@@ -104,6 +128,11 @@ window.ART_NOTES = {
         {
           "hook": "You used to wake up before your alarm. What changed?",
           "thought": "Them: Christmas morning. A school trip. You were up in the dark and nobody had to ask you twice. That wasn't discipline. So what was it?\n\nMe: For me it was rabbits. I'd be up early before school, just to go and see them. I couldn't wait.\n\nThe turn: I don't think we get lazier as we grow up. I think we run out of rabbits.\n\nSomething to use: So here's an experiment. Put one thing you actually want in the first ten minutes of tomorrow. Nothing productive. Something you'd get up in the dark for.",
+          "ending": "So what's your rabbit?"
+        },
+        {
+          "hook": "You used to wake up before your alarm. What changed?",
+          "thought": "Them: Christmas morning. A school trip. You were up in the dark and nobody had to ask you twice. That wasn't discipline. So what was it?\n\nMe: For me it was rabbits. I'd be up early before school, just to go and see them. I couldn't wait.\n\nThe turn: I don't think we get lazier as we grow up. I think we run out of rabbits.\n\nStill wondering: So I've been wondering what I'd get up in the dark for now. I think it might be these paintings.",
           "ending": "So what's your rabbit?"
         }
       ]
@@ -136,10 +165,10 @@ window.ART_NOTES = {
       ]
     },
     {
-      "rev": 4,
-      "hook": "You can't remember most of your life. I think I know why.",
-      "thought": "Them: What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nStill wondering: I read that our minds wander for nearly half the time we're awake. So now I keep wondering how much of today I'll actually get to keep.",
-      "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it.",
+      "rev": 6,
+      "hook": "How much of your life do you actually remember?",
+      "thought": "Them: Last Tuesday. What did you eat three nights ago? Who made you laugh? Is any of it still there?\n\nMe: I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. By day three I'd forgotten my phone existed.\n\nThe turn: So was it the place? Or was it that, for once, I was actually there?\n\nStill wondering: I read that our minds wander for nearly half the time we're awake. Which half of today will you get to keep?",
+      "ending": "If today was gone by next week, which bit would you miss?",
       "fact": {
         "text": "People spend about 47% of their waking hours thinking about something other than what they're doing (Killingsworth and Gilbert, Harvard, 2010).",
         "url": "https://news.harvard.edu/gazette/story/2010/11/wandering-mind-not-a-happy-mind/"
@@ -158,18 +187,19 @@ window.ART_NOTES = {
           "hook": "You can't remember most of your life. I think I know why.",
           "thought": "Them: Try it. What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nSomething to use: Our minds wander for nearly half the time we're awake. So pick one small thing today and really be there for it. See if it sticks.",
           "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it."
+        },
+        {
+          "hook": "You can't remember most of your life. I think I know why.",
+          "thought": "Them: What did you do last Tuesday? What did you eat three nights ago? It's already gone.\n\nMe: But I remember four days in a log cabin in Canada perfectly. My family, a lake, no Wi-Fi. So why did that stick?\n\nThe turn: By day three I'd forgotten my phone existed. I don't think I've got a bad memory. I think I was finally in the room.\n\nStill wondering: I read that our minds wander for nearly half the time we're awake. So now I keep wondering how much of today I'll actually get to keep.",
+          "ending": "Maybe time isn't going faster. Maybe we're just not there for most of it."
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "Your best idea might be waiting for you to get bored.",
-      "thought": "Them: Think about where good ideas turn up. In the shower. On a walk. Just before you fall asleep. Never when you're looking for them. Why is that?\n\nMe: Mine have always been the same. The second I stop trying, there it is.\n\nThe turn: Maybe your brain's been trying to tell you something all day, and that's the first time it's been quiet enough to hear it.\n\nStill wondering: I read about a study where people did something really dull first, then came up with more creative ideas afterwards. What was going on in there?",
+      "rev": 6,
+      "hook": "What would you hear if everything went quiet?",
+      "thought": "Them: Good ideas turn up in the shower. On a walk. Just before you fall asleep. Never when you're looking for them. Where were they before that?\n\nMe: Mine are the same. The second I stop trying, there one is. And I always wonder how long it had been stood there.\n\nThe turn: What if something's been trying to reach you all day, and it's just too polite to shout?\n\nStill wondering: No phone. No music. Just you, in a room. Does that sound lovely, or a little bit scary? And why?",
       "ending": "I wonder what's been waiting for you.",
-      "fact": {
-        "text": "People who copied out phone numbers first came up with more creative ideas afterwards (Mann and Cadman, 2014). Small studies, so say \"one study\".",
-        "url": "https://www.sciencedaily.com/releases/2013/01/130108201517.htm"
-      },
       "takeaway": "Where do ideas come from when nobody's looking?",
       "takeawayWas": [
         "Boredom isn't wasted time. It's where ideas come from."
@@ -189,13 +219,18 @@ window.ART_NOTES = {
           "hook": "Your best idea might be waiting for you to get bored.",
           "thought": "Them: Think about where good ideas turn up. In the shower. On a walk. Just before you fall asleep. Never when you're looking for them. Why is that?\n\nMe: Mine have always been the same. The second I stop trying, there it is.\n\nThe turn: Maybe your brain's been trying to tell you something all day, and that's the first time it's been quiet enough to hear it.\n\nSomething to use: In one study, people did something really dull first, and came up with more creative ideas afterwards. So next time you're bored, stay there a minute.",
           "ending": "I wonder what's been waiting for you."
+        },
+        {
+          "hook": "Your best idea might be waiting for you to get bored.",
+          "thought": "Them: Think about where good ideas turn up. In the shower. On a walk. Just before you fall asleep. Never when you're looking for them. Why is that?\n\nMe: Mine have always been the same. The second I stop trying, there it is.\n\nThe turn: Maybe your brain's been trying to tell you something all day, and that's the first time it's been quiet enough to hear it.\n\nStill wondering: I read about a study where people did something really dull first, then came up with more creative ideas afterwards. What was going on in there?",
+          "ending": "I wonder what's been waiting for you."
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "The best days of your life probably weren't perfect.",
-      "thought": "Them: Think of one. I bet something went a bit wrong. It rained. You got lost. Somebody fell in. And that's the bit you always tell people about.\n\nMe: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. The windy days are just as clear as the sunny ones. Why is that?\n\nThe turn: I don't think we remember perfect. I think we remember feeling something.\n\nStill wondering: Which makes me wonder about today. What tiny thing going wrong right now ends up being the story?",
+      "thought": "Them: Think of one. I bet something went a bit wrong. It rained. You got lost. Somebody fell in. And that's the bit you always tell people about.\n\nMe: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. The windy days are just as clear as the sunny ones. Why is that?\n\nThe turn: So is it the perfect bits we keep? Or is it just the bits we really felt?\n\nStill wondering: Which makes me wonder about today. What tiny thing going wrong right now ends up being the story?",
       "ending": "Which one do you always end up telling?",
       "takeaway": "Why do we remember the days that went a bit wrong?",
       "takeawayWas": [
@@ -217,18 +252,19 @@ window.ART_NOTES = {
           "hook": "The best days of your life probably weren't perfect.",
           "thought": "Them: Think of one. I bet something went a bit wrong. It rained. You got lost. Somebody fell in. And that's the bit you always tell people about.\n\nMe: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. The windy days are just as clear as the sunny ones. Why is that?\n\nThe turn: I don't think we remember perfect. I think we remember feeling something.\n\nSomething to use: So next time a day goes sideways, ask yourself: is this going to be the story?",
           "ending": "Which one do you always end up telling?"
+        },
+        {
+          "hook": "The best days of your life probably weren't perfect.",
+          "thought": "Them: Think of one. I bet something went a bit wrong. It rained. You got lost. Somebody fell in. And that's the bit you always tell people about.\n\nMe: Growing up we'd go to Portugal, and I remember that coast in every kind of weather. The windy days are just as clear as the sunny ones. Why is that?\n\nThe turn: I don't think we remember perfect. I think we remember feeling something.\n\nStill wondering: Which makes me wonder about today. What tiny thing going wrong right now ends up being the story?",
+          "ending": "Which one do you always end up telling?"
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "There's a secret number hidden in a pine cone.",
-      "thought": "Them: You've walked past thousands of them. Pick one up and count the spirals going left. Now count the ones going right. You'll often get 8 and 13.\n\nMe: I've always wanted to know how everything works, right down to the maths behind nature. So I had to find out. Is that a coincidence?\n\nThe turn: It isn't. Sunflowers do it too, with the same family of numbers. And nobody told them to.\n\nStill wondering: Knowing that won't earn me a penny. But I can't walk past a pine cone any more, and I love that.",
-      "ending": "So what else have we been walking past?",
-      "fact": {
-        "text": "Pine cone spirals are nearly always neighbouring Fibonacci numbers, most often 5 and 8 or 8 and 13. Count yours before you film it.",
-        "url": "https://awkwardbotany.com/2019/12/25/pine-cones-and-the-fibonacci-sequence/"
-      },
+      "rev": 6,
+      "hook": "How many beautiful things did you walk straight past today?",
+      "thought": "Them: A pine cone. The middle of a sunflower. Frost on a car window. Somebody could spend a whole life looking at just one of those. When did you last stop for one?\n\nMe: I've always wanted to know how everything works, right down to the maths behind nature. And then I caught myself. Do I want to understand it, or do I just want to be amazed by it?\n\nThe turn: If somebody explained every beautiful thing to you, would it get bigger or smaller?\n\nStill wondering: I can't walk past a pine cone any more. I couldn't really tell you why. I just like that it got me.",
+      "ending": "What was the last thing that got you?",
       "takeaway": "What else is hiding in things I walk past?",
       "takeawayWas": [
         "Learning doesn't need a payoff to be worth it."
@@ -248,18 +284,19 @@ window.ART_NOTES = {
           "hook": "There's a secret number hidden in a pine cone.",
           "thought": "Them: You've walked past thousands of them. Pick one up and count the spirals going left. Now count the ones going right. You'll often get 8 and 13.\n\nMe: I've always wanted to know how everything works, right down to the maths behind nature. So I had to find out. Is that a coincidence?\n\nThe turn: It isn't. Sunflowers do it too, with the same family of numbers. And nobody told them to.\n\nSomething to use: Knowing that won't earn you a penny. But you'll never walk past a pine cone the same way again, and now you've got something to show someone.",
           "ending": "So what else have we been walking past?"
+        },
+        {
+          "hook": "There's a secret number hidden in a pine cone.",
+          "thought": "Them: You've walked past thousands of them. Pick one up and count the spirals going left. Now count the ones going right. You'll often get 8 and 13.\n\nMe: I've always wanted to know how everything works, right down to the maths behind nature. So I had to find out. Is that a coincidence?\n\nThe turn: It isn't. Sunflowers do it too, with the same family of numbers. And nobody told them to.\n\nStill wondering: Knowing that won't earn me a penny. But I can't walk past a pine cone any more, and I love that.",
+          "ending": "So what else have we been walking past?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Nobody has ever climbed a mountain.",
-      "thought": "Them: Not in one go. They took a step, and then another one. So why do we all stand at the bottom and stare at the top?\n\nMe: I'm learning to code from scratch, and I'm a bit obsessed with how the pyramids got built. I think they might be the same problem.\n\nThe turn: The Great Pyramid is around 2.3 million blocks. But somebody, one morning, put down the first one. Imagine how silly that looked.\n\nStill wondering: So now I can't look at anything huge without wondering what the first block was. Somebody's first page. Somebody's first step.",
-      "ending": "What would your first block be?",
-      "fact": {
-        "text": "About 2.3 million blocks is the usual estimate for the Great Pyramid.",
-        "url": "https://smarthistory.org/?p=1080"
-      },
+      "thought": "Them: Not in one go. It was only ever a step, and then another one. So why does the whole thing look so heavy from the bottom?\n\nMe: I'm learning to code from scratch, and I'm a bit obsessed with how the pyramids got built. Some days they feel like the same thing.\n\nThe turn: One morning, somebody put down the very first stone. Could they already see it? Or did they just put down a stone?\n\nStill wondering: So now I can't look at anything huge without wondering what the first bit looked like. Somebody's first page. Somebody's first hello.",
+      "ending": "What are you stood at the bottom of?",
       "takeaway": "What did the first step of everything big look like?",
       "takeawayWas": [
         "Nothing great was built in one go."
@@ -279,13 +316,18 @@ window.ART_NOTES = {
           "hook": "Nobody has ever climbed a mountain.",
           "thought": "Them: Not in one go. They took a step, and then another one. So why do we all stand at the bottom and stare at the top?\n\nMe: I'm learning to code from scratch, and I'm a bit obsessed with how the pyramids got built. I think they might be the same problem.\n\nThe turn: The Great Pyramid is around 2.3 million blocks. But somebody, one morning, put down the first one. Imagine how silly that looked.\n\nSomething to use: So take your big thing and shrink it until it's almost embarrassing. One email. One page. One block.",
           "ending": "What would your first block be?"
+        },
+        {
+          "hook": "Nobody has ever climbed a mountain.",
+          "thought": "Them: Not in one go. They took a step, and then another one. So why do we all stand at the bottom and stare at the top?\n\nMe: I'm learning to code from scratch, and I'm a bit obsessed with how the pyramids got built. I think they might be the same problem.\n\nThe turn: The Great Pyramid is around 2.3 million blocks. But somebody, one morning, put down the first one. Imagine how silly that looked.\n\nStill wondering: So now I can't look at anything huge without wondering what the first block was. Somebody's first page. Somebody's first step.",
+          "ending": "What would your first block be?"
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "Being bad at something might be the best part.",
-      "thought": "Them: Think of the first time you rode a bike. Wobbly, terrible, completely alive. When did you last feel like that?\n\nMe: I get it from the piano, and from learning a language. Nothing seems to happen for weeks. Then one day you notice you're somewhere new.\n\nThe turn: And here's what gets me. You only get to be new at something once. After that, you're just getting better.\n\nStill wondering: So now I look at the things I'm terrible at and wonder. What if this wobbly bit is the bit I'll miss?",
+      "rev": 6,
+      "hook": "When were you last really bad at something, and loved it?",
+      "thought": "Them: The first time you rode a bike. Wobbly, terrible, completely alive. Where did that feeling go?\n\nMe: I get it from the piano, and from learning a language. Nothing seems to happen for weeks. Then one day you notice you're somewhere new.\n\nThe turn: You only get to be new at something once. So what if the wobbly bit was never just the bit before the good bit?\n\nStill wondering: I look at the things I'm terrible at now, and wonder if one day I'll miss them.",
       "ending": "What would you try if nobody ever had to see it?",
       "takeaway": "Is being new the best bit?",
       "takeawayWas": [
@@ -301,13 +343,18 @@ window.ART_NOTES = {
           "hook": "Being bad at something might be the best part.",
           "thought": "Them: Think of the first time you rode a bike. Wobbly, terrible, completely alive. When did you last feel like that?\n\nMe: I get it from the piano, and from learning a language. Nothing seems to happen for weeks. Then one day you notice you're somewhere new.\n\nThe turn: But here's the catch. You only get to be new at something once. After that, you're just getting better.\n\nSomething to use: So find something you'd never show anyone, and do ten terrible minutes of it. No goal. Just wobble.",
           "ending": "What would you try if nobody ever had to see it?"
+        },
+        {
+          "hook": "Being bad at something might be the best part.",
+          "thought": "Them: Think of the first time you rode a bike. Wobbly, terrible, completely alive. When did you last feel like that?\n\nMe: I get it from the piano, and from learning a language. Nothing seems to happen for weeks. Then one day you notice you're somewhere new.\n\nThe turn: And here's what gets me. You only get to be new at something once. After that, you're just getting better.\n\nStill wondering: So now I look at the things I'm terrible at and wonder. What if this wobbly bit is the bit I'll miss?",
+          "ending": "What would you try if nobody ever had to see it?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "There's a hole in what you're looking at right now.",
-      "thought": "Them: Really. Each of your eyes has a blind spot, and you don't notice, because your brain quietly paints over it. So what's it painting there?\n\nMe: I've been reading about this and I can't leave it alone. If it's making up that bit, what else is it filling in?\n\nThe turn: Two people can stand on the same beach, on the same day, and go home having seen two different worlds.\n\nStill wondering: If I look for something yellow, suddenly yellow's everywhere. So was it there the whole time?",
+      "thought": "Them: Really. Each of your eyes has a blind spot, and your brain quietly paints over it. You've never noticed. So what else has it been filling in?\n\nMe: I've been reading about this and I can't leave it alone. It makes me wonder about first impressions. How much of that is the person, and how much is paint?\n\nThe turn: Two people stand on the same beach, on the same day. Do they go home having seen the same thing?\n\nStill wondering: If I look for something yellow, suddenly yellow's everywhere. So was it there the whole time?",
       "ending": "So whose version is the real one?",
       "takeaway": "How much of the world am I making up?",
       "takeawayWas": [
@@ -323,14 +370,19 @@ window.ART_NOTES = {
           "hook": "There's a hole in what you're looking at right now.",
           "thought": "Them: Really. Each of your eyes has a blind spot, and you don't notice, because your brain quietly paints over it. So what's it painting there?\n\nMe: I've been reading about this and I can't leave it alone. If it's making up that bit, what else is it filling in?\n\nThe turn: Two people can stand on the same beach, on the same day, and go home having seen two different worlds.\n\nSomething to use: You can't control all of it. But you can give it something to look for. Pick one good thing today and watch how many turn up.",
           "ending": "So whose version is the real one?"
+        },
+        {
+          "hook": "There's a hole in what you're looking at right now.",
+          "thought": "Them: Really. Each of your eyes has a blind spot, and you don't notice, because your brain quietly paints over it. So what's it painting there?\n\nMe: I've been reading about this and I can't leave it alone. If it's making up that bit, what else is it filling in?\n\nThe turn: Two people can stand on the same beach, on the same day, and go home having seen two different worlds.\n\nStill wondering: If I look for something yellow, suddenly yellow's everywhere. So was it there the whole time?",
+          "ending": "So whose version is the real one?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Part of you is older than the Earth.",
-      "thought": "Them: Look at your hand. The calcium in those bones wasn't made here. So where did it come from?\n\nMe: I think about this when I'm under a really big sky. I feel tiny, but in the best way. Whatever I was worried about goes quiet.\n\nThe turn: It was made by stars. So when you look up at night, you're not just looking at it. You're a bit of it, looking back.\n\nStill wondering: And the longer your eyes are in the dark, the more stars turn up. They were there all along. I love that.",
-      "ending": "Makes you wonder what else we've forgotten we're part of.",
+      "thought": "Them: Look at your hand. Some of what's in there was made inside a star. Before the Earth. Before anyone. What do you even do with that?\n\nMe: I think about this when I'm under a really big sky. I feel tiny, but in the best way. Whatever I was worried about goes quiet.\n\nThe turn: So when you look up at night, who's looking at what?\n\nStill wondering: And the longer you stay out in the dark, the more stars turn up. They were there the whole time. What else is like that?",
+      "ending": "When did you last feel tiny, and love it?",
       "fact": {
         "text": "Apart from hydrogen and helium, the elements in your body were made in stars or when they exploded (NASA).",
         "url": "https://imagine.gsfc.nasa.gov/educators/calcium/got_calcium_litho.html"
@@ -349,13 +401,18 @@ window.ART_NOTES = {
           "hook": "Part of you is older than the Earth.",
           "thought": "Them: Look at your hand. The calcium in those bones wasn't made here. So where did it come from?\n\nMe: I think about this when I'm under a really big sky. I feel tiny, but in the best way. Whatever I was worried about goes quiet.\n\nThe turn: It was made by stars. So when you look up at night, you're not just looking at it. You're a bit of it, looking back.\n\nSomething to use: Next clear night, give it ten minutes with no phone. The longer your eyes are in the dark, the more stars turn up.",
           "ending": "Makes you wonder what else we've forgotten we're part of."
+        },
+        {
+          "hook": "Part of you is older than the Earth.",
+          "thought": "Them: Look at your hand. The calcium in those bones wasn't made here. So where did it come from?\n\nMe: I think about this when I'm under a really big sky. I feel tiny, but in the best way. Whatever I was worried about goes quiet.\n\nThe turn: It was made by stars. So when you look up at night, you're not just looking at it. You're a bit of it, looking back.\n\nStill wondering: And the longer your eyes are in the dark, the more stars turn up. They were there all along. I love that.",
+          "ending": "Makes you wonder what else we've forgotten we're part of."
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Where do you go when you lose track of time?",
-      "thought": "Them: You look up and three hours have gone. You forgot to eat. You forgot your phone existed. So where were you?\n\nMe: My best days have all been like that. Making something, building something, completely gone.\n\nThe turn: And here's the odd bit. That's when I feel most like myself, right when I've stopped thinking about myself.\n\nStill wondering: I read that it hides in a funny place. Too easy and you drift off. Too hard and you give up. It's somewhere right in the middle.",
+      "thought": "Them: You look up and three hours have gone. You forgot to eat. You forgot your phone existed. So where were you?\n\nMe: My best days have all been like that. Making something, building something, completely gone.\n\nThe turn: And here's the odd bit. That's when I feel most like myself, right when I've stopped thinking about myself. So which one's me?\n\nStill wondering: If nobody ever saw what you made in those hours, would you still go there?",
       "ending": "I wonder where you go.",
       "takeaway": "Where do we go when time disappears?",
       "takeawayWas": [
@@ -371,18 +428,19 @@ window.ART_NOTES = {
           "hook": "Where do you go when you lose track of time?",
           "thought": "Them: You look up and three hours have gone. You forgot to eat. You forgot your phone existed. So where were you?\n\nMe: My best days have all been like that. Making something, building something, completely gone.\n\nThe turn: And here's the odd bit. That's when I feel most like myself, right when I've stopped thinking about myself.\n\nSomething to use: It hides in a funny place. Too easy and you drift off. Too hard and you give up. Look for the bit right in the middle.",
           "ending": "Whatever did that to you last, I'd go and find it again."
+        },
+        {
+          "hook": "Where do you go when you lose track of time?",
+          "thought": "Them: You look up and three hours have gone. You forgot to eat. You forgot your phone existed. So where were you?\n\nMe: My best days have all been like that. Making something, building something, completely gone.\n\nThe turn: And here's the odd bit. That's when I feel most like myself, right when I've stopped thinking about myself.\n\nStill wondering: I read that it hides in a funny place. Too easy and you drift off. Too hard and you give up. It's somewhere right in the middle.",
+          "ending": "I wonder where you go."
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "Harvard has spent over 80 years on one question. You already know the answer.",
-      "thought": "Them: What makes a good life? They've followed people since 1938 to find out. But before I tell you, picture one of your best nights ever. What do you see?\n\nMe: For me it's a family Christmas. It was never about the presents. It was all of us in one room.\n\nThe turn: And that's pretty much what they found. Not money. Not fame. The people you're close to.\n\nStill wondering: So now I look at that memory differently. Somebody put the kettle on. Somebody lit the fire. Somebody made that happen.",
-      "ending": "So who was in yours?",
-      "fact": {
-        "text": "The Harvard Study of Adult Development, running since 1938, found close relationships matter more than money or fame.",
-        "url": "https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/"
-      },
+      "rev": 6,
+      "hook": "Picture one of the best nights of your life. Who's in the room?",
+      "thought": "Them: Not what you wore. Not what it cost. Just look around. Who's laughing? Who's in the kitchen?\n\nMe: For me it's a family Christmas. It was never about the presents. It was all of us in one room.\n\nThe turn: Did you know it was one of the best ones, while you were in it?\n\nStill wondering: Somebody put the kettle on. Somebody lit the fire. Somebody made that happen. I wonder if they knew.",
+      "ending": "What if the next one's closer than you think?",
       "takeaway": "What was it about those nights?",
       "takeawayWas": [
         "Home is a feeling you can build anywhere."
@@ -397,13 +455,18 @@ window.ART_NOTES = {
           "hook": "Harvard has spent over 80 years on one question. You already know the answer.",
           "thought": "Them: What makes a good life? They've followed people since 1938 to find out. But before I tell you, picture one of your best nights ever. What do you see?\n\nMe: For me it's a family Christmas. It was never about the presents. It was all of us in one room.\n\nThe turn: And that's pretty much what they found. Not money. Not fame. The people you're close to.\n\nSomething to use: Warmth is just something somebody decides to make. So send the message. Put the kettle on. Be the one who lights the fire.",
           "ending": "So who was in yours?"
+        },
+        {
+          "hook": "Harvard has spent over 80 years on one question. You already know the answer.",
+          "thought": "Them: What makes a good life? They've followed people since 1938 to find out. But before I tell you, picture one of your best nights ever. What do you see?\n\nMe: For me it's a family Christmas. It was never about the presents. It was all of us in one room.\n\nThe turn: And that's pretty much what they found. Not money. Not fame. The people you're close to.\n\nStill wondering: So now I look at that memory differently. Somebody put the kettle on. Somebody lit the fire. Somebody made that happen.",
+          "ending": "So who was in yours?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Why would you cheer for someone you'll never meet?",
-      "thought": "Them: It makes no sense. You don't know their name. You get nothing for it. And thousands of people turn up and do it anyway.\n\nMe: I was at the Amsterdam marathon and I loved it. All that noise, for total strangers. I wanted to know why it felt so good.\n\nThe turn: I think we're all just waiting for an excuse to be on each other's side.\n\nStill wondering: And it doesn't even take a marathon. A stranger says one nice thing, in about four seconds, and you carry it around for years. How does that work?",
+      "thought": "Them: It makes no sense. You don't know their name. You get nothing for it. And thousands of people turn up and do it anyway.\n\nMe: I was at the Amsterdam marathon and I loved it. All that noise, for total strangers. I couldn't work out why it felt so good.\n\nThe turn: What if we're all just waiting for an excuse to be on each other's side?\n\nStill wondering: And it doesn't even take a marathon. A stranger says one nice thing, in about four seconds, and you carry it around for years. How does that work?",
       "ending": "I bet you can still remember one that somebody gave you.",
       "takeaway": "Why does it feel so good to cheer for a stranger?",
       "takeawayWas": [
@@ -419,13 +482,18 @@ window.ART_NOTES = {
           "hook": "Why would you cheer for someone you'll never meet?",
           "thought": "Them: It makes no sense. You don't know their name. You get nothing for it. And thousands of people turn up and do it anyway.\n\nMe: I was at the Amsterdam marathon and I loved it. All that noise, for total strangers. I wanted to know why it felt so good.\n\nThe turn: I think we're all just waiting for an excuse to be on each other's side.\n\nSomething to use: So make one up. Say one nice thing to a stranger this week. It takes four seconds, and they might keep it for years.",
           "ending": "I bet you can still remember one that somebody gave you."
+        },
+        {
+          "hook": "Why would you cheer for someone you'll never meet?",
+          "thought": "Them: It makes no sense. You don't know their name. You get nothing for it. And thousands of people turn up and do it anyway.\n\nMe: I was at the Amsterdam marathon and I loved it. All that noise, for total strangers. I wanted to know why it felt so good.\n\nThe turn: I think we're all just waiting for an excuse to be on each other's side.\n\nStill wondering: And it doesn't even take a marathon. A stranger says one nice thing, in about four seconds, and you carry it around for years. How does that work?",
+          "ending": "I bet you can still remember one that somebody gave you."
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "I used to say I don't like people. I was lying.",
-      "thought": "Them: You've probably said it too. But think of the last time you properly laughed. Were you on your own?\n\nMe: I think about the crowd at the Amsterdam marathon, or my whole family in one room at Christmas. I love people. So why do we say it?\n\nThe turn: Maybe it's because the good bit takes a minute. You've got to get through the small talk to reach it.\n\nStill wondering: Although I've noticed nobody makes small talk while they're running into the sea.",
+      "thought": "Them: You've probably said it too. But think of the last time you properly laughed. Were you on your own?\n\nMe: I think about the crowd at the Amsterdam marathon, or my whole family in one room at Christmas. I love people. So why do we say it?\n\nThe turn: Is it that we don't like people? Or is it that the good bit takes a minute to reach?\n\nStill wondering: Although I've noticed nobody makes small talk while they're running into the sea.",
       "ending": "Who would you drag in with you?",
       "takeaway": "Why do we say we don't like people?",
       "takeawayWas": [
@@ -447,18 +515,19 @@ window.ART_NOTES = {
           "hook": "I used to say I don't like people. I was lying.",
           "thought": "Them: You've probably said it too. But think of the last time you properly laughed. Were you on your own?\n\nMe: I think about the crowd at the Amsterdam marathon, or my whole family in one room at Christmas. I love people. So why do we say it?\n\nThe turn: Maybe it's because the good bit takes a minute. You've got to get through the small talk to reach it.\n\nSomething to use: There's a shortcut, though. Do something daft together. It's very hard to make small talk while you're running into the sea.",
           "ending": "Who would you drag in with you?"
+        },
+        {
+          "hook": "I used to say I don't like people. I was lying.",
+          "thought": "Them: You've probably said it too. But think of the last time you properly laughed. Were you on your own?\n\nMe: I think about the crowd at the Amsterdam marathon, or my whole family in one room at Christmas. I love people. So why do we say it?\n\nThe turn: Maybe it's because the good bit takes a minute. You've got to get through the small talk to reach it.\n\nStill wondering: Although I've noticed nobody makes small talk while they're running into the sea.",
+          "ending": "Who would you drag in with you?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "There's a version of you that hardly anyone has met.",
-      "thought": "Them: The one that dances in the kitchen. Does the voices. Says the weird thing out loud. Who gets to see that one?\n\nMe: I used to be so outgoing, happy to talk to anyone. That version of me is still in there, and he's a lot more fun.\n\nThe turn: Here's what I keep thinking about. If people only ever meet the polite version, how would they know what they're missing?\n\nStill wondering: And I read something lovely. After we chat to someone new, they usually like us more than we think they did. So what are we being so careful about?",
+      "thought": "Them: The one that dances in the kitchen. Does the voices. Says the weird thing out loud. Who gets to see that one?\n\nMe: I used to be so outgoing, happy to talk to anyone. That version of me is still in there, and he's a lot more fun.\n\nThe turn: If people only ever meet the polite version, do they know what they're missing? Do you?\n\nStill wondering: Somebody out there might have been hoping that version of you would turn up. So what are we being so careful about?",
       "ending": "I wonder who else is in there.",
-      "fact": {
-        "text": "After a conversation, people underestimate how much the other person liked them. It's called the liking gap (Boothby and others, 2018).",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/30183512/"
-      },
       "takeaway": "Who are we when nobody's watching?",
       "takeawayWas": [
         "The real you is more likeable than the version you perform."
@@ -478,13 +547,18 @@ window.ART_NOTES = {
           "hook": "There's a version of you that hardly anyone has met.",
           "thought": "Them: The one that dances in the kitchen. Does the voices. Says the weird thing out loud. Who gets to see that one?\n\nMe: I used to be so outgoing, happy to talk to anyone. That version of me is still in there, and he's a lot more fun.\n\nThe turn: Here's what I keep thinking about. If people only ever meet the polite version, how would they know what they're missing?\n\nSomething to use: And researchers found something lovely. After we chat to someone new, they usually like us more than we think they did.",
           "ending": "So what would happen if you let that one out?"
+        },
+        {
+          "hook": "There's a version of you that hardly anyone has met.",
+          "thought": "Them: The one that dances in the kitchen. Does the voices. Says the weird thing out loud. Who gets to see that one?\n\nMe: I used to be so outgoing, happy to talk to anyone. That version of me is still in there, and he's a lot more fun.\n\nThe turn: Here's what I keep thinking about. If people only ever meet the polite version, how would they know what they're missing?\n\nStill wondering: And I read something lovely. After we chat to someone new, they usually like us more than we think they did. So what are we being so careful about?",
+          "ending": "I wonder who else is in there."
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Pick four people. You're on a beach and you've got to build something.",
-      "thought": "Them: Who are you choosing? Not the most impressive ones. The ones who'd make it fun. Did you notice how quickly they popped up?\n\nMe: I love being around people who make things. It doesn't even matter what. It's how much they care about it.\n\nThe turn: Because caring a lot is catching. You can walk into a room like that with nothing and leave with ten ideas.\n\nStill wondering: It makes me wonder how much of who we are is just who we're standing next to.",
+      "thought": "Them: Who are you choosing? Not the most impressive ones. The ones who'd make it fun. Did you notice how quickly they popped up?\n\nMe: I love being around people who make things. It doesn't even matter what. It's how much they care about it.\n\nThe turn: What is it about someone who really cares about a thing? Why do you walk away wanting to make something too?\n\nStill wondering: It makes me wonder how much of who we are is just who we're standing next to.",
       "ending": "Do your four know they're your four?",
       "takeaway": "How much do the people around us make us who we are?",
       "takeawayWas": [
@@ -500,13 +574,18 @@ window.ART_NOTES = {
           "hook": "Pick four people. You're on a beach and you've got to build something.",
           "thought": "Them: Who are you choosing? Not the most impressive ones. The ones who'd make it fun. Did you notice how quickly they popped up?\n\nMe: I love being around people who make things. It doesn't even matter what. It's how much they care about it.\n\nThe turn: Because caring a lot is catching. You can walk into a room like that with nothing and leave with ten ideas.\n\nSomething to use: So think about who you feel braver around. Then find one more hour with them this month.",
           "ending": "Do your four know they're your four?"
+        },
+        {
+          "hook": "Pick four people. You're on a beach and you've got to build something.",
+          "thought": "Them: Who are you choosing? Not the most impressive ones. The ones who'd make it fun. Did you notice how quickly they popped up?\n\nMe: I love being around people who make things. It doesn't even matter what. It's how much they care about it.\n\nThe turn: Because caring a lot is catching. You can walk into a room like that with nothing and leave with ten ideas.\n\nStill wondering: It makes me wonder how much of who we are is just who we're standing next to.",
+          "ending": "Do your four know they're your four?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Can you be homesick for somewhere you can't wait to leave?",
-      "thought": "Them: You finally get away, and you think about home. You get home, and you're looking at flights. What is that?\n\nMe: I want to see the whole world, and I'd miss my family like mad. I always thought I'd have to pick one.\n\nThe turn: Then I looked at a swing. It only feels like flying because it's tied to something.\n\nStill wondering: So now I wonder if the two were ever fighting at all. Maybe one's the reason the other works.",
+      "thought": "Them: You finally get away, and you think about home. You get home, and you're looking at flights. What is that?\n\nMe: I want to see the whole world, and I'd miss my family like mad. I always thought I'd have to pick one.\n\nThe turn: Then I looked at a swing. Would it still feel like flying if it wasn't tied to something?\n\nStill wondering: So now I wonder if the two were ever fighting at all.",
       "ending": "Where's your rope tied?",
       "takeaway": "Can you belong somewhere and still want to leave?",
       "takeawayWas": [
@@ -522,13 +601,18 @@ window.ART_NOTES = {
           "hook": "Can you be homesick for somewhere you can't wait to leave?",
           "thought": "Them: You finally get away, and you think about home. You get home, and you're looking at flights. What is that?\n\nMe: I want to see the whole world, and I'd miss my family like mad. I always thought I'd have to pick one.\n\nThe turn: Then I looked at a swing. It only feels like flying because it's tied to something.\n\nSomething to use: So maybe you don't choose. Maybe you ask which one you need a bit more of right now. It'll change, and it's allowed to.",
           "ending": "Where's your rope tied?"
+        },
+        {
+          "hook": "Can you be homesick for somewhere you can't wait to leave?",
+          "thought": "Them: You finally get away, and you think about home. You get home, and you're looking at flights. What is that?\n\nMe: I want to see the whole world, and I'd miss my family like mad. I always thought I'd have to pick one.\n\nThe turn: Then I looked at a swing. It only feels like flying because it's tied to something.\n\nStill wondering: So now I wonder if the two were ever fighting at all. Maybe one's the reason the other works.",
+          "ending": "Where's your rope tied?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "The best coffee of my life wasn't about the coffee.",
-      "thought": "Them: You've had this on holiday. Everything tastes better. The light's nicer. You even notice the floor tiles. But you've got floor tiles at home. So what's going on?\n\nMe: Mine was in Da Nang, in Vietnam. I just sat there, no rush, looking at everything. It made me want to fall in love with life again.\n\nThe turn: And I don't think it was the place. I think it's that I was looking at it like I'd never see it again.\n\nStill wondering: So now I wonder what my own street looks like to someone who's only here for a week. What have I stopped seeing?",
+      "thought": "Them: You've had this on holiday. Everything tastes better. The light's nicer. You even notice the floor tiles. But you've got floor tiles at home. So what's going on?\n\nMe: Mine was in Da Nang, in Vietnam. I just sat there, no rush, looking at everything. It made me want to fall in love with life again.\n\nThe turn: Was it the place? Or was I just looking at it like I'd never see it again?\n\nStill wondering: So now I wonder what my own street looks like to someone who's only here for a week. What have I stopped seeing?",
       "ending": "What would they notice about yours?",
       "takeaway": "Why does everything look better when you're away?",
       "takeawayWas": [
@@ -544,13 +628,18 @@ window.ART_NOTES = {
           "hook": "The best coffee of my life wasn't about the coffee.",
           "thought": "Them: You've had this on holiday. Everything tastes better. The light's nicer. You even notice the floor tiles. But you've got floor tiles at home. So what's going on?\n\nMe: Mine was in Da Nang, in Vietnam. I just sat there, no rush, looking at everything. It made me want to fall in love with life again.\n\nThe turn: And I don't think it was the place. I think it's that I was looking at it like I'd never see it again.\n\nSomething to use: You can do that on purpose. Sit in a different chair. Walk the other way round. Pretend you've only got a week here.",
           "ending": "What would you notice about your own street?"
+        },
+        {
+          "hook": "The best coffee of my life wasn't about the coffee.",
+          "thought": "Them: You've had this on holiday. Everything tastes better. The light's nicer. You even notice the floor tiles. But you've got floor tiles at home. So what's going on?\n\nMe: Mine was in Da Nang, in Vietnam. I just sat there, no rush, looking at everything. It made me want to fall in love with life again.\n\nThe turn: And I don't think it was the place. I think it's that I was looking at it like I'd never see it again.\n\nStill wondering: So now I wonder what my own street looks like to someone who's only here for a week. What have I stopped seeing?",
+          "ending": "What would they notice about yours?"
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "I went to four countries looking for something I already had.",
-      "thought": "Them: You don't need a flight for this one. A new city, a new plan, a fresh start on Monday. What are we hoping to find there?\n\nMe: Vietnam, Malaysia, Singapore, Canada. Solo trips, booked last minute, and I'm so glad I went. But one thing was the same in all four.\n\nThe turn: Me. I'd brought myself along every time. And the curious, wide awake version of me wasn't something I found out there. I'd packed him.\n\nStill wondering: So now I'm curious what he'd make of an ordinary Tuesday at home. I think he'd find loads.",
+      "rev": 6,
+      "hook": "What are you hoping is waiting for you when you get there?",
+      "thought": "Them: A new city, a new plan, a fresh start on Monday. You can almost see the person you'll be. What are they like?\n\nMe: Vietnam, Malaysia, Singapore, Canada. Solo trips, booked last minute, and I'm so glad I went. But one thing was the same in all four. Me.\n\nThe turn: So was that curious, wide awake version of me out there waiting? Or had I packed him?\n\nStill wondering: I keep wondering what he'd make of an ordinary Tuesday at home.",
       "ending": "Who are you on your best day away?",
       "takeaway": "What was I really looking for out there?",
       "takeawayWas": [
@@ -572,13 +661,18 @@ window.ART_NOTES = {
           "hook": "I went to four countries looking for something I already had.",
           "thought": "Them: You don't need a flight for this one. A new city, a new plan, a fresh start on Monday. What are we hoping to find there?\n\nMe: Vietnam, Malaysia, Singapore, Canada. Solo trips, booked last minute, and I'm so glad I went. But one thing was the same in all four.\n\nThe turn: Me. I'd brought myself along every time. And the curious, wide awake version of me wasn't something I found out there. I'd packed him.\n\nSomething to use: So try it backwards. Think of who you are on your best day away. Then be that person on a Tuesday at home.",
           "ending": "What would they do today?"
+        },
+        {
+          "hook": "I went to four countries looking for something I already had.",
+          "thought": "Them: You don't need a flight for this one. A new city, a new plan, a fresh start on Monday. What are we hoping to find there?\n\nMe: Vietnam, Malaysia, Singapore, Canada. Solo trips, booked last minute, and I'm so glad I went. But one thing was the same in all four.\n\nThe turn: Me. I'd brought myself along every time. And the curious, wide awake version of me wasn't something I found out there. I'd packed him.\n\nStill wondering: So now I'm curious what he'd make of an ordinary Tuesday at home. I think he'd find loads.",
+          "ending": "Who are you on your best day away?"
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "There's a name for the gap between who you were and who you're becoming.",
-      "thought": "Them: You've let go of one thing and haven't got hold of the next. It can feel like being lost. But what if it's an actual place?\n\nMe: I noticed it in Singapore airport, halfway between two countries. I wasn't quite who I was when I left, and I wasn't anyone new yet.\n\nThe turn: The word is liminal. It comes from the Latin for a doorstep. And you can't get into a new room without standing on one.\n\nStill wondering: And in fog, you only ever see the next few steps. You take those, and a few more appear. I find that weirdly comforting.",
+      "rev": 6,
+      "hook": "Have you ever been halfway between who you were and who you're becoming?",
+      "thought": "Them: You've let go of one thing and haven't got hold of the next. It can feel like being lost. But what if it's an actual place?\n\nMe: I noticed it in Singapore airport, halfway between two countries. I wasn't quite who I was when I left, and I wasn't anyone new yet.\n\nThe turn: There's a word for it. Liminal. It comes from the Latin for a doorstep. So are you lost, or are you in a doorway?\n\nStill wondering: In fog, you only ever see the next few steps. Would you still walk if you could see all of it?",
       "ending": "Which doorway are you standing in?",
       "fact": {
         "text": "Liminal comes from the Latin limen, meaning a threshold or doorstep.",
@@ -603,18 +697,19 @@ window.ART_NOTES = {
           "hook": "There's a name for the gap between who you were and who you're becoming.",
           "thought": "Them: You've let go of one thing and haven't got hold of the next. It can feel like being lost. But what if it's an actual place?\n\nMe: I noticed it in Singapore airport, halfway between two countries. I wasn't quite who I was when I left, and I wasn't anyone new yet.\n\nThe turn: The word is liminal. It comes from the Latin for a doorstep. And you can't get into a new room without standing on one.\n\nSomething to use: So you don't need to see all the way through the fog. Just far enough for the next few steps. Then a few more appear.",
           "ending": "Which doorway are you standing in?"
+        },
+        {
+          "hook": "There's a name for the gap between who you were and who you're becoming.",
+          "thought": "Them: You've let go of one thing and haven't got hold of the next. It can feel like being lost. But what if it's an actual place?\n\nMe: I noticed it in Singapore airport, halfway between two countries. I wasn't quite who I was when I left, and I wasn't anyone new yet.\n\nThe turn: The word is liminal. It comes from the Latin for a doorstep. And you can't get into a new room without standing on one.\n\nStill wondering: And in fog, you only ever see the next few steps. You take those, and a few more appear. I find that weirdly comforting.",
+          "ending": "Which doorway are you standing in?"
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "You're being watched by about half as many people as you think.",
-      "thought": "Them: Someone tested it. They sent students into a room in a really embarrassing T-shirt. The students guessed half the room would notice. So how many did?\n\nMe: I'll tell you in a second. As a kid I'd have done anything, anywhere, and not thought twice. Posting these paintings is me getting a bit of that back.\n\nThe turn: It was about a quarter. Most of the room had no idea.\n\nStill wondering: So now I'm wondering how many songs I didn't sing for an audience that wasn't even looking.",
+      "rev": 6,
+      "hook": "Whose voice do you hear right before you don't do something?",
+      "thought": "Them: You nearly sang. You nearly wore it. You nearly said it. And then you pictured somebody's face. Whose was it?\n\nMe: As a kid I'd have done anything, anywhere, and not thought twice. Posting these paintings is me getting a bit of that back.\n\nThe turn: And are they even looking? Or are they busy wondering who's looking at them?\n\nStill wondering: I wonder how many songs I didn't sing for an audience that was never there.",
       "ending": "What did you love before you wondered who was watching?",
-      "fact": {
-        "text": "Students in an embarrassing T-shirt guessed about half the room would notice. About a quarter did (Gilovich and others, 2000).",
-        "url": "https://www.healthline.com/health/mental-health/spotlight-effect"
-      },
       "takeaway": "Who did I think was watching?",
       "takeawayWas": [
         "Most people are too busy worrying about themselves to judge you."
@@ -634,14 +729,19 @@ window.ART_NOTES = {
           "hook": "You're being watched by about half as many people as you think.",
           "thought": "Them: Someone tested it. They sent students into a room in a really embarrassing T-shirt. The students guessed half the room would notice. So how many did?\n\nMe: I'll tell you in a second. As a kid I'd have done anything, anywhere, and not thought twice. Posting these paintings is me getting a bit of that back.\n\nThe turn: It was about a quarter. Most of the room had no idea.\n\nSomething to use: So whatever you'd do if nobody was looking, good news. Mostly, they're not. Sing it. Wear it. Post it.",
           "ending": "What did you love before you wondered who was watching?"
+        },
+        {
+          "hook": "You're being watched by about half as many people as you think.",
+          "thought": "Them: Someone tested it. They sent students into a room in a really embarrassing T-shirt. The students guessed half the room would notice. So how many did?\n\nMe: I'll tell you in a second. As a kid I'd have done anything, anywhere, and not thought twice. Posting these paintings is me getting a bit of that back.\n\nThe turn: It was about a quarter. Most of the room had no idea.\n\nStill wondering: So now I'm wondering how many songs I didn't sing for an audience that wasn't even looking.",
+          "ending": "What did you love before you wondered who was watching?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "What if you can't pick the wrong path?",
-      "thought": "Them: You've made the list. You've asked everyone. And you're still standing at the fork. What are you waiting for it to tell you?\n\nMe: Mountain biking in Canada was one of the freest times of my life. You pick a line and you go. And halfway down, you realise something.\n\nThe turn: I don't think there was ever a perfect line. There was just the one I was on. It only got wobbly when I tried to ride two.\n\nStill wondering: So now I look at big decisions and wonder if I've been searching for a line that was never there.",
-      "ending": "You can't see round the bend until you're at the bend.",
+      "thought": "Them: You've made the list. You've asked everyone. And you're still standing at the fork. What are you waiting for it to tell you?\n\nMe: Mountain biking in Canada was one of the freest times of my life. You pick a line and you go. There's no riding two at once.\n\nThe turn: Was there ever a perfect line? Or was there just the one I was on?\n\nStill wondering: So now I look at big decisions and wonder what I'm really waiting for. The right answer? Or permission?",
+      "ending": "What would you choose if neither one was wrong?",
       "takeaway": "Is there even such a thing as the wrong path?",
       "takeawayWas": [
         "Pick a line and commit. You can always choose a new one."
@@ -661,13 +761,18 @@ window.ART_NOTES = {
           "hook": "What if you can't pick the wrong path?",
           "thought": "Them: You've made the list. You've asked everyone. And you're still standing at the fork. What are you waiting for it to tell you?\n\nMe: Mountain biking in Canada was one of the freest times of my life. You pick a line and you go. And halfway down, you realise something.\n\nThe turn: There was never a perfect line. There's just the one you commit to. The wobble comes from trying to ride both.\n\nSomething to use: So pick one, give it a proper go, and put a date in to look back. Not forever. Just long enough to find out.",
           "ending": "You can't see round the bend until you're at the bend."
+        },
+        {
+          "hook": "What if you can't pick the wrong path?",
+          "thought": "Them: You've made the list. You've asked everyone. And you're still standing at the fork. What are you waiting for it to tell you?\n\nMe: Mountain biking in Canada was one of the freest times of my life. You pick a line and you go. And halfway down, you realise something.\n\nThe turn: I don't think there was ever a perfect line. There was just the one I was on. It only got wobbly when I tried to ride two.\n\nStill wondering: So now I look at big decisions and wonder if I've been searching for a line that was never there.",
+          "ending": "You can't see round the bend until you're at the bend."
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Take away the wind, and a kite falls out of the sky.",
-      "thought": "Them: Strange, isn't it? The thing pushing against it is the thing holding it up. So what's pushing against you right now?\n\nMe: Being around boats taught me a bit about wind. You don't get to choose it. But you can do something with it that sounds impossible.\n\nThe turn: You can sail towards it. Not straight at it. You zigzag.\n\nStill wondering: So I look at that kite and wonder which bit is me. The kite? The string? Or whoever's holding on?",
+      "thought": "Them: Strange, isn't it? All that pushing, and it just climbs. So what's pushing against you right now?\n\nMe: Being around boats, you notice the wind doesn't ask anyone. It just turns up. And everybody on board has to decide what it means.\n\nThe turn: What if the thing pushing against you is the thing holding you up?\n\nStill wondering: So I look at that kite and wonder which bit is me. The kite? The string? Or whoever's holding on?",
       "ending": "I wonder where the wind's trying to send you.",
       "takeaway": "What if the thing pushing back is holding me up?",
       "takeawayWas": [
@@ -688,18 +793,19 @@ window.ART_NOTES = {
           "hook": "Take away the wind, and a kite falls out of the sky.",
           "thought": "Them: Strange, isn't it? The thing pushing against it is the thing holding it up. So what's pushing against you right now?\n\nMe: Being around boats taught me a bit about wind. You don't get to choose it. But you can do something with it that sounds impossible.\n\nThe turn: You can sail towards it. Not straight at it. You zigzag.\n\nSomething to use: So split it in two. What's the wind, and what's the string? Then put everything you've got into the string.",
           "ending": "Where could you go if you stopped waiting for it to drop?"
+        },
+        {
+          "hook": "Take away the wind, and a kite falls out of the sky.",
+          "thought": "Them: Strange, isn't it? The thing pushing against it is the thing holding it up. So what's pushing against you right now?\n\nMe: Being around boats taught me a bit about wind. You don't get to choose it. But you can do something with it that sounds impossible.\n\nThe turn: You can sail towards it. Not straight at it. You zigzag.\n\nStill wondering: So I look at that kite and wonder which bit is me. The kite? The string? Or whoever's holding on?",
+          "ending": "I wonder where the wind's trying to send you."
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "You're about to change more than you think.",
-      "thought": "Them: Picture yourself ten years ago. Different person, right? Now picture ten years from now. I bet you look pretty much the same. Why?\n\nMe: Not that long ago, being on camera made me really uncomfortable. And now I'm sat here chatting to you. I didn't see that coming.\n\nThe turn: Nobody does. They asked over 19,000 people, and at every age they said the same thing. I've changed loads, but I'm probably done now.\n\nStill wondering: So now I'm really curious about the person who turns up in ten years. What's he into? Does he still paint?",
+      "rev": 6,
+      "hook": "Who do you think you'll be in ten years?",
+      "thought": "Them: Go back ten first. Would that person recognise you now? Would they like you?\n\nMe: Not that long ago, being on camera made me really uncomfortable. And now I'm sat here chatting to you. I didn't see that coming.\n\nThe turn: So why is it so easy to see how much we've changed, and so hard to imagine we're not finished?\n\nStill wondering: So now I'm really curious about the person who turns up in ten years. What's he into? Does he still paint?",
       "ending": "I wonder who yours is.",
-      "fact": {
-        "text": "More than 19,000 people aged 18 to 68 said they'd changed a lot in ten years but expected to change little in the next ten (2013). Some psychologists question the method.",
-        "url": "https://www.icpsr.umich.edu/web/ICPSR/studies/34516/staff"
-      },
       "takeaway": "Why do we always think we've finished changing?",
       "takeawayWas": [
         "Your value isn't someone else's verdict.",
@@ -720,13 +826,18 @@ window.ART_NOTES = {
           "hook": "You're about to change more than you think.",
           "thought": "Them: Picture yourself ten years ago. Different person, right? Now picture ten years from now. I bet you look pretty much the same. Why?\n\nMe: Not that long ago, being on camera made me really uncomfortable. And now I'm sat here chatting to you. I didn't see that coming.\n\nThe turn: Nobody does. They asked over 19,000 people, and at every age they said the same thing. I've changed loads, but I'm probably done now.\n\nSomething to use: So write down three things you can do now that you couldn't five years ago. Then leave a gap underneath.",
           "ending": "I wonder what goes in the gap."
+        },
+        {
+          "hook": "You're about to change more than you think.",
+          "thought": "Them: Picture yourself ten years ago. Different person, right? Now picture ten years from now. I bet you look pretty much the same. Why?\n\nMe: Not that long ago, being on camera made me really uncomfortable. And now I'm sat here chatting to you. I didn't see that coming.\n\nThe turn: Nobody does. They asked over 19,000 people, and at every age they said the same thing. I've changed loads, but I'm probably done now.\n\nStill wondering: So now I'm really curious about the person who turns up in ten years. What's he into? Does he still paint?",
+          "ending": "I wonder who yours is."
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "Where is everyone going?",
-      "thought": "Them: We rush the week to get to the weekend, then rush the weekend because it's nearly Monday. If you got there early, what would you actually do?\n\nMe: Half of me wants a fast city life. The other half wants a cabin and no signal. I love trying to work out which one's really me.\n\nThe turn: Then I looked at a tree. Nothing on it in January, and nobody calls it lazy. It isn't behind. It's just January.\n\nStill wondering: So now I wonder if I'm not two people at all. Maybe I'm just one person in different months.",
+      "thought": "Them: We rush the week to get to the weekend, then rush the weekend because it's nearly Monday. If you got there early, what would you actually do?\n\nMe: Half of me wants a fast city life. The other half wants a cabin and no signal. I love trying to work out which one's really me.\n\nThe turn: Then I looked at a tree. Nothing on it in January, and nobody calls it lazy. So when did we start calling it falling behind?\n\nStill wondering: So now I wonder if I'm two people at all. Or just one person in different months.",
       "ending": "What month does it feel like for you?",
       "takeaway": "What season am I in?",
       "takeawayWas": [
@@ -742,18 +853,19 @@ window.ART_NOTES = {
           "hook": "Where is everyone going?",
           "thought": "Them: We rush the week to get to the weekend, then rush the weekend because it's nearly Monday. If you got there early, what would you actually do?\n\nMe: Half of me wants a fast city life. The other half wants a cabin and no signal. I love trying to work out which one's really me.\n\nThe turn: Then I looked at a tree. Nothing on it in January, and nobody calls it lazy. It isn't behind. It's just January.\n\nSomething to use: So ask what season you're in. If it's a sprint, sprint. If it's a rest, have the rest. They both count as growing.",
           "ending": "What month does it feel like for you?"
+        },
+        {
+          "hook": "Where is everyone going?",
+          "thought": "Them: We rush the week to get to the weekend, then rush the weekend because it's nearly Monday. If you got there early, what would you actually do?\n\nMe: Half of me wants a fast city life. The other half wants a cabin and no signal. I love trying to work out which one's really me.\n\nThe turn: Then I looked at a tree. Nothing on it in January, and nobody calls it lazy. It isn't behind. It's just January.\n\nStill wondering: So now I wonder if I'm not two people at all. Maybe I'm just one person in different months.",
+          "ending": "What month does it feel like for you?"
         }
       ]
     },
     {
-      "rev": 4,
-      "hook": "Your body can barely tell the difference between scared and excited.",
-      "thought": "Them: Fast heart. Tight stomach. Sweaty hands. Is that a first date or a job interview? From the inside, it's nearly the same. So who decides?\n\nMe: I can feel it right now about what comes next. And when I look back, nearly every good thing I've done started with that exact feeling.\n\nThe turn: So maybe it isn't a warning. Maybe it's your body saying, this one matters.\n\nStill wondering: And I read that people who said \"I'm excited\" out loud did better than people who tried to calm down. Same heartbeat, different word. How strange is that?",
+      "rev": 6,
+      "hook": "Scared or excited. Could you tell them apart with your eyes closed?",
+      "thought": "Them: Fast heart. Tight stomach. Sweaty hands. Is that a first date or a job interview? Who decides?\n\nMe: I can feel it right now about what comes next. And when I look back, nearly every good thing I've done started with that exact feeling.\n\nThe turn: What if it isn't a warning? What if it's just your body saying, this one matters?\n\nStill wondering: Think of something you nearly didn't do. What did it feel like, the second before?",
       "ending": "So what are you excited about?",
-      "fact": {
-        "text": "People who told themselves to get excited did better at singing, speaking and maths than people who tried to calm down (Brooks, 2014).",
-        "url": "https://pubmed.ncbi.nlm.nih.gov/24364682/"
-      },
       "takeaway": "Who decides if it's fear or excitement?",
       "takeawayWas": [
         "Call it excitement."
@@ -768,13 +880,18 @@ window.ART_NOTES = {
           "hook": "Your body can barely tell the difference between scared and excited.",
           "thought": "Them: Fast heart. Tight stomach. Sweaty hands. Is that a first date or a job interview? From the inside, it's nearly the same. So who decides?\n\nMe: I can feel it right now about what comes next. And when I look back, nearly every good thing I've done started with that exact feeling.\n\nThe turn: So maybe it isn't a warning. Maybe it's your body saying, this one matters.\n\nSomething to use: And there's a trick. In studies, people who said \"I'm excited\" out loud did better than people who tried to calm down.",
           "ending": "So what are you excited about?"
+        },
+        {
+          "hook": "Your body can barely tell the difference between scared and excited.",
+          "thought": "Them: Fast heart. Tight stomach. Sweaty hands. Is that a first date or a job interview? From the inside, it's nearly the same. So who decides?\n\nMe: I can feel it right now about what comes next. And when I look back, nearly every good thing I've done started with that exact feeling.\n\nThe turn: So maybe it isn't a warning. Maybe it's your body saying, this one matters.\n\nStill wondering: And I read that people who said \"I'm excited\" out loud did better than people who tried to calm down. Same heartbeat, different word. How strange is that?",
+          "ending": "So what are you excited about?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "This is my favourite photo I've ever taken. You can't see the best part.",
-      "thought": "Them: It's a line of climbers on a ridge in the snow. Tiny, one behind the other. So what's missing?\n\nMe: A friend and I had a day off, so we drove over from Middlesbrough to climb Helvellyn. Up on Striding Edge, you can't think about the summit. Only where your foot goes next.\n\nThe turn: And that's the bit you can't see. How quiet your head gets. Just one boot and one rock.\n\nStill wondering: And I wonder if you even need the mountain. Maybe that quiet's there all the time, one step away.",
+      "thought": "Them: It's a line of climbers on a ridge in the snow. Tiny, one behind the other. So what's missing?\n\nMe: A friend and I had a day off, so we drove over from Middlesbrough to climb Helvellyn. Up on Striding Edge, you can't think about the summit. Only where your foot goes next.\n\nThe turn: And that's the bit you can't see. How quiet my head got. Where does all the noise go?\n\nStill wondering: I wonder if you even need the mountain.",
       "ending": "When did you last feel that quiet?",
       "takeaway": "Where does that quiet come from?",
       "takeawayWas": [
@@ -790,13 +907,18 @@ window.ART_NOTES = {
           "hook": "This is my favourite photo I've ever taken. You can't see the best part.",
           "thought": "Them: It's a line of climbers on a ridge in the snow. Tiny, one behind the other. So what's missing?\n\nMe: A friend and I had a day off, so we drove over from Middlesbrough to climb Helvellyn. Up on Striding Edge, you can't think about the summit. Only where your foot goes next.\n\nThe turn: And that's the bit you can't see. How quiet your head gets. Just one boot and one rock.\n\nSomething to use: You don't need a mountain for it. Next time your mind's ten steps ahead, ask it one thing. Where does my foot go next?",
           "ending": "When did you last feel that quiet?"
+        },
+        {
+          "hook": "This is my favourite photo I've ever taken. You can't see the best part.",
+          "thought": "Them: It's a line of climbers on a ridge in the snow. Tiny, one behind the other. So what's missing?\n\nMe: A friend and I had a day off, so we drove over from Middlesbrough to climb Helvellyn. Up on Striding Edge, you can't think about the summit. Only where your foot goes next.\n\nThe turn: And that's the bit you can't see. How quiet your head gets. Just one boot and one rock.\n\nStill wondering: And I wonder if you even need the mountain. Maybe that quiet's there all the time, one step away.",
+          "ending": "When did you last feel that quiet?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "The world is so much bigger than it looks from where you're sitting.",
-      "thought": "Them: Stand at the back of a cave and the way out is a tiny dot of light. You'd swear it was small. So is it?\n\nMe: Part of me says be careful and save. The other part wants to go at the world like it's got everything to offer. I think it has.\n\nThe turn: Because the dot isn't small. You're just far away. And it grows with every step you take.\n\nStill wondering: So now, when something looks tiny and far off, I wonder how big it really is.",
+      "thought": "Them: Stand at the back of a cave and the way out is a tiny dot of light. You'd swear you could cover it with your thumb.\n\nMe: Part of me says be careful and save. The other part wants to go at the world like it's got everything to offer. I think it has.\n\nThe turn: Is the dot small? Or are you just far away?\n\nStill wondering: So now, when something looks tiny and far off, I wonder how big it gets up close.",
       "ending": "What's your dot of light?",
       "takeaway": "How big is the world, really, from here?",
       "takeawayWas": [
@@ -817,14 +939,19 @@ window.ART_NOTES = {
           "hook": "The world is so much bigger than it looks from where you're sitting.",
           "thought": "Them: Stand at the back of a cave and the way out is a tiny dot of light. You'd swear it was small. So is it?\n\nMe: Part of me says be careful and save. The other part wants to go at the world like it's got everything to offer. I think it has.\n\nThe turn: Because the dot isn't small. You're just far away. And it grows with every step you take.\n\nSomething to use: So you don't have to leap. Keep one foot on solid ground, and take one step towards whatever looks bright.",
           "ending": "What's your dot of light?"
+        },
+        {
+          "hook": "The world is so much bigger than it looks from where you're sitting.",
+          "thought": "Them: Stand at the back of a cave and the way out is a tiny dot of light. You'd swear it was small. So is it?\n\nMe: Part of me says be careful and save. The other part wants to go at the world like it's got everything to offer. I think it has.\n\nThe turn: Because the dot isn't small. You're just far away. And it grows with every step you take.\n\nStill wondering: So now, when something looks tiny and far off, I wonder how big it really is.",
+          "ending": "What's your dot of light?"
         }
       ]
     },
     {
-      "rev": 4,
+      "rev": 6,
       "hook": "I've hidden 29 paintings inside this one.",
-      "thought": "Them: There's someone here from every single day. Look for the paddleboarder. Look for the kite. See how many you can spot.\n\nMe: Thirty days ago I had one question. What do the best times of my life have in common? So I painted them, and the same things kept turning up.\n\nThe turn: People. Being outside. Making things. Learning things. Nothing I could have bought.\n\nStill wondering: It makes me wonder what would keep turning up in yours.",
-      "ending": "I thought I was looking for something huge. It was this the whole time.",
+      "thought": "Them: There's someone here from every single day. Look for the paddleboarder. Look for the kite. See how many you can spot.\n\nMe: Thirty days ago I had one question. What do the best times of my life have in common? So I painted them, and the same things kept turning up.\n\nThe turn: People. Being outside. Making things. Learning things. So why did it take me thirty paintings to see it?\n\nStill wondering: I thought I was looking for something huge. Was it this the whole time?",
+      "ending": "If you painted your best days, what would keep turning up?",
       "takeaway": "What keeps turning up in the best moments?",
       "takeawayWas": [
         "Romanticise the ordinary. That's where life is."
@@ -838,6 +965,11 @@ window.ART_NOTES = {
         {
           "hook": "I've hidden 29 paintings inside this one.",
           "thought": "Them: There's someone here from every single day. Look for the paddleboarder. Look for the kite. See how many you can spot.\n\nMe: Thirty days ago I had one question. What do the best times of my life have in common? So I painted them, and the same things kept turning up.\n\nThe turn: People. Being outside. Making things. Learning things. Nothing I could have bought.\n\nSomething to use: Try it yourself. Write down five times you felt completely alive and look for what repeats. Then go and do more of that.",
+          "ending": "I thought I was looking for something huge. It was this the whole time."
+        },
+        {
+          "hook": "I've hidden 29 paintings inside this one.",
+          "thought": "Them: There's someone here from every single day. Look for the paddleboarder. Look for the kite. See how many you can spot.\n\nMe: Thirty days ago I had one question. What do the best times of my life have in common? So I painted them, and the same things kept turning up.\n\nThe turn: People. Being outside. Making things. Learning things. Nothing I could have bought.\n\nStill wondering: It makes me wonder what would keep turning up in yours.",
           "ending": "I thought I was looking for something huge. It was this the whole time."
         }
       ]

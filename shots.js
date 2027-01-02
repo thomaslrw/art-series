@@ -4,11 +4,11 @@ window.ART_SHOTS = [
     "close": "The knife pressing the first thick slab of rock onto the board",
     "macro": "A loaded knife dragging white foam along the edge of the rocks",
     "person": "The floating person, arms out, then their shadow on the sea floor",
-    "them": "Someone splashing about, then the same person lying back, completely still",
+    "them": "Ears going under, sunlight through the water, a hand letting go of the side of a pool",
     "me": "The Alan Watts book in your hands, then thirty blank boards in a stack",
-    "use": "A hand closing around water, then opening",
-    "big": "The gripping is the sinking",
-    "yt": "Read the first couple of pages of the book on camera and say what you make of it."
+    "use": "A hand gripping a rope, then slowly opening",
+    "big": "What if it's not just water?",
+    "yt": "Read the first couple of pages of the book on camera and say what it stirs up in you. No explaining it."
   },
   {
     "close": "A soft brush blending gold into the first strip of sky",
@@ -17,7 +17,7 @@ window.ART_SHOTS = [
     "them": "Christmas stockings, a packed school bag, an alarm clock still in the dark",
     "me": "You as a kid, and the rabbits if you have any",
     "use": "Paint going onto an empty board, early light",
-    "big": "we run out of rabbits",
+    "big": "run out of rabbits",
     "yt": "What's getting you out of bed for this series?"
   },
   {
@@ -37,7 +37,7 @@ window.ART_SHOTS = [
     "them": "A calendar with last Tuesday circled, a plate with a question mark on it",
     "me": "Gambier Island: the cabin, the lake, your family, you paddleboarding",
     "use": "A mug, a leaf, someone laughing, each held for a beat",
-    "big": "finally in the room",
+    "big": "actually there",
     "yt": "Talk through one of those four days from waking up to going to bed."
   },
   {
@@ -46,8 +46,8 @@ window.ART_SHOTS = [
     "person": "The person sitting in the middle of the meadow",
     "them": "A shower, a walking path, a pillow, each with a lightbulb doodle",
     "me": "An old sketch, a photo of something you made, or your notebook",
-    "use": "An old phone book, two paper cups, a lightbulb",
-    "big": "quiet enough to hear it",
+    "use": "An empty chair by a window, a phone face down, dust in the light",
+    "big": "too polite to shout",
     "yt": "When did the idea for this series turn up? What were you doing?"
   },
   {
@@ -57,19 +57,18 @@ window.ART_SHOTS = [
     "them": "Rain on a windscreen, an upside-down map, a splash",
     "me": "Portugal: the beach, your family, any windy or stormy ones",
     "use": "A burnt barbecue, a muddy shoe, people laughing",
-    "big": "we remember feeling something",
+    "big": "the bits we really felt",
     "yt": "What's your favourite memory of that coast?"
   },
   {
     "close": "Knife tapping in the first orange leaves",
     "macro": "Trunk texture being scraped back, super close",
     "person": "The tiny person looking up at the branches",
-    "them": "A real pine cone in your hand, with the spirals drawn on in two colours",
+    "them": "A pine cone in your hand, a sunflower up close, frost on glass",
     "me": "You out walking, or something you took apart or built",
-    "use": "A whole row of pine cones on your desk",
-    "big": "nobody told them to",
-    "yt": "Count the spirals on a real pine cone, out loud, on camera.",
-    "open": "A pine cone in your hand for one second, then the paint."
+    "use": "One pine cone on your desk, turning slowly",
+    "big": "bigger or smaller",
+    "yt": "Pick up something from outside and just look at it on camera for a full minute. Say what you notice."
   },
   {
     "close": "Knife pulling thick white down the slope",
@@ -78,7 +77,7 @@ window.ART_SHOTS = [
     "them": "A mountain seen from a car park, a footprint, then another",
     "me": "Your code on screen, or a photo of you up a hill",
     "use": "The first page of a book, a first footprint, a single block",
-    "big": "the first one",
+    "big": "just put down a stone",
     "yt": "What's the smallest first step you took to start these paintings?"
   },
   {
@@ -98,8 +97,8 @@ window.ART_SHOTS = [
     "them": "An eye in black and white, a hole punched in a photo, a tiny paintbrush filling it in",
     "me": "The book you're reading, held open, with your notes",
     "use": "Something yellow, then lots of yellow things",
-    "big": "two different worlds",
-    "yt": "Explain the blind spot with a dot on a piece of paper."
+    "big": "the same beach",
+    "yt": "Draw a dot on a piece of paper and go looking for your own blind spot on camera. React, don't explain."
   },
   {
     "close": "Deep blue being brushed across the whole board",
@@ -108,7 +107,7 @@ window.ART_SHOTS = [
     "them": "Your own hand close up, then a hand skeleton drawing, then a question mark",
     "me": "The best night sky or big view you've ever taken",
     "use": "A night sky with more and more stars appearing",
-    "big": "You're a bit of it, looking back",
+    "big": "who's looking at what",
     "yt": "Where's the smallest you've ever felt, in a good way?"
   },
   {
@@ -117,7 +116,7 @@ window.ART_SHOTS = [
     "person": "The child kneeling beside it",
     "them": "A clock spinning, a cold cup of tea, a window going from day to night",
     "me": "Things you've made: designs, builds, earlier art",
-    "use": "A dial going from too easy to too hard, drifting to the middle",
+    "use": "A light on in a window late at night, hands still working",
     "big": "stopped thinking about myself",
     "yt": "Film the clock before and after today's session."
   },
@@ -125,10 +124,10 @@ window.ART_SHOTS = [
     "close": "The first warm dot of fire on a dark board",
     "macro": "Firelight edges going onto a shoulder, super close",
     "person": "The friends, one at a time",
-    "them": "An old black and white group photo, the year 1938, stacks of paper notes",
+    "them": "A blurry party photo, a pile of coats on a bed, a light on in a kitchen",
     "me": "Family Christmases. The messier the photo, the better.",
     "use": "A kettle, a match being struck, a hand setting the table",
-    "big": "The people you're close to",
+    "big": "while you were in it",
     "yt": "Who taught you what a good night feels like?"
   },
   {
@@ -157,7 +156,7 @@ window.ART_SHOTS = [
     "person": "The dancer, arms everywhere",
     "them": "Kitchen socks, a hairbrush microphone, a curtain being peeked round",
     "me": "You mid-laugh, or doing something daft",
-    "use": "Two people on a bench, both with thought bubbles saying \"they're great\"",
+    "use": "An empty chair at a table, a curtain being pulled back",
     "big": "what they're missing",
     "yt": "Who's someone you've never had to put a mask on around?"
   },
@@ -168,7 +167,7 @@ window.ART_SHOTS = [
     "them": "Four blank polaroids on the sand, filling in one at a time",
     "me": "Anyone you've made something with, or a place full of makers",
     "use": "Two mugs on a workbench, two people laughing",
-    "big": "caring a lot is catching",
+    "big": "wanting to make something too",
     "yt": "Who would your four be, and why?"
   },
   {
@@ -178,7 +177,7 @@ window.ART_SHOTS = [
     "them": "A plane window, a front door, a plane window, a front door",
     "me": "Your family, then a favourite travel photo next to it",
     "use": "A tree's roots, then its branches, then the whole tree",
-    "big": "it's tied to something",
+    "big": "if it wasn't tied to something",
     "yt": "What do you miss first when you're away?"
   },
   {
@@ -198,7 +197,7 @@ window.ART_SHOTS = [
     "them": "A packed bag, a \"Monday\" list, a map with no marks on it",
     "me": "Vietnam, Malaysia, Singapore, Canada, one after another",
     "use": "Something ordinary at home, filmed like a travel video",
-    "big": "I'd packed him",
+    "big": "had I packed him",
     "yt": "Which of those four places would you go back to tomorrow?"
   },
   {
@@ -208,17 +207,17 @@ window.ART_SHOTS = [
     "them": "A departure board, a corridor, a house half built",
     "me": "Singapore airport, or any photo from that trip",
     "use": "Car headlights in fog, a few metres of road at a time",
-    "big": "liminal",
+    "big": "in a doorway",
     "yt": "What were you thinking about in that airport?"
   },
   {
     "close": "Long gold grass flicked upwards",
     "macro": "Seed heads tapped in, super close",
     "person": "The head and the two arms in the air",
-    "them": "A plain T-shirt with a ridiculous face drawn on it, a classroom, \"50%?\"",
+    "them": "A loud shirt left on a hanger, a microphone nobody's holding, a half-typed message",
     "me": "You as a kid doing something ridiculous",
     "use": "Someone singing in a car, a hairbrush, an empty theatre",
-    "big": "about a quarter",
+    "big": "are they even looking",
     "yt": "What would eight-year-old you think of this series?"
   },
   {
@@ -238,7 +237,7 @@ window.ART_SHOTS = [
     "them": "A kite climbing, then the wind arrows drawn in by hand",
     "me": "Boats, sails, water. Nothing that shows a job or a client.",
     "use": "The string, close up, then the hands",
-    "big": "You can sail towards it",
+    "big": "the thing holding you up",
     "yt": "What's something you couldn't control that turned out well?"
   },
   {
@@ -248,7 +247,7 @@ window.ART_SHOTS = [
     "them": "You ten years ago, you now, then a blank polaroid",
     "me": "An early attempt at filming yourself, next to you now",
     "use": "A blank polaroid with a question mark on it",
-    "big": "I'm probably done now",
+    "big": "we're not finished",
     "yt": "Watch one of your old videos on camera and react to it, kindly."
   },
   {
@@ -258,7 +257,7 @@ window.ART_SHOTS = [
     "them": "Trains, lifts, escalators, all sped up",
     "me": "A city you loved, then the cabin",
     "use": "The same tree in four seasons",
-    "big": "It's just January",
+    "big": "falling behind",
     "yt": "City or cabin? Argue both sides."
   },
   {
@@ -267,7 +266,7 @@ window.ART_SHOTS = [
     "person": "The person in mid-air. Hold your breath and film it in one go.",
     "them": "A roller coaster, a first date, an interview chair, a heartbeat line",
     "me": "You before something big, or jumping into water",
-    "use": "The words \"I'm excited\" written out by hand",
+    "use": "Feet on the edge of a jetty, a hand on a door handle",
     "big": "this one matters",
     "yt": "What are you most excited about after day 30?"
   },
@@ -278,7 +277,7 @@ window.ART_SHOTS = [
     "them": "Zoom slowly into the photo, one climber at a time",
     "me": "The drive, your friend, the ridge, your boots. Any others from that day.",
     "use": "A foot on a stair, a foot on a kerb, a foot on grass",
-    "big": "one boot and one rock",
+    "big": "Where does all the noise go?",
     "yt": "Tell the whole day: the drive, the ridge, and taking the photo.",
     "open": "The Striding Edge photo, straight away, full width. Then cut to paint."
   },
@@ -289,7 +288,7 @@ window.ART_SHOTS = [
     "them": "A keyhole, a tiny dot of light on black, a hand measuring it",
     "me": "The biggest view from any of your trips",
     "use": "A hand measuring the dot, then the dot filling the frame",
-    "big": "the dot isn't small",
+    "big": "just far away",
     "yt": "What would you do this year if you knew it would work out?"
   },
   {
@@ -299,7 +298,7 @@ window.ART_SHOTS = [
     "them": "Quick flashes of the paddleboarder, the kite, the swing, then a magnifying glass",
     "me": "One photo from each memory: cabin, Portugal, Christmas, Canada, Da Nang",
     "use": "A hand-written list of five, with the repeats circled",
-    "big": "Nothing I could have bought",
+    "big": "thirty paintings to see it",
     "yt": "Stand in front of all 30. What surprised you most?"
   }
 ];
