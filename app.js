@@ -97,6 +97,14 @@ function getDay(n) {
     if (d.how === was.how + PEOPLE) d.how = place.how + people;
     if (JSON.stringify(d.materials) === JSON.stringify(P.prevMaterials)) d.materials = [...P.materials, ...(place.extra || [])];
     d.placeRev = P.rev;
+  } else if (place?.prev && saved.placeRev && saved.placeRev < placeRev) {
+    // same idea, reworked picture: the picture always changes, the wording only where you haven't edited it
+    const old = place.prev, hows = [old.how + people, old.how + PEOPLE, (place.was?.how || "") + PEOPLE];
+    if (d.scene === old.scene) d.scene = place.scene;
+    if (d.colours === old.colours) d.colours = place.colours;
+    if (hows.includes(d.how)) d.how = place.how + people;
+    d.images = [{ id: "place" + n, src: place.src }, ...d.images.filter((im) => !/^(ex|place)/.test(String(im.id)))];
+    d.placeRev = placeRev;
   } else if (place && (saved.placeRev || 0) < placeRev) {
     if (!d.placeRev && d.scene) d.before = { scene: d.scene, style: d.style, how: d.how, materials: d.materials, images: d.images.filter((im) => String(im.id).startsWith("ex")) };
     d.place = place.name; d.scene = place.scene; d.question = place.question;

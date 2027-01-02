@@ -26,29 +26,41 @@ window.ART_PLACES = {
     },
     {
       "name": "Watching the sun come up",
-      "scene": "Early morning over soft, misty hills, each layer paler than the last. One small person on the nearest hilltop, facing a low gold sun.",
+      "scene": "Sunrise over a deep valley full of mist, with wooded hills poking through and fading paler into the distance. A worn path climbs through long golden grass to one person standing on the crest, seen from behind, watching a low gold sun clear the furthest ridge.",
       "question": "When did you last see a day start?",
       "style": "Soft layers, rough hill",
-      "how": "Brush: the sky, the sun and every misty hill. Work from the back forwards, almost white first, with a little more colour each time, and soften the bottom of each hill so it melts into mist. Knife: only the hill they're standing on, with the grass flicked up off the edge of the blade.",
-      "colours": "Yellow, a touch of red, primary blue, lots of white",
-      "src": "img/days/02.jpg",
+      "how": "Brush: blend the sky while it's wet, gold at the sun, then peach, lilac and blue. Paint the hills from the back forwards, almost the colour of the sky first and a bit darker each time, and melt the bottom of each one into the mist with a clean, soft brush. Tap in the little pines. Knife: the near hill. Lay the path in flat scrapes of brown, then flick the grass up either side, dark green first and gold on top. Long, fat flicks at the front, tiny ones near the top. That size change is what makes the hill feel real.",
+      "colours": "Yellow, a touch of red, primary blue, burnt umber, Hooker's green, lots of white",
+      "src": "img/days/sunrise-valley.jpg",
       "was": {
         "style": "Fading layers",
         "how": "Work from the back forwards. Mix the furthest hill almost white and add a little more colour for each one in front. Lay each hill as one soft sweep with a ragged top edge."
-      }
+      },
+      "prev": {
+        "scene": "Early morning over soft, misty hills, each layer paler than the last. One small person on the nearest hilltop, facing a low gold sun.",
+        "how": "Brush: the sky, the sun and every misty hill. Work from the back forwards, almost white first, with a little more colour each time, and soften the bottom of each hill so it melts into mist. Knife: only the hill they're standing on, with the grass flicked up off the edge of the blade.",
+        "colours": "Yellow, a touch of red, primary blue, lots of white"
+      },
+      "rev": 3
     },
     {
       "name": "Looking into a rock pool",
-      "scene": "A wide, rocky shore at low tide with one bright turquoise pool. A child is crouched right at the edge, looking in, while the whole sea goes on behind them.",
+      "scene": "Standing on the rocks at low tide, looking across a wide, clear pool that lies flat among them. You can see weed and pebbles through the shallow water at the front, and the sky reflected further back. A child is crouched on the far edge with one hand in the water, and behind them the waves break and the sea goes on to a hazy headland.",
       "question": "What would you find if you looked closer?",
       "style": "Chunky rock, smooth pool",
-      "how": "Knife: all the rock, in stubby dabs, lifting off sharply so it leaves peaks. Brush: the sea, the sky and the pool. Keep the pool the smoothest thing on the board, dark in the middle and pale at the rim, so the eye goes where the child is looking.",
-      "colours": "Burnt umber, black, white, primary blue with a little yellow",
-      "src": "img/days/03.jpg",
+      "how": "Brush: the sky, the sea and the pool. Keep every stroke in the pool sideways so it lies flat. Go clear green and sandy at the front, deep teal in the middle, pale sky colour at the back, and smudge in soft dark patches for the weed. Knife: the rocks. Big, chunky slabs at the front in brown, cream and grey, a light top and a dark side on each one, getting smaller and flatter as they go back. Let the front rocks overlap the edge of the pool. Finish with white on the knife edge for the breaking waves.",
+      "colours": "Burnt umber, black, white, yellow, primary blue, Hooker's green, a touch of red",
+      "src": "img/days/rock-pool-shore.jpg",
       "was": {
         "style": "Chunky rock, smooth pool",
         "how": "Press thick paint on in stubby dabs for the rocks and lift the knife off sharply so it leaves peaks. Keep the pool the only smooth area on the board, so the eye goes where the child is looking."
-      }
+      },
+      "prev": {
+        "scene": "A wide, rocky shore at low tide with one bright turquoise pool. A child is crouched right at the edge, looking in, while the whole sea goes on behind them.",
+        "how": "Knife: all the rock, in stubby dabs, lifting off sharply so it leaves peaks. Brush: the sea, the sky and the pool. Keep the pool the smoothest thing on the board, dark in the middle and pale at the rim, so the eye goes where the child is looking.",
+        "colours": "Burnt umber, black, white, primary blue with a little yellow"
+      },
+      "rev": 3
     },
     {
       "name": "Paddleboarder on a still lake",
@@ -68,29 +80,41 @@ window.ART_PLACES = {
     },
     {
       "name": "Two people under the stars",
-      "scene": "An enormous night sky full of stars, taking up most of the board. Two people sitting close together on a dark hilltop, looking up.",
+      "scene": "A huge night sky with the milky way pouring down to the horizon. Below it, dark hills wrapped around a still lake that's catching the starlight. Two people sitting close together on a grassy hilltop, one leaning on the other, looking up.",
       "question": "How big are your worries from up there?",
       "style": "Sweeping curves",
-      "how": "Brush: the sky, in long slanted strokes of deep blue, with the milky way brushed in pale and then broken up with a little dark. Knife: the hill, and the stars once the sky is dry, touched on with the corner. Uneven is better.",
-      "colours": "Primary blue, black, Hooker's green, white",
-      "src": "img/days/11.jpg",
+      "how": "Brush: the sky, deep blue at the top down to teal at the horizon. Dab the milky way in with a soft, nearly dry brush, cream in the middle and faint violet around it, then break it up with darker blue patches. Lots of tiny stars and only a handful of big ones. Brush the hills in flat, palest at the back, and pull pale vertical streaks down through the lake. Knife: the hilltop, in short dark flicks with a few cool blue ones on top.",
+      "colours": "Primary blue, black, white, Hooker's green, a touch of red and yellow",
+      "src": "img/days/milky-way-lake.jpg",
       "was": {
         "style": "Sweeping curves",
         "how": "Cover the sky in broad, curved sweeps of deep blue and let the ridges catch the light. Once it's dry, touch the stars on with the corner of the knife. Uneven is better."
-      }
+      },
+      "prev": {
+        "scene": "An enormous night sky full of stars, taking up most of the board. Two people sitting close together on a dark hilltop, looking up.",
+        "how": "Brush: the sky, in long slanted strokes of deep blue, with the milky way brushed in pale and then broken up with a little dark. Knife: the hill, and the stars once the sky is dry, touched on with the corner. Uneven is better.",
+        "colours": "Primary blue, black, Hooker's green, white"
+      },
+      "rev": 3
     },
     {
       "name": "Leaning into the wind",
-      "scene": "A wide beach with a dark storm on one side and sun breaking through on the other. Two people walking side by side, leaning into the wind.",
+      "scene": "A wide beach curving away to a dark headland. A huge storm cloud is piled up over the sea with rain falling out of it, and the sun is bursting through on the right, turning the wet sand gold. Two people walking along the water's edge, arms around each other, coats blowing.",
       "question": "What if you felt all of it?",
       "style": "Diagonal strokes",
-      "how": "Brush: the storm and the light. Make every stroke in the sky lean the same way as the wind, and let the dark and the light meet without blending them smooth. Sweep the sand sideways. Knife: only the white tops of the waves.",
-      "colours": "Primary blue, burnt umber, black, white, a little yellow",
-      "src": "img/days/06.jpg",
+      "how": "Brush: the clear sky, the rain and the wet sand. Drag the rain down in one slanted pull while the cloud's still wet, and keep the sand smooth with sideways strokes so the gold reads as a reflection. Knife: the cloud, in short curved dabs, dark slate underneath and pale grey on top where the light hits. Then the waves, thick white along the tops and dragged back with the wind, and the dune grass flicked up in the near corner. The shoreline runs on a diagonal, so sketch that line first.",
+      "colours": "Primary blue, burnt umber, black, white, yellow, Hooker's green",
+      "src": "img/days/storm-breaking.jpg",
       "was": {
         "style": "Diagonal strokes",
         "how": "Make every stroke in the sky and sea go the same way as the wind. Go thick and dark on one side, thin and pale on the other, and let them meet in the middle without blending them smooth."
-      }
+      },
+      "prev": {
+        "scene": "A wide beach with a dark storm on one side and sun breaking through on the other. Two people walking side by side, leaning into the wind.",
+        "how": "Brush: the storm and the light. Make every stroke in the sky lean the same way as the wind, and let the dark and the light meet without blending them smooth. Sweep the sand sideways. Knife: only the white tops of the waves.",
+        "colours": "Primary blue, burnt umber, black, white, a little yellow"
+      },
+      "rev": 3
     },
     {
       "name": "A walk through autumn woods",

@@ -51,9 +51,9 @@ window.ART_SHOTS = [
     "yt": "Where's the smallest you've ever felt, in a good way?"
   },
   {
-    "close": "Knife laying in the dark side of the storm",
+    "close": "Knife building up the storm cloud",
     "macro": "Light breaking through the cloud on a soft brush",
-    "person": "The two people leaning into the wind",
+    "person": "The two people with their coats blowing",
     "them": "Waves hitting a sea wall, hoods up, people grinning into the wind",
     "me": "Portugal: the beach, your family, any windy or stormy ones",
     "use": "An umbrella turning inside out, somebody laughing",
